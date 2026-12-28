@@ -1,0 +1,581 @@
+{
+  "generated_at": "2026-12-28T02:33:44Z",
+  "source": "https://api.github.com/users/eneelkant/repos",
+  "note": "Committed metadata fallback. Refresh with scripts/sync-github-repos/sync.py. Stats are not fabricated.",
+  "repositories": [
+    {
+      "slug": "3d-cartoon-using-java-code",
+      "name": "3d-cartoon-using-java-code",
+      "full_name": "eneelkant/3d-cartoon-using-java-code",
+      "description": "3D animation skill for AI Skills",
+      "summary": "3D animation skill for AI Skills",
+      "category": "Experiments & Open Source",
+      "categories": [
+        "Experiments & Open Source",
+        "Developer Tools"
+      ],
+      "language": "TypeScript",
+      "topics": [],
+      "tags": [
+        "Experiments & Open Source",
+        "TypeScript"
+      ],
+      "stars": 0,
+      "forks": 0,
+      "updated_at": "2026-12-27T16:08:25Z",
+      "created_at": "2026-12-27T15:19:22Z",
+      "html_url": "https://github.com/eneelkant/3d-cartoon-using-java-code",
+      "homepage": "",
+      "visibility": "public",
+      "featured": false,
+      "status": "Open source",
+      "problem": "See repository README for the problem space this project addresses.",
+      "capabilities": [
+        "See README"
+      ],
+      "architecture": "See repository documentation.",
+      "install": "Clone the repository and follow the README.",
+      "usage": "Follow usage examples in the repository README.",
+      "related": []
+    },
+    {
+      "slug": "66degrees-gmail-template-builder",
+      "name": "66degrees-gmail-template-builder",
+      "full_name": "eneelkant/66degrees-gmail-template-builder",
+      "description": "Open-source project by Neelkant E.",
+      "summary": "Open-source project by Neelkant E.",
+      "category": "Marketing Automation",
+      "categories": [
+        "Marketing Automation",
+        "Developer Tools"
+      ],
+      "language": "JavaScript",
+      "topics": [],
+      "tags": [
+        "JavaScript",
+        "Marketing Automation"
+      ],
+      "stars": 0,
+      "forks": 0,
+      "updated_at": "2026-11-16T06:30:18Z",
+      "created_at": "2026-11-16T06:14:12Z",
+      "html_url": "https://github.com/eneelkant/66degrees-gmail-template-builder",
+      "homepage": "",
+      "visibility": "public",
+      "featured": false,
+      "status": "Open source",
+      "problem": "See repository README for the problem space this project addresses.",
+      "capabilities": [
+        "See README"
+      ],
+      "architecture": "See repository documentation.",
+      "install": "Clone the repository and follow the README.",
+      "usage": "Follow usage examples in the repository README.",
+      "related": []
+    },
+    {
+      "slug": "reacher-render-deploy",
+      "name": "reacher-render-deploy",
+      "full_name": "eneelkant/reacher-render-deploy",
+      "description": "For email validation tool https://github.com/eneelkant/email-validation-tool",
+      "summary": "For email validation tool https://github.com/eneelkant/email-validation-tool",
+      "category": "Developer Tools",
+      "categories": [
+        "Developer Tools",
+        "Marketing Automation"
+      ],
+      "language": "Dockerfile",
+      "topics": [],
+      "tags": [
+        "Dockerfile",
+        "Developer Tools"
+      ],
+      "stars": 0,
+      "forks": 0,
+      "updated_at": "2026-11-09T13:41:28Z",
+      "created_at": "2026-11-09T12:59:04Z",
+      "html_url": "https://github.com/eneelkant/reacher-render-deploy",
+      "homepage": "",
+      "visibility": "public",
+      "featured": false,
+      "status": "Open source",
+      "problem": "See repository README for the problem space this project addresses.",
+      "capabilities": [
+        "See README"
+      ],
+      "architecture": "See repository documentation.",
+      "install": "Clone the repository and follow the README.",
+      "usage": "Follow usage examples in the repository README.",
+      "related": [
+        "email-validation-tool"
+      ]
+    },
+    {
+      "slug": "66-deck-agent",
+      "name": "66-deck-agent",
+      "full_name": "eneelkant/66-deck-agent",
+      "description": "66\u00b0 Deck Agent is an AI-powered Google Workspace Add-on that transforms prompts and docs into on-brand 66degrees presentation decks. It researches topics, writes structured content, and enforces official 2026 brand guidelines\u2014colors, fonts, and layouts\u2014delivering client-ready slides in Google Slides within minutes.",
+      "summary": "66\u00b0 Deck Agent is an AI-powered Google Workspace Add-on that transforms prompts and docs into on-brand 66degrees presentation decks. It researches topics, writes structured content, and enforces official 2026 brand guidelines\u2014colors, fonts, and layouts\u2014delivering client-ready slides in Google Slides within minutes.",
+      "category": "AI & Agent Systems",
+      "categories": [
+        "AI & Agent Systems",
+        "Developer Tools"
+      ],
+      "language": "JavaScript",
+      "topics": [],
+      "tags": [
+        "AI & Agent Systems",
+        "JavaScript"
+      ],
+      "stars": 0,
+      "forks": 0,
+      "updated_at": "2026-11-01T18:34:21Z",
+      "created_at": "2026-09-30T12:20:54Z",
+      "html_url": "https://github.com/eneelkant/66-deck-agent",
+      "homepage": "",
+      "visibility": "public",
+      "featured": false,
+      "status": "Open source",
+      "problem": "See repository README for the problem space this project addresses.",
+      "capabilities": [
+        "See README"
+      ],
+      "architecture": "See repository documentation.",
+      "install": "Clone the repository and follow the README.",
+      "usage": "Follow usage examples in the repository README.",
+      "related": []
+    },
+    {
+      "slug": "toonforge",
+      "name": "ToonForge",
+      "full_name": "eneelkant/ToonForge",
+      "description": "Turn trends into original animated videos \u2014 automatically.",
+      "summary": "Turn trends into original animated videos \u2014 automatically.",
+      "category": "Experiments & Open Source",
+      "categories": [
+        "Experiments & Open Source",
+        "AI & Agent Systems"
+      ],
+      "language": "TypeScript",
+      "topics": [],
+      "tags": [
+        "Experiments & Open Source",
+        "TypeScript"
+      ],
+      "stars": 0,
+      "forks": 0,
+      "updated_at": "2026-10-12T10:26:57Z",
+      "created_at": "2026-10-07T06:00:50Z",
+      "html_url": "https://github.com/eneelkant/ToonForge",
+      "homepage": "",
+      "visibility": "public",
+      "featured": false,
+      "status": "Open source",
+      "problem": "See repository README for the problem space this project addresses.",
+      "capabilities": [
+        "See README"
+      ],
+      "architecture": "See repository documentation.",
+      "install": "Clone the repository and follow the README.",
+      "usage": "Follow usage examples in the repository README.",
+      "related": []
+    },
+    {
+      "slug": "crypto-trading-mcp",
+      "name": "crypto-trading-mcp",
+      "full_name": "eneelkant/crypto-trading-mcp",
+      "description": "Open-source project by Neelkant E.",
+      "summary": "Open-source project by Neelkant E.",
+      "category": "MCP Servers & Integrations",
+      "categories": [
+        "MCP Servers & Integrations",
+        "Experiments & Open Source"
+      ],
+      "language": "Python",
+      "topics": [],
+      "tags": [
+        "MCP Servers & Integrations",
+        "Python"
+      ],
+      "stars": 0,
+      "forks": 0,
+      "updated_at": "2026-09-28T12:44:38Z",
+      "created_at": "2026-09-20T06:01:06Z",
+      "html_url": "https://github.com/eneelkant/crypto-trading-mcp",
+      "homepage": "",
+      "visibility": "public",
+      "featured": false,
+      "status": "Open source",
+      "problem": "See repository README for the problem space this project addresses.",
+      "capabilities": [
+        "See README"
+      ],
+      "architecture": "See repository documentation.",
+      "install": "Clone the repository and follow the README.",
+      "usage": "Follow usage examples in the repository README.",
+      "related": []
+    },
+    {
+      "slug": "android-game-lab",
+      "name": "android-game-lab",
+      "full_name": "eneelkant/android-game-lab",
+      "description": "Android Lab",
+      "summary": "Android Lab \u2014 experimental game and mobile prototyping workspace.",
+      "category": "Experiments & Open Source",
+      "categories": [
+        "Experiments & Open Source",
+        "Developer Tools"
+      ],
+      "language": "JavaScript",
+      "topics": [],
+      "tags": [
+        "Experiments & Open Source",
+        "JavaScript"
+      ],
+      "stars": 0,
+      "forks": 0,
+      "updated_at": "2026-11-24T17:42:08Z",
+      "created_at": "2026-10-24T01:44:01Z",
+      "html_url": "https://github.com/eneelkant/android-game-lab",
+      "homepage": "",
+      "visibility": "public",
+      "featured": true,
+      "status": "Experiment",
+      "problem": "Sandbox for Android/game experiments outside production marketing systems.",
+      "capabilities": [
+        "Android lab experiments",
+        "JavaScript prototypes"
+      ],
+      "architecture": "Experimental lab repository.",
+      "install": "See repository README.",
+      "usage": "Open as a learning/experiment project.",
+      "related": []
+    },
+    {
+      "slug": "salesforce-account-management-mcp",
+      "name": "salesforce-account-management-mcp",
+      "full_name": "eneelkant/salesforce-account-management-mcp",
+      "description": "Configure Salesforce hosted MCP servers with AI by setting up an external client app and custom connectors in Claude, Cursor, Gemini and ChatGPT..",
+      "summary": "Configure Salesforce hosted MCP servers with AI by setting up an external client.",
+      "category": "MCP Servers & Integrations",
+      "categories": [
+        "MCP Servers & Integrations",
+        "AI & Agent Systems"
+      ],
+      "language": "Unknown",
+      "topics": [],
+      "tags": [
+        "MCP Servers & Integrations"
+      ],
+      "stars": 0,
+      "forks": 0,
+      "updated_at": "2026-11-19T13:45:05Z",
+      "created_at": "2026-11-19T13:45:03Z",
+      "html_url": "https://github.com/eneelkant/salesforce-account-management-mcp",
+      "homepage": "",
+      "visibility": "public",
+      "featured": true,
+      "status": "Experiment",
+      "problem": "Connecting AI agents safely to Salesforce account management workflows.",
+      "capabilities": [
+        "MCP server setup",
+        "Salesforce external client configuration",
+        "AI tool exposure patterns"
+      ],
+      "architecture": "MCP-oriented integration around Salesforce hosted MCP servers.",
+      "install": "See repository README for Salesforce MCP and external client setup steps.",
+      "usage": "Use with an MCP-capable host after configuring Salesforce credentials per README.",
+      "related": []
+    },
+    {
+      "slug": "email-validation-tool",
+      "name": "email-validation-tool",
+      "full_name": "eneelkant/email-validation-tool",
+      "description": "Open-source, self-hosted email verification MCP server for unlimited local validation, bulk CSV processing, DNS/MX checks, and disposable email detection without paid API dependencies.",
+      "summary": "Open-source, self-hosted email verification MCP server for local validation workflows.",
+      "category": "Developer Tools",
+      "categories": [
+        "Developer Tools",
+        "Marketing Automation"
+      ],
+      "language": "TypeScript",
+      "topics": [],
+      "tags": [
+        "Developer Tools",
+        "TypeScript"
+      ],
+      "stars": 0,
+      "forks": 0,
+      "updated_at": "2026-11-12T12:25:27Z",
+      "created_at": "2026-11-03T15:29:31Z",
+      "html_url": "https://github.com/eneelkant/email-validation-tool",
+      "homepage": "",
+      "visibility": "public",
+      "featured": true,
+      "status": "Active",
+      "problem": "Invalid emails degrade CRM and marketing automation quality.",
+      "capabilities": [
+        "Self-hosted verification",
+        "MCP interface",
+        "Local unlimited validation path"
+      ],
+      "architecture": "TypeScript MCP server for email verification; companion deploy repo available.",
+      "install": "Follow the repository README for local MCP server setup.",
+      "usage": "Connect from an MCP host and verify addresses before CRM ingestion.",
+      "related": [
+        "reacher-render-deploy"
+      ]
+    },
+    {
+      "slug": "66degrees-content-marketing",
+      "name": "66degrees-content-marketing",
+      "full_name": "eneelkant/66degrees-content-marketing",
+      "description": "AI-powered content marketing MCP for campaign generation, content operations, brand governance, QA, optimization, and multi-client workflows across Claude, ChatGPT, and Gemini.",
+      "summary": "AI-powered content marketing MCP for campaign generation, content operations, brand governance, QA, optimization, and multi-client workflows across Claude, ChatGPT, and Gemini.",
+      "category": "Marketing Automation",
+      "categories": [
+        "Marketing Automation",
+        "AI & Agent Systems"
+      ],
+      "language": "Python",
+      "topics": [],
+      "tags": [
+        "Python",
+        "Marketing Automation"
+      ],
+      "stars": 0,
+      "forks": 0,
+      "updated_at": "2026-11-10T11:13:58Z",
+      "created_at": "2026-09-09T10:36:54Z",
+      "html_url": "https://github.com/eneelkant/66degrees-content-marketing",
+      "homepage": "",
+      "visibility": "public",
+      "featured": true,
+      "status": "Open source",
+      "problem": "See repository README for the problem space this project addresses.",
+      "capabilities": [
+        "See README"
+      ],
+      "architecture": "See repository documentation.",
+      "install": "Clone the repository and follow the README.",
+      "usage": "Follow usage examples in the repository README.",
+      "related": []
+    },
+    {
+      "slug": "ekbotix",
+      "name": "ekbotix",
+      "full_name": "eneelkant/ekbotix",
+      "description": "Individual website",
+      "summary": "Personal professional portfolio, PHP application, Email Verifier product, and GitHub Pages static site.",
+      "category": "Developer Tools",
+      "categories": [
+        "Developer Tools",
+        "Experiments & Open Source"
+      ],
+      "language": "PHP",
+      "topics": [],
+      "tags": [
+        "PHP",
+        "Developer Tools"
+      ],
+      "stars": 0,
+      "forks": 0,
+      "updated_at": "2026-11-06T14:23:01Z",
+      "created_at": "2026-10-07T10:20:35Z",
+      "html_url": "https://github.com/eneelkant/ekbotix",
+      "homepage": "",
+      "visibility": "public",
+      "featured": true,
+      "status": "Active",
+      "problem": "Need a credible engineering portfolio that also ships working software.",
+      "capabilities": [
+        "PHP front controller",
+        "Email verification API",
+        "Static GitHub Pages site",
+        "Docs and tests"
+      ],
+      "architecture": "PHP app at repository root; static site under docs/ for GitHub Pages.",
+      "install": "Clone the repo. For PHP: `php -S 0.0.0.0:8080 router-dev.php`. For Pages: open docs/ locally or the deployed Pages URL.",
+      "usage": "Browse the static portfolio at /ekbotix/ or run the PHP app for server-side products.",
+      "related": []
+    },
+    {
+      "slug": "pen-testing",
+      "name": "pen-testing",
+      "full_name": "eneelkant/pen-testing",
+      "description": "Check the website",
+      "summary": "Website checking / security testing toolkit oriented around automated inspection.",
+      "category": "Security & Testing",
+      "categories": [
+        "Security & Testing",
+        "MCP Servers & Integrations"
+      ],
+      "language": "Python",
+      "topics": [],
+      "tags": [
+        "Python",
+        "Security & Testing"
+      ],
+      "stars": 0,
+      "forks": 0,
+      "updated_at": "2026-11-04T08:01:16Z",
+      "created_at": "2026-10-12T09:57:20Z",
+      "html_url": "https://github.com/eneelkant/pen-testing",
+      "homepage": "",
+      "visibility": "public",
+      "featured": true,
+      "status": "Experiment",
+      "problem": "Need lightweight checks for website security posture during builds and reviews.",
+      "capabilities": [
+        "Automated site checks",
+        "Python tooling"
+      ],
+      "architecture": "Python-based testing utilities. Treat as a research/experiment toolkit, not a claim of certified security product.",
+      "install": "Clone and follow README dependencies.",
+      "usage": "Run against targets you are authorized to test only.",
+      "related": []
+    },
+    {
+      "slug": "event-off-page-seo-automation",
+      "name": "event-off-page-seo-automation",
+      "full_name": "eneelkant/event-off-page-seo-automation",
+      "description": "AI-powered off-page SEO automation using Cursor, a custom MCP server, Playwright, and browser-use to manage event directory submissions, digital PR, guest posting, partner promotion, and backlink tracking.",
+      "summary": "AI-powered off-page SEO automation using Cursor, a custom MCP server, and Playwright.",
+      "category": "SEO & Growth Automation",
+      "categories": [
+        "SEO & Growth Automation",
+        "AI & Agent Systems"
+      ],
+      "language": "Python",
+      "topics": [],
+      "tags": [
+        "Python",
+        "SEO & Growth Automation"
+      ],
+      "stars": 0,
+      "forks": 0,
+      "updated_at": "2026-11-02T10:15:51Z",
+      "created_at": "2026-10-27T10:47:17Z",
+      "html_url": "https://github.com/eneelkant/event-off-page-seo-automation",
+      "homepage": "",
+      "visibility": "public",
+      "featured": true,
+      "status": "Experiment",
+      "problem": "Manual off-page SEO and event-related link research is repetitive.",
+      "capabilities": [
+        "Playwright automation",
+        "Custom MCP",
+        "Off-page SEO workflow assistance"
+      ],
+      "architecture": "Python automation with MCP + browser automation.",
+      "install": "See README for environment and Playwright setup.",
+      "usage": "Run workflows from Cursor/MCP host as documented in the repo.",
+      "related": []
+    },
+    {
+      "slug": "marketing-database-agent",
+      "name": "marketing-database-agent",
+      "full_name": "eneelkant/marketing-database-agent",
+      "description": "Gemini Enterprise agent that builds prospect CSVs from the 66degrees BigQuery marketing database, with admin email + BigQuery audit logging",
+      "summary": "Gemini Enterprise agent that builds prospect CSVs from the 66degrees BigQuery marketing database, with admin email + BigQuery audit logging",
+      "category": "CRM & MarTech",
+      "categories": [
+        "CRM & MarTech",
+        "AI & Agent Systems"
+      ],
+      "language": "JavaScript",
+      "topics": [],
+      "tags": [
+        "CRM & MarTech",
+        "JavaScript"
+      ],
+      "stars": 0,
+      "forks": 0,
+      "updated_at": "2026-10-19T10:47:21Z",
+      "created_at": "2026-10-18T07:48:41Z",
+      "html_url": "https://github.com/eneelkant/marketing-database-agent",
+      "homepage": "",
+      "visibility": "public",
+      "featured": true,
+      "status": "Open source",
+      "problem": "See repository README for the problem space this project addresses.",
+      "capabilities": [
+        "See README"
+      ],
+      "architecture": "See repository documentation.",
+      "install": "Clone the repository and follow the README.",
+      "usage": "Follow usage examples in the repository README.",
+      "related": []
+    },
+    {
+      "slug": "google-ads-claude-plugin",
+      "name": "google-ads-claude-plugin",
+      "full_name": "eneelkant/google-ads-claude-plugin",
+      "description": "Claude Cowork MCP plugin for managing Google Ads campaigns, Search and Display ads, budgets, targeting, optimization, and performance reporting.",
+      "summary": "Claude Cowork MCP plugin for managing Google Ads campaigns, Search and Display ads, budgets, targeting, optimization, and performance reporting.",
+      "category": "Marketing Automation",
+      "categories": [
+        "Marketing Automation",
+        "MCP Servers & Integrations"
+      ],
+      "language": "Python",
+      "topics": [],
+      "tags": [
+        "Python",
+        "Marketing Automation"
+      ],
+      "stars": 1,
+      "forks": 0,
+      "updated_at": "2026-10-08T08:23:26Z",
+      "created_at": "2026-08-21T05:32:25Z",
+      "html_url": "https://github.com/eneelkant/google-ads-claude-plugin",
+      "homepage": "",
+      "visibility": "public",
+      "featured": true,
+      "status": "Open source",
+      "problem": "See repository README for the problem space this project addresses.",
+      "capabilities": [
+        "See README"
+      ],
+      "architecture": "See repository documentation.",
+      "install": "Clone the repository and follow the README.",
+      "usage": "Follow usage examples in the repository README.",
+      "related": []
+    },
+    {
+      "slug": "linkedin-ads-manager-ai-plugin",
+      "name": "linkedin-ads-manager-ai-plugin",
+      "full_name": "eneelkant/linkedin-ads-manager-ai-plugin",
+      "description": "AI-powered LinkedIn Ads management via MCP for Claude, ChatGPT, Gemini, and Cursor.",
+      "summary": "AI-powered LinkedIn Ads management via MCP for Claude, ChatGPT, Gemini, and Cursor.",
+      "category": "Marketing Automation",
+      "categories": [
+        "Marketing Automation",
+        "MCP Servers & Integrations"
+      ],
+      "language": "Python",
+      "topics": [],
+      "tags": [
+        "Python",
+        "Marketing Automation"
+      ],
+      "stars": 1,
+      "forks": 0,
+      "updated_at": "2026-09-29T11:22:49Z",
+      "created_at": "2026-08-20T09:44:41Z",
+      "html_url": "https://github.com/eneelkant/linkedin-ads-manager-ai-plugin",
+      "homepage": "",
+      "visibility": "public",
+      "featured": true,
+      "status": "Open source",
+      "problem": "See repository README for the problem space this project addresses.",
+      "capabilities": [
+        "See README"
+      ],
+      "architecture": "See repository documentation.",
+      "install": "Clone the repository and follow the README.",
+      "usage": "Follow usage examples in the repository README.",
+      "related": []
+    }
+  ]
+}

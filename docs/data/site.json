@@ -1,0 +1,28 @@
+{
+  "name": "Ekbotix",
+  "person": "Neelkant E.",
+  "person_full": "Neelkant Ekbote",
+  "title": "AI & Marketing Automation Specialist",
+  "roles": [
+    "AI & Marketing Automation Specialist",
+    "MarTech Architect",
+    "CRM & Automation Engineer",
+    "AI Agent Builder"
+  ],
+  "tagline": "Building intelligent systems that turn repetitive work into automated workflows.",
+  "description": "From marketing automation and CRM architecture to AI-powered workflows, developer tools and intelligent agents — I build practical technology that connects data, systems and people.",
+  "github": "https://github.com/eneelkant",
+  "github_user": "eneelkant",
+  "base_path": "/ekbotix",
+  "canonical_origin": "https://eneelkant.github.io",
+  "location": "Bengaluru, India",
+  "nav": [
+    { "label": "Home", "href": "/" },
+    { "label": "About", "href": "/about/" },
+    { "label": "Work", "href": "/work/" },
+    { "label": "Store", "href": "/store/" },
+    { "label": "Blog", "href": "/blog/" },
+    { "label": "Research", "href": "/research/" },
+    { "label": "Contact", "href": "/contact/" }
+  ]
+}
