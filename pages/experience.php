@@ -1,6 +1,6 @@
 <?php
 $pageTitle = 'Experience';
-$pageDescription = 'Career timeline — marketing automation, CRM/MarTech, analytics, AI automation.';
+$pageDescription = 'Professional experience — marketing automation, CRM/MarTech, analytics, AI automation and MCP.';
 $canonicalPath = '/experience';
 ek_page(['pageTitle' => $pageTitle, 'pageDescription' => $pageDescription, 'canonicalPath' => $canonicalPath]);
 ek_component('header');
@@ -14,7 +14,7 @@ ek_component('header');
                 <span class="current">Experience</span>
             </div>
             <h1 class="title">Experience</h1>
-            <p class="mt--15" style="max-width:40rem;">Timeline of professional focus areas. Incomplete employer or date details are marked <code>[VERIFY]</code> rather than invented.</p>
+            <p class="mt--15" style="max-width:40rem;">Timeline of professional focus areas. Employment history follows the public LinkedIn profile. LinkedIn-stated metrics remain labelled for verification.</p>
         </div>
     </div>
 </section>

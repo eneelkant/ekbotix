@@ -1,0 +1,9 @@
+flowchart LR
+  V[Visitor] --> L[Lead]
+  L --> MQL[MQL]
+  MQL --> SQL[SQL]
+  SQL --> OPP[Opportunity]
+  OPP --> CUS[Customer]
+  MQL -->|Reject / stale| REC[Recycle Nurture]
+  REC --> L
+  L --> SUP[Suppression<br/>Unsub · Competitor]

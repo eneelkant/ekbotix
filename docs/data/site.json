@@ -2,27 +2,30 @@
   "name": "Ekbotix",
   "person": "Neelkant E.",
   "person_full": "Neelkant Ekbote",
-  "title": "AI & Marketing Automation Specialist",
+  "title": "Senior Marketing Automation Specialist | MarTech Architect | CRM & AI Automation Consultant",
   "roles": [
-    "AI & Marketing Automation Specialist",
+    "Senior Marketing Automation Specialist",
     "MarTech Architect",
-    "CRM & Automation Engineer",
-    "AI Agent Builder"
+    "CRM & AI Automation Consultant",
+    "MCP & Workflow Engineer"
   ],
-  "tagline": "Building intelligent systems that turn repetitive work into automated workflows.",
-  "description": "From marketing automation and CRM architecture to AI-powered workflows, developer tools and intelligent agents — I build practical technology that connects data, systems and people.",
+  "tagline": "Engineering Marketing Intelligence. Automating Growth.",
+  "description": "I'm Neelkant — a Marketing Automation and MarTech specialist working across CRM architecture, data-driven marketing, AI automation and intelligent workflow engineering.",
   "github": "https://github.com/eneelkant",
   "github_user": "eneelkant",
+  "linkedin": "https://www.linkedin.com/in/neele/",
   "base_path": "/ekbotix",
   "canonical_origin": "https://eneelkant.github.io",
   "location": "Bengaluru, India",
   "nav": [
     { "label": "Home", "href": "/" },
     { "label": "About", "href": "/about/" },
-    { "label": "Work", "href": "/work/" },
+    { "label": "Experience", "href": "/experience/" },
+    { "label": "Expertise", "href": "/expertise/" },
+    { "label": "Projects", "href": "/projects/" },
+    { "label": "Architecture", "href": "/architecture/" },
+    { "label": "Insights", "href": "/blog/" },
     { "label": "Store", "href": "/store/" },
-    { "label": "Blog", "href": "/blog/" },
-    { "label": "Research", "href": "/research/" },
     { "label": "Contact", "href": "/contact/" }
   ]
 }

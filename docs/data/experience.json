@@ -1,0 +1,151 @@
+{
+  "source": "https://www.linkedin.com/in/neele/",
+  "retrieved_note": "Public LinkedIn profile content used as primary professional source (Dec 2026).",
+  "headline": "Senior Marketing Automation Specialist | MarTech & AI Automation Architect | Integrations, APIs & Data | Salesforce, Pardot/Salesforce Marketing Cloud Account Engagement, HubSpot & Marketo",
+  "location": "Bengaluru, Karnataka, India",
+  "total_experience": "16 years and 9 months (as stated on LinkedIn)",
+  "linkedin": "https://www.linkedin.com/in/neele/",
+  "github": "https://github.com/eneelkant",
+  "summary": "I build and automate the systems behind modern marketing. As a Senior Marketing Automation Specialist and MarTech & AI Automation Architect, I connect CRM platforms, marketing automation, analytics and AI agent tooling into governed operating systems\u2014so teams can execute lead capture, qualification, routing, campaigns and reporting with less repetitive work and clearer accountability.",
+  "education": [
+    {
+      "school": "Karnatak University, Dharwad",
+      "degree": "M.Sc Computer Science",
+      "period": "2008 \u2013 2010",
+      "location": "Dharwad, Karnataka, India"
+    }
+  ],
+  "certifications": [
+    {
+      "name": "Revenue Operations",
+      "issuer": "HubSpot Academy",
+      "issued": "Mar 2025",
+      "expires": "Apr 2026",
+      "credential_id": "9c2d376c93e64aa2a62a36f375abfd89",
+      "url": "https://app.hubspot.com/academy/achievements/fpp51sb3/en/1/neelkant-ekbote/revenue-operations"
+    }
+  ],
+  "roles": [
+    {
+      "company": "66degrees",
+      "title": "Sr. Marketing Automation Specialist",
+      "period": "Sep 2025 \u2013 Oct 2026",
+      "location": "Bengaluru",
+      "overview": "Architected and delivered AI-powered agents, MCP integrations and workflows across the marketing ecosystem\u2014moving from isolated automations toward connected, natural-language operations with validation, governance and auditability.",
+      "responsibilities": [
+        "Lead capture, validation, qualification, Salesforce / Salesforce Marketing Cloud Account Engagement (Pardot) updates, routing and audience intelligence",
+        "Expanded automation into campaign analysis, Google Ads and LinkedIn Ads operations, event reporting, content creation, presentation generation, newsletter communications, Jira service management and brand governance",
+        "Connected AI agents with business workflows and enterprise systems so teams can interact with complex marketing operations through natural language while maintaining controls"
+      ],
+      "technologies": [
+        "Salesforce",
+        "Salesforce Account Engagement / Pardot",
+        "MCP",
+        "AI agents",
+        "Google Ads",
+        "LinkedIn Ads",
+        "Jira",
+        "Marketing automation"
+      ],
+      "outcomes": [
+        "Public LinkedIn narrative cites reduction of repetitive work through AI agents and MCP-connected workflows (qualitative; independent metric audit not published here).",
+        "Open-source MCP and marketing tooling published under the eneelkant GitHub account during this period."
+      ],
+      "projects": [
+        "Salesforce Account Management MCP",
+        "LinkedIn Ads MCP",
+        "Google Ads Claude plugin",
+        "66degrees content marketing MCP",
+        "Deck Agent"
+      ]
+    },
+    {
+      "company": "JoVE",
+      "title": "HubSpot Developer",
+      "period": "Nov 2023 \u2013 Sep 2025",
+      "location": "Bengaluru",
+      "overview": "Turned a large HubSpot customer dataset into a cleaner, more connected CRM ecosystem aligned with Salesforce\u2014resolving data-hygiene and sync issues while automating operational workflows.",
+      "responsibilities": [
+        "Resolved HubSpot data-hygiene and Salesforce synchronisation issues",
+        "Managed custom objects and subscription bundles; aligned Customer, Opportunity and Bundle data across platforms",
+        "Automated manual workflows using Zapier, n8n, Node.js and Retool"
+      ],
+      "technologies": [
+        "HubSpot",
+        "Salesforce",
+        "Zapier",
+        "n8n",
+        "Node.js",
+        "Retool",
+        "CRM data architecture"
+      ],
+      "outcomes": [
+        "LinkedIn profile states contributions associated with 30% growth in marketing contacts, 3.6% higher retention and 1.6\u00d7 PPC conversion rates \u2014 treat as LinkedIn-stated outcomes pending independent verification for external claims."
+      ],
+      "projects": [
+        "HubSpot\u2013Salesforce data architecture",
+        "Workflow automation with n8n/Zapier/Retool"
+      ]
+    },
+    {
+      "company": "Winline Technologies Private Limited",
+      "title": "HubSpot Specialist",
+      "period": "Aug 2018 \u2013 Oct 2023",
+      "location": "Greater Bengaluru Area",
+      "overview": "Delivered CRM, data, integrations and marketing automation for multiple end clients across industries\u2014implementations, migrations and advertising integrations.",
+      "responsibilities": [
+        "HubSpot implementations and CRM migrations from Salesforce, Pipedrive and SugarCRM",
+        "Automated sales pipelines, lead scoring, and integrations with 6sense, LinkedIn Sales Navigator, GTM and social advertising",
+        "Client work spanning Express Analytics (marketing analytics / CDP-oriented hygiene), Sapaad (POS SaaS CRM & ads), and Cloudify (HubSpot add-on / Marketplace publishing)"
+      ],
+      "technologies": [
+        "HubSpot",
+        "Salesforce",
+        "Pipedrive",
+        "SugarCRM",
+        "GA4",
+        "GTM",
+        "Google Ads",
+        "LinkedIn Ads",
+        "6sense",
+        "Retool"
+      ],
+      "outcomes": [
+        "LinkedIn describes multi-client impact including large B2B contact hygiene programs and advertising ROI improvements for specific clients \u2014 verify before using as quantitative case studies."
+      ],
+      "projects": [
+        "Express Analytics HubSpot/Salesforce work",
+        "Sapaad CRM migration & ads",
+        "Cloudify HubSpot Marketplace add-on"
+      ]
+    },
+    {
+      "company": "PROLIM Corporation",
+      "title": "Assistant Manager \u2013 Digital Marketing",
+      "period": "Jul 2013 \u2013 Aug 2018",
+      "location": "Bengaluru Area, India",
+      "overview": "Built marketing automation and digital campaign systems spanning Marketo, Dynamics 365 and Salesforce, with paid media and compliance practices.",
+      "responsibilities": [
+        "Marketo + Dynamics 365: CRM data migration, email templates, forms, landing pages, workflows, lead scoring, nurturing and segmentation",
+        "Marketo + Salesforce: marketing-sales integration, database hygiene, reporting and campaign performance tracking",
+        "Managed APAC paid media (~\u20b950K/month budget per LinkedIn) across Google Ads and LinkedIn Ads with continuous optimisation",
+        "GDPR, CAN-SPAM, permission-based marketing and email deliverability practices"
+      ],
+      "technologies": [
+        "Marketo",
+        "Dynamics 365",
+        "Salesforce",
+        "Google Ads",
+        "LinkedIn Ads",
+        "Email deliverability"
+      ],
+      "outcomes": [
+        "LinkedIn states campaign optimisation associated with higher SQL generation and engagement \u2014 verify percentages before external marketing use."
+      ],
+      "projects": [
+        "Marketo automation programs",
+        "APAC paid media operations"
+      ]
+    }
+  ]
+}

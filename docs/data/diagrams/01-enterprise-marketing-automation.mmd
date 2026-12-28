@@ -1,0 +1,9 @@
+flowchart LR
+  DS[Data Sources<br/>Web · Ads · Events · Forms] --> DI[Data Integration<br/>APIs · ETL · CDP-lite]
+  DI --> CRM[CRM<br/>Salesforce / HubSpot]
+  DI --> MAP[Marketing Automation<br/>Lifecycle · Journeys]
+  MAP --> LQ[Lead Qualification<br/>Fit · Intent · Engagement]
+  LQ --> SH[Sales Handoff<br/>SLA · Routing]
+  CRM --> AN[Analytics<br/>GA4 · Warehouse · Reports]
+  MAP --> AN
+  SH --> AN

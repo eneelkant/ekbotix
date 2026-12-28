@@ -1,0 +1,60 @@
+{
+  "diagrams": [
+    {
+      "id": "01-enterprise-marketing-automation",
+      "title": "Enterprise Marketing Automation Architecture",
+      "file": "01-enterprise-marketing-automation.mmd",
+      "category": "Automation",
+      "summary": "From data sources through CRM, MAP, qualification, sales handoff and analytics."
+    },
+    {
+      "id": "02-icp-account-scoring",
+      "title": "ICP and Account Scoring Framework",
+      "file": "02-icp-account-scoring.mmd",
+      "category": "RevOps",
+      "summary": "Firmographic, technographic, behavioural and intent inputs into prioritisation."
+    },
+    {
+      "id": "03-buying-intent-signals",
+      "title": "Buying Intent and Signal Processing",
+      "file": "03-buying-intent-signals.mmd",
+      "category": "RevOps",
+      "summary": "Collect, classify, validate, enrich, score, trigger and notify."
+    },
+    {
+      "id": "04-ai-marketing-context-centre",
+      "title": "AI-Powered Marketing Context Centre",
+      "file": "04-ai-marketing-context-centre.mmd",
+      "category": "AI",
+      "summary": "Unified context, AI recommendations, human approval, automated action."
+    },
+    {
+      "id": "05-hubspot-salesforce-integration",
+      "title": "HubSpot and Salesforce Integration",
+      "file": "05-hubspot-salesforce-integration.mmd",
+      "category": "CRM",
+      "summary": "Field mapping, lifecycle sync, data quality and monitoring."
+    },
+    {
+      "id": "06-lead-lifecycle",
+      "title": "Lead Lifecycle Architecture",
+      "file": "06-lead-lifecycle.mmd",
+      "category": "Automation",
+      "summary": "Visitor through customer with recycle and suppression paths."
+    },
+    {
+      "id": "07-revenue-operations",
+      "title": "Revenue Operations Architecture",
+      "file": "07-revenue-operations.mmd",
+      "category": "RevOps",
+      "summary": "Marketing, sales, CS, CRM, analytics and automation converging on visibility."
+    },
+    {
+      "id": "08-marketing-attribution",
+      "title": "Marketing Attribution Architecture",
+      "file": "08-marketing-attribution.mmd",
+      "category": "Analytics",
+      "summary": "Website \u2192 GTM \u2192 GA4/CRM \u2192 warehouse \u2192 attribution \u2192 reporting."
+    }
+  ]
+}

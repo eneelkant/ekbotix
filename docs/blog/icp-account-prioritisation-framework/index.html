@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Designing an Ideal Customer Profile and Account Prioritisation Framework | Ekbotix</title>
+  <meta name="description" content="How to turn Ideal Customer Profile from a slide into eligibility rules, fit tiers, priority bands, ownership, and feedback loops.">
+  <link rel="canonical" href="https://eneelkant.github.io/ekbotix/blog/icp-account-prioritisation-framework/">
+  <meta property="og:title" content="Designing an Ideal Customer Profile and Account Prioritisation Framework | Ekbotix">
+  <meta property="og:description" content="How to turn Ideal Customer Profile from a slide into eligibility rules, fit tiers, priority bands, ownership, and feedback loops.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://eneelkant.github.io/ekbotix/blog/icp-account-prioritisation-framework/">
+  <meta property="og:image" content="https://eneelkant.github.io/ekbotix/assets/images/favicon.svg">
+  <meta property="og:site_name" content="Ekbotix">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Designing an Ideal Customer Profile and Account Prioritisation Framework | Ekbotix">
+  <meta name="twitter:description" content="How to turn Ideal Customer Profile from a slide into eligibility rules, fit tiers, priority bands, ownership, and feedback loops.">
+  <meta name="twitter:image" content="https://eneelkant.github.io/ekbotix/assets/images/favicon.svg">
+  <link rel="icon" href="../../assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../assets/css/site.css">
+  
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Designing an Ideal Customer Profile and Account Prioritisation Framework", "datePublished": "2026-12-05", "dateModified": "2026-12-28", "author": {"@type": "Person", "name": "Neelkant Ekbote", "url": "https://eneelkant.github.io/ekbotix/"}, "mainEntityOfPage": "https://eneelkant.github.io/ekbotix/blog/icp-account-prioritisation-framework/", "description": "How to turn Ideal Customer Profile from a slide into eligibility rules, fit tiers, priority bands, ownership, and feedback loops."}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://eneelkant.github.io/ekbotix/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://eneelkant.github.io/ekbotix/blog/"}, {"@type": "ListItem", "position": 3, "name": "Icp Account Prioritisation Framework", "item": "https://eneelkant.github.io/ekbotix/blog/icp-account-prioritisation-framework/"}]}</script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="brand" href="../../index.html" aria-label="Ekbotix home"><span class="brand-mark">E<span>.</span></span> Ekbotix</a>
+      <button class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav"><span></span><span></span><span></span></button>
+      <nav class="nav-links" id="site-nav" aria-label="Primary"><a href="../../index.html">Home</a><a href="../../about/">About</a><a href="../../experience/">Experience</a><a href="../../expertise/">Expertise</a><a href="../../projects/">Projects</a><a href="../../architecture/">Architecture</a><a href="../../blog/">Insights</a><a href="../../store/">Store</a><a href="../../contact/">Contact</a><a class="nav-github" href="https://github.com/eneelkant" rel="noopener noreferrer" target="_blank">GitHub ↗</a></nav>
+    </div>
+  </header>
+  <main id="main">
+  
+        <section class="page-hero"><div class="container prose" style="max-width:48rem">
+          <p class="section-kicker">Revenue Operations</p>
+          <h1>Designing an Ideal Customer Profile and Account Prioritisation Framework</h1>
+          <p>Operational ICP tiers, capacity-aware prioritisation, and CRM fields sales can trust.</p>
+          <div class="article-meta">
+            <span>By Neelkant E.</span>
+            <span>Published 2026-12-05</span>
+            <span>Updated 2026-12-28</span>
+            <span>9 min read</span>
+          </div>
+          <div class="tags"><span class='tag'>ICP</span><span class='tag'>ABM</span><span class='tag'>Account scoring</span><span class='tag'>RevOps</span></div>
+        </div></section>
+        <section class="section" style="padding-top:0"><div class="container">
+          <div class="toc"><strong>Table of contents</strong><a href="#executive-summary">Executive Summary</a><a href="#business-context">Business Context</a><a href="#the-problem">The Problem</a><a href="#architecture">Architecture</a><a href="#implementation">Implementation</a><a href="#risks-and-governance">Risks and Governance</a><a href="#cross-functional-operating-checklist">Cross-functional operating checklist</a><a href="#recommendations">Recommendations</a><a href="#conclusion">Conclusion</a></div>
+          <article class="prose">
+    <div class="diagram-card" id="02-icp-account-scoring">
+      <h3>ICP and Account Scoring Framework</h3>
+      <p>Firmographic, technographic, behavioural and intent inputs into prioritisation.</p>
+      <pre class="mermaid" role="img" aria-label="ICP and Account Scoring Framework: Firmographic, technographic, behavioural and intent inputs into prioritisation.">flowchart TB
+  F[Firmographic] --&gt; FIT[ICP Fit Model]
+  T[Technographic] --&gt; FIT
+  B[Behavioural Engagement] --&gt; SCORE[Account Score]
+  I[Intent Signals] --&gt; SCORE
+  FIT --&gt; SCORE
+  SCORE --&gt; PRI[Prioritisation&lt;br/&gt;Tier · Owner · Play]
+</pre>
+      <p style="margin:0.75rem 0 0;font-size:0.85rem"><a href="../../architecture/#02-icp-account-scoring/">Open in Architecture library</a>
+      · <a href="../../data/diagrams/02-icp-account-scoring.mmd" download>Download Mermaid source</a></p>
+    </div><h2 id="executive-summary">Executive Summary</h2>
+<p>An Ideal Customer Profile (ICP) is not a slide with three industry logos. It is an operational model that decides which accounts deserve scarce sales and marketing attention, in what order, and with which play. Account prioritisation converts firmographic and behavioural evidence into tiers, owners, and next-best actions—without pretending that a single score replaces judgement.</p>
+<p>This article presents an original Ekbotix consulting framework for designing ICP definitions and account prioritisation that can live inside CRM and marketing automation systems. Demonstration examples are labelled. Do not treat hypothetical scores as benchmarks. When referring to outcomes previously stated on LinkedIn, those are labelled as LinkedIn-stated and are not independently verified metrics for marketing claims.</p>
+<h2 id="business-context">Business Context</h2>
+<p>B2B go-to-market teams face a structural mismatch: the total addressable market is large, but selling capacity is finite. When every inbound lead is treated equally, high-fit accounts wait while low-fit volume consumes sequences, SDRs, and paid budget. When prioritisation is only tribal (“we know the good logos”), new reps cannot execute, reporting cannot explain coverage, and marketing cannot align content or ABM spend to the same list.</p>
+<p>ICP and prioritisation sit upstream of lead scoring, ABM orchestration, and attribution. If the account universe is wrong, every downstream automation amplifies the error.</p>
+<p>A useful ICP programme answers four operating questions:</p>
+<ol>
+<li>Which companies are we willing to spend against?</li>
+<li>How do we score relative attractiveness inside that set?</li>
+<li>Who owns each tier and what is the SLA?</li>
+<li>How often do we refresh the model as the product and market change?</li>
+</ol>
+<h2 id="the-problem">The Problem</h2>
+<h3 id="vague-personas-mistaken-for-icp">Vague personas mistaken for ICP</h3>
+<p>Persona documents describe human roles. ICP describes <strong>company fit</strong> for your offer. Conflating them produces campaigns that feel personalised but still target the wrong accounts.</p>
+<h3 id="static-lists-that-rot">Static lists that rot</h3>
+<p>Annual TAM spreadsheets age poorly: acquisitions, funding events, tech stack changes, and buying committee shifts invalidate last year’s tiers. Without refresh rules, prioritisation becomes folklore.</p>
+<h3 id="score-theatre">Score theatre</h3>
+<p>Teams invent composite scores with opaque weights, then treat the number as objective truth. Sales ignores the score; marketing keeps optimising for it. Trust collapses.</p>
+<h3 id="missing-operational-wiring">Missing operational wiring</h3>
+<p>Even a good ICP fails if CRM does not store:</p>
+<ul>
+<li>Fit attributes and confidence.</li>
+<li>Tier and reason codes.</li>
+<li>Owner and coverage status.</li>
+<li>Exclusion and do-not-call reasons.</li>
+</ul>
+<h2 id="architecture">Architecture</h2>
+<h3 id="model-components">Model components</h3>
+<p>Design ICP and prioritisation as layered models:</p>
+<ol>
+<li><strong>Eligibility filter</strong> — hard include/exclude (geography, compliance, conflict accounts, company size floors/ceilings).</li>
+<li><strong>Fit model</strong> — firmographic and technographic similarity to won business patterns.</li>
+<li><strong>Opportunity context</strong> — open opportunities, contract status, partner overlays.</li>
+<li><strong>Signal layer</strong> — intent and engagement that change urgency without rewriting fit.</li>
+<li><strong>Prioritisation output</strong> — tier, score band, play recommendation, owner.</li>
+</ol>
+<pre><code>Firmographic + Technographic
+            |
+      Eligibility Filter
+            |
+         Fit Model  -----&gt; Fit Tier (A/B/C/Exclude)
+            |
+   Intent + Engagement
+            |
+     Priority Score Band
+            |
+   Owner + Play + SLA</code></pre>
+<h3 id="fit-dimensions-illustrative">Fit dimensions (illustrative)</h3>
+<p>Use dimensions that you can actually populate and maintain:</p>
+<ul>
+<li>Industry / vertical taxonomy (controlled list).</li>
+<li>Employee band or revenue band (source and freshness dated).</li>
+<li>Geography and shipping/compliance constraints.</li>
+<li>Technographic markers relevant to your product (only if data quality is real).</li>
+<li>Business model markers (e.g., SaaS vs services) when they change win rates.</li>
+</ul>
+<p>Hypothetical demonstration: for a mid-market analytics SaaS, Fit A might require 200–2,000 employees, specific industry codes, and an existing cloud data warehouse—while Fit Exclude blocks student domains and competitors. Those thresholds are examples for teaching architecture, not recommended defaults for your market.</p>
+<h3 id="prioritisation-vs-fit">Prioritisation vs fit</h3>
+<p>Keep <strong>fit</strong> relatively stable and <strong>priority</strong> more volatile:</p>
+<ul>
+<li>Fit answers: “Should we sell to them at all?”</li>
+<li>Priority answers: “Should we act this week?”</li>
+</ul>
+<p>Mixing them into one number hides why an account rose. Prefer reason codes: <code>fit=A</code>, <code>intent=high</code>, <code>engagement=recent_demo</code>, <code>priority=P1</code>.</p>
+<h3 id="account-data-architecture">Account data architecture</h3>
+<p>In CRM (Salesforce or HubSpot company/account objects):</p>
+<ul>
+<li><code>icp_fit_tier</code></li>
+<li><code>icp_fit_score</code> (optional numeric)</li>
+<li><code>icp_fit_reasons</code> (multi-select or structured text)</li>
+<li><code>icp_model_version</code></li>
+<li><code>icp_scored_at</code></li>
+<li><code>account_priority_band</code></li>
+<li><code>account_priority_reasons</code></li>
+<li><code>coverage_owner</code></li>
+<li><code>coverage_status</code> (covered / uncovered / nurture-only)</li>
+</ul>
+<p>Sync only fields that journeys, routing, or reporting consume.</p>
+<h2 id="implementation">Implementation</h2>
+<h3 id="step-1-define-win-pattern-evidence">Step 1 — Define win-pattern evidence</h3>
+<p>Pull a bounded historical set of won and lost opportunities (respecting privacy and access rules). Analyse patterns that discriminate wins—not every available attribute. Prefer a small model you can explain to sales.</p>
+<p>Document limitations: small samples, skewed markets, and product changes that invalidate older wins.</p>
+<h3 id="step-2-encode-eligibility-and-fit-rules">Step 2 — Encode eligibility and fit rules</h3>
+<p>Implement rules in a maintainable place:</p>
+<ul>
+<li>CRM flows / calculated properties for simple logic.</li>
+<li>Warehouse or orchestration jobs for heavier enrichment joins.</li>
+<li>Version the rule set (<code>icp_model_version = 2026.12</code>).</li>
+</ul>
+<p>Avoid burying critical logic only inside a spreadsheet that one analyst owns.</p>
+<h3 id="step-3-enrichment-with-confidence">Step 3 — Enrichment with confidence</h3>
+<p>Enrichment vendors help but lie confidently. Store:</p>
+<ul>
+<li>Source system.</li>
+<li>Observed date.</li>
+<li>Confidence or match method.</li>
+<li>Manual override flag.</li>
+</ul>
+<p>Never let low-confidence enrichment auto-promote an account to Fit A without review thresholds.</p>
+<h3 id="step-4-tiering-and-capacity-planning">Step 4 — Tiering and capacity planning</h3>
+<p>Map tiers to capacity:</p>
+<ul>
+<li>Tier A: named coverage with outbound + ABM plays.</li>
+<li>Tier B: pooled coverage with triggered plays.</li>
+<li>Tier C: marketing-led nurture only.</li>
+<li>Exclude: suppression from acquisition spend.</li>
+</ul>
+<p>If Tier A exceeds sales capacity, your tiers are aspirational, not operational. Resize tiers to capacity or increase capacity—do not pretend coverage exists.</p>
+<h3 id="step-5-wire-to-campaigns-and-routing">Step 5 — Wire to campaigns and routing</h3>
+<ul>
+<li>Suppress paid and sequence spend on Exclude.</li>
+<li>Gate ABM content syndication to Tier A/B.</li>
+<li>Route inbound from Tier A with shorter SLAs.</li>
+<li>Show fit and priority on the sales workspace, not only in a marketing dashboard.</li>
+</ul>
+<h3 id="step-6-feedback-loop">Step 6 — Feedback loop</h3>
+<p>Monthly:</p>
+<ul>
+<li>Win rate by fit tier.</li>
+<li>Coverage gaps (Tier A uncovered).</li>
+<li>Sales override rate (how often reps reject model recommendations).</li>
+<li>Data freshness (percent of Tier A with stale firmographics).</li>
+</ul>
+<p>Quarterly: retrain or recalibrate rules; bump model version; communicate changes.</p>
+<p>During multi-client HubSpot and Salesforce programmes, LinkedIn narrative has described large B2B contact hygiene and CRM migration work—<strong>LinkedIn-stated qualitative/quantitative claims should be verified before reuse as external case metrics</strong>. The durable lesson for ICP work is the same: prioritisation quality depends on hygiene and field governance first.</p>
+<h2 id="risks-and-governance">Risks and Governance</h2>
+<h3 id="risks">Risks</h3>
+<ul>
+<li><strong>Bias risk</strong> — historical wins may encode outdated markets or unfair exclusions.</li>
+<li><strong>Over-automation</strong> — auto-downgrading strategic logos because enrichment failed.</li>
+<li><strong>Privacy risk</strong> — storing unnecessary personal data under the guise of account scoring.</li>
+<li><strong>Political risk</strong> — tiers that conflict with executive pet accounts without an exception process.</li>
+<li><strong>Stale model risk</strong> — last year’s ICP guiding this year’s budget.</li>
+</ul>
+<h3 id="governance-practices">Governance practices</h3>
+<ul>
+<li>Named owners for ICP model and for account data quality.</li>
+<li>Exception register for strategic accounts outside model fit.</li>
+<li>Change log for weight/rule updates.</li>
+<li>Sales council review before major tier reshuffles.</li>
+<li>Clear labelling of modelled vs observed attributes in CRM UI.</li>
+</ul>
+<h3 id="ethics-and-fairness-note">Ethics and fairness note</h3>
+<p>ICP is a commercial focusing tool. Do not present it as a moral ranking of companies. Keep exclusion reasons auditable and free of proxies that create unnecessary discrimination beyond legitimate go-to-market constraints.</p>
+<h2 id="cross-functional-operating-checklist">Cross-functional operating checklist</h2>
+<p>A durable ICP programme needs more than a scoring job. Establish:</p>
+<ul>
+<li><strong>Data steward</strong> for firmographic freshness and merge quality.</li>
+<li><strong>Model steward</strong> for rule versions and release notes.</li>
+<li><strong>Coverage manager</strong> (sales ops) for Tier A/B ownership and capacity.</li>
+<li><strong>Marketing alignment</strong> so paid, content, and events read the same tier fields.</li>
+<li><strong>Executive exception path</strong> for strategic accounts outside model fit, logged rather than informal.</li>
+</ul>
+<p>Hypothetical demonstration: if marketing launches an ABM ad set against 500 “Tier A” domains while sales capacity covers 80 named accounts, the prioritisation framework has failed operationally even if the fit model is statistically tidy. Resize the paid list to covered capacity or fund coverage—do not confuse list size with go-to-market readiness.</p>
+<h3 id="packaging-for-crm-users">Packaging for CRM users</h3>
+<p>Sales adoption improves when the UI answers three questions in under five seconds:</p>
+<ol>
+<li>What tier is this account and why?</li>
+<li>What should I do this week?</li>
+<li>What data might be wrong?</li>
+</ol>
+<p>Surface <code>icp_fit_reasons</code> and <code>account_priority_reasons</code> as readable chips or bullet fields, not only numeric scores. Provide a one-click “report bad data” path that creates an ops task; closed-loop hygiene beats complaining in Slack.</p>
+<h3 id="relationship-to-lead-scoring-and-abm">Relationship to lead scoring and ABM</h3>
+<p>ICP fit is an input to person-level lead scoring and to ABM play eligibility. Keep the dependency one-way where possible: person scores may read account fit, but person engagement should not silently rewrite ICP tier. Account priority may rise on intent without changing fit. That separation keeps debates concrete—“wrong fit” versus “wrong timing.”</p>
+<h2 id="recommendations">Recommendations</h2>
+<ol>
+<li><strong>Separate fit from urgency.</strong> Your architecture and UI should show both.</li>
+<li><strong>Size tiers to capacity.</strong> Uncovered “A” accounts are a process failure.</li>
+<li><strong>Version the model.</strong> When rules change, records should show which version scored them.</li>
+<li><strong>Prefer explainable rules</strong> until you have instrumentation and trust for opaque ML.</li>
+<li><strong>Instrument overrides.</strong> If sales constantly overrides, the model is wrong or incentives are misaligned.</li>
+<li><strong>Refresh on a cadence.</strong> Treat ICP like software: release notes, not eternal tablets.</li>
+<li><strong>Label demonstrations.</strong> Pilot scoring on a segment and publish methodology before company-wide claims.</li>
+</ol>
+<h2 id="conclusion">Conclusion</h2>
+<p>ICP and account prioritisation are revenue architecture, not branding exercises. When eligibility, fit, signals, tiers, ownership, and feedback loops are designed as a system, marketing automation and ABM programmes finally have a coherent target. Without that system, scoring and journeys decorate the wrong market.</p>
+<hr>
+<p>*This article is original Ekbotix technical writing by Neelkant E. It is not a republication of third-party research.*</p></article>
+          <div class="card" style="margin-top:2rem;max-width:44rem">
+            <h2 style="font-size:1.2rem">Share</h2>
+            <p><a href="https://www.linkedin.com/sharing/share-offsite/?url=https://eneelkant.github.io/ekbotix/blog/icp-account-prioritisation-framework/" target="_blank" rel="noopener noreferrer">LinkedIn</a> ·
+            <a href="https://twitter.com/intent/tweet?url=https://eneelkant.github.io/ekbotix/blog/icp-account-prioritisation-framework/&text=Designing an Ideal Customer Profile and Account Prioritisation Framework" target="_blank" rel="noopener noreferrer">X / Twitter</a> ·
+            <a href="https://eneelkant.github.io/ekbotix/blog/icp-account-prioritisation-framework/">Canonical link</a></p>
+            <h2 style="font-size:1.2rem;margin-top:1rem">Related</h2>
+            <ul><li><a href="../../blog/buying-intent-to-revenue-abm/">From Buying Intent to Revenue: Designing an Intelligent Account-Based Marketing System</a></li><li><a href="../../blog/modern-revenue-operations-architecture/">Designing a Modern Revenue Operations Architecture</a></li></ul>
+          </div>
+        </div></section>
+        
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <a class="brand" href="../../index.html"><span class="brand-mark">E<span>.</span></span> Ekbotix</a>
+        <p style="margin-top:0.75rem">Neelkant E. — Senior Marketing Automation Specialist | MarTech Architect | CRM &amp; AI Automation Consultant. Engineering Marketing Intelligence. Automating Growth.</p>
+      </div>
+      <div><h3>Explore</h3><a href="../../index.html">Home</a><a href="../../about/">About</a><a href="../../experience/">Experience</a><a href="../../expertise/">Expertise</a><a href="../../projects/">Projects</a><a href="../../architecture/">Architecture</a><a href="../../blog/">Insights</a><a href="../../store/">Store</a><a href="../../contact/">Contact</a></div>
+      <div>
+        <h3>Elsewhere</h3>
+        <a href="https://github.com/eneelkant" rel="noopener noreferrer" target="_blank">GitHub profile</a>
+        <a href="https://www.linkedin.com/in/neele/" rel="noopener noreferrer" target="_blank">LinkedIn</a>
+        <a href="../../store/">GitHub Store</a>
+        <a href="../../resume/">Resume</a>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>© <span id="year"></span> Ekbotix · Neelkant E.</span>
+      <span>Bengaluru, India</span>
+    </div>
+  </footer>
+  <script defer src="../../assets/js/site.js"></script>
+  
+  <script type="module">
+    import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+    mermaid.initialize({ startOnLoad: true, theme: 'neutral', securityLevel: 'strict' });
+  </script>
+
+</body>
+</html>

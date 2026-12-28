@@ -1,0 +1,10 @@
+flowchart LR
+  WEB[Website] --> GTM[GTM]
+  GTM --> GA4[GA4]
+  GTM --> CRM[CRM Lead Source]
+  ADS[Campaign / Ads Data] --> GA4
+  ADS --> CRM
+  GA4 --> WH[Warehouse]
+  CRM --> WH
+  WH --> ATTR[Attribution Model]
+  ATTR --> RPT[Reporting]

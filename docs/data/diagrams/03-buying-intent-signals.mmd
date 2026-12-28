@@ -1,0 +1,7 @@
+flowchart LR
+  C[Signal Collection] --> CL[Classification]
+  CL --> V[Intent Validation]
+  V --> E[Account Enrichment]
+  E --> S[Scoring]
+  S --> W[Workflow Trigger]
+  W --> N[Sales Notification<br/>+ Audit Log]

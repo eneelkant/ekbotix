@@ -1,0 +1,115 @@
+{
+  "domains": [
+    {
+      "slug": "marketing-automation-architecture",
+      "title": "Marketing Automation Architecture",
+      "overview": "Design lifecycle programs, routing, qualification and campaign automation that stay operable as volume grows.",
+      "problems": [
+        "Fragmented journeys",
+        "Unowned workflows",
+        "Inconsistent MQL definitions"
+      ],
+      "approach": "Model lifecycle vocabulary first, then workflows, suppressions and monitoring.",
+      "technologies": [
+        "HubSpot",
+        "Salesforce Account Engagement / Pardot",
+        "Marketo",
+        "n8n",
+        "Zapier"
+      ],
+      "related_articles": [
+        "enterprise-ready-marketing-automation-architecture",
+        "enterprise-marketing-automation-workflows"
+      ],
+      "diagram": "01-enterprise-marketing-automation"
+    },
+    {
+      "slug": "crm-architecture-integration",
+      "title": "CRM Architecture and Integration",
+      "overview": "HubSpot and Salesforce architectures with field governance, sync ownership and data quality.",
+      "problems": [
+        "Sync conflicts",
+        "Duplicate records",
+        "Opaque lifecycle states"
+      ],
+      "approach": "Field dictionaries, directional ownership, error queues and lifecycle contracts.",
+      "technologies": [
+        "HubSpot",
+        "Salesforce",
+        "APIs",
+        "Retool"
+      ],
+      "related_articles": [
+        "hubspot-salesforce-integration-governance"
+      ],
+      "diagram": "05-hubspot-salesforce-integration"
+    },
+    {
+      "slug": "revops-lead-intelligence",
+      "title": "Revenue Operations and Lead Intelligence",
+      "overview": "ICP fit, intent, engagement scoring and marketing\u2013sales alignment.",
+      "problems": [
+        "Vanity MQLs",
+        "No account prioritisation",
+        "Broken SLAs"
+      ],
+      "approach": "Separate fit from engagement/intent; define thresholds and feedback loops.",
+      "technologies": [
+        "CRM",
+        "6sense (where used)",
+        "Ads platforms",
+        "Scoring models"
+      ],
+      "related_articles": [
+        "icp-account-prioritisation-framework",
+        "lead-scoring-fit-intent-engagement",
+        "buying-intent-to-revenue-abm"
+      ],
+      "diagram": "02-icp-account-scoring"
+    },
+    {
+      "slug": "marketing-analytics-attribution",
+      "title": "Marketing Analytics and Attribution",
+      "overview": "GA4, GTM and CRM joins with honest attribution models.",
+      "problems": [
+        "Broken UTMs",
+        "Unmatched conversions",
+        "Conflicting source fields"
+      ],
+      "approach": "Taxonomy governance, first/last touch fields, warehouse marts.",
+      "technologies": [
+        "GA4",
+        "GTM",
+        "Looker Studio",
+        "BigQuery"
+      ],
+      "related_articles": [
+        "marketing-attribution-ga4-gtm-crm"
+      ],
+      "diagram": "08-marketing-attribution"
+    },
+    {
+      "slug": "ai-workflow-engineering",
+      "title": "AI and Workflow Engineering",
+      "overview": "MCP servers, AI agents and orchestration with human approval and auditability.",
+      "problems": [
+        "Unscoped agent tools",
+        "Secret leakage",
+        "Silent CRM writes"
+      ],
+      "approach": "Narrow tools, least privilege, evals, dead-letter handling.",
+      "technologies": [
+        "MCP",
+        "n8n",
+        "Node.js",
+        "APIs"
+      ],
+      "related_articles": [
+        "ai-marketing-intelligence-context-centre",
+        "building-ai-agents-with-mcp",
+        "production-ready-n8n-automation-workflows"
+      ],
+      "diagram": "04-ai-marketing-context-centre"
+    }
+  ]
+}

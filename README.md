@@ -1,36 +1,31 @@
 # Ekbotix
 
-Personal professional portfolio for **Neelkant E.** — **AI & Marketing Automation Specialist**.
+Personal professional portfolio for **Neelkant E.** — **Senior Marketing Automation Specialist | MarTech Architect | CRM & AI Automation Consultant**.
 
-> Building intelligent systems that turn repetitive work into automated workflows.
+> Engineering Marketing Intelligence. Automating Growth.
 
 **Live GitHub Pages:** https://eneelkant.github.io/ekbotix/
 
 Ekbotix is a personal technology/product brand — not a marketing agency site.
 
-## Website overview (Portfolio 3.0)
+## Website overview (Portfolio 4.0)
 
 Static site under `docs/` (GitHub Pages):
 
 | Route | Purpose |
 |-------|---------|
-| `/` | Homepage — 3D speaking avatar, Apple-inspired type, featured work |
-| `/about/` | Professional story with portrait |
-| `/work/` | Selected projects |
+| `/` | Typography-led professional homepage |
+| `/about/` | Professional story (no portrait) |
+| `/experience/` | Online resume & career timeline |
+| `/resume/` | Printable resume + PDF download |
+| `/expertise/` | Consulting domains |
+| `/projects/` | Case studies |
+| `/architecture/` | Original Mermaid architecture diagrams |
 | `/store/` | GitHub Store catalogue with search/filter/sort |
-| `/store/<repo>/` | Repository detail pages |
-| `/blog/` | Blog index with search/categories |
-| `/blog/<slug>/` | Five demonstration technical articles |
-| `/research/` | Experiments & MCP research |
-| `/contact/` | Contact / GitHub channels |
+| `/blog/` | Technical insights |
+| `/contact/` | LinkedIn / GitHub channels |
 
-### 3D speaking avatar
-
-- Three.js scene + replaceable `docs/assets/models/neelkant-avatar.glb`
-- Portrait-driven face texture from `docs/assets/images/profile/`
-- Web Speech API dialogue + approximate lip-sync
-- 2D poster fallback when WebGL is unavailable
-- See `docs/assets/models/README.md`
+Portrait imagery and the previous 3D speaking avatar have been removed.
 
 ## Technology stack
 
@@ -46,6 +41,7 @@ See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 index.php + app/ + pages/ + products/   → PHP application
 docs/                                   → GitHub Pages static site
 scripts/build-site|sync-github-repos|validate-site
+research/                               → Internal analysis (no confidential PDFs)
 template/                               → READ-ONLY Fluxi reference
 ```
 
@@ -57,6 +53,7 @@ template/                               → READ-ONLY Fluxi reference
 python3 scripts/sync-github-repos/sync.py   # optional refresh
 python3 scripts/build-site/build.py
 python3 scripts/validate-site/validate.py
+python3 tests/test_static_site.py
 python3 -m http.server 8765 --directory docs
 ```
 
@@ -79,32 +76,19 @@ Metadata is committed to `docs/data/repositories.json` so the site never depends
 
 See [docs/BLOG_PUBLISHING.md](docs/BLOG_PUBLISHING.md).
 
-## GitHub Pages deployment
-
-See [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md).
-
-Settings → Pages → **GitHub Actions**. Workflow deploys `docs/` on relevant `main` pushes and supports `workflow_dispatch`.
-
-## Testing
+## Tests
 
 ```bash
-python3 scripts/validate-site/validate.py
-python3 tests/test_static_site.py
 find . -name '*.php' -not -path './template/*' -print0 | xargs -0 -n1 php -l
 php products/email-verifier/tests/run-tests.php
+python3 scripts/validate-site/validate.py
+python3 tests/test_static_site.py
 ```
 
-## SEO
+## Hard rules
 
-Unique titles/descriptions, canonical URLs for `https://eneelkant.github.io/ekbotix/…`, Open Graph tags, `docs/sitemap.xml`, `docs/robots.txt`, Article/Person JSON-LD where applicable.
-
-## Troubleshooting
-
-- **Nested route 404 on refresh:** ensure `.nojekyll` exists and Pages uses Actions/`docs`.
-- **Broken assets on Pages:** rebuild so relative paths match page depth; do not hardcode `/assets/...` from nested pages.
-- **Store stats stale:** run the sync script and rebuild.
-- **PHP contact/API:** not available on GitHub Pages; needs PHP hosting.
-
-## License
-
-Apache-2.0 (repository root). Fluxi template remains third-party reference under `/template/`. Email Verifier is an independent PHP implementation; see `docs/REACHER-LICENSE.md`.
+1. `/template/` is **READ-ONLY reference**. Never modify it.
+2. Root entry point is `/index.php` (no `index.html` redirect for PHP hosting).
+3. Do not invent employers, dates, or metrics — use `[VERIFY]` / `[VERIFY METRIC]`.
+4. Do not claim official Reacher status for the Email Verifier.
+5. Never commit secrets or confidential Gartner PDFs/PPTX.

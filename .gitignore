@@ -9,6 +9,10 @@
 Thumbs.db
 /vendor/
 
-# Avatar build tooling
-scripts/build-avatar/node_modules/
-scripts/build-avatar/package-lock.json
+# Confidential research references — never commit or deploy
+/home/ubuntu/.cursor/projects/agent/uploads/
+research/raw/
+*.gartner.pdf
+*.gartner.pptx
+Gartner*.pdf
+**/Gartner*.pdf

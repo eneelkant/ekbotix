@@ -4,75 +4,212 @@
     "Marketing Technology",
     "CRM & MarTech",
     "Marketing Analytics",
-    "Developer Tools",
     "MCP & AI Agents",
-    "SEO & Growth Engineering"
+    "Revenue Operations"
   ],
   "articles": [
     {
-      "slug": "scalable-marketing-automation-hubspot-salesforce",
-      "title": "Building a Scalable Marketing Automation Architecture with HubSpot and Salesforce",
-      "subtitle": "A practical blueprint for lifecycle stages, lead qualification, sync design, and reporting without inventing vanity metrics.",
-      "category": "CRM & MarTech",
-      "tags": ["HubSpot", "Salesforce", "Lifecycle", "Data quality"],
-      "published": "2026-11-12",
-      "updated": "2026-11-12",
+      "slug": "enterprise-ready-marketing-automation-architecture",
+      "title": "Building an Enterprise-Ready Marketing Automation Architecture",
+      "subtitle": "Identity, lifecycle, sync contracts, and governance so MAP, CRM, and orchestration behave as one operating system.",
+      "category": "Marketing Technology",
+      "tags": [
+        "Architecture",
+        "MAP",
+        "CRM",
+        "Lifecycle",
+        "Governance"
+      ],
+      "published": "2026-12-02",
+      "updated": "2026-12-28",
       "reading_minutes": 9,
       "featured": true,
-      "excerpt": "How to design CRM and MAP architecture so contacts, lifecycle stages, and sync jobs stay coherent as volume grows.",
-      "file": "scalable-marketing-automation-hubspot-salesforce.md"
+      "excerpt": "A reference architecture for enterprise marketing automation: capture, CRM, MAP, qualification, orchestration, analytics, and the governance plane that keeps them coherent.",
+      "file": "enterprise-ready-marketing-automation-architecture.md"
+    },
+    {
+      "slug": "icp-account-prioritisation-framework",
+      "title": "Designing an Ideal Customer Profile and Account Prioritisation Framework",
+      "subtitle": "Operational ICP tiers, capacity-aware prioritisation, and CRM fields sales can trust.",
+      "category": "Revenue Operations",
+      "tags": [
+        "ICP",
+        "ABM",
+        "Account scoring",
+        "RevOps"
+      ],
+      "published": "2026-12-05",
+      "updated": "2026-12-28",
+      "reading_minutes": 9,
+      "featured": false,
+      "excerpt": "How to turn Ideal Customer Profile from a slide into eligibility rules, fit tiers, priority bands, ownership, and feedback loops.",
+      "file": "icp-account-prioritisation-framework.md"
+    },
+    {
+      "slug": "buying-intent-to-revenue-abm",
+      "title": "From Buying Intent to Revenue: Designing an Intelligent Account-Based Marketing System",
+      "subtitle": "Signal collection, validation, scoring, and machine-readable plays that hand off to sales with audit trails.",
+      "category": "Revenue Operations",
+      "tags": [
+        "ABM",
+        "Intent",
+        "Signals",
+        "Sales handoff"
+      ],
+      "published": "2026-12-08",
+      "updated": "2026-12-28",
+      "reading_minutes": 8,
+      "featured": false,
+      "excerpt": "An architecture for moving from noisy buying intent to governed ABM plays, sales notification, and model feedback\u2014without invented ROI claims.",
+      "file": "buying-intent-to-revenue-abm.md"
+    },
+    {
+      "slug": "lead-scoring-fit-intent-engagement",
+      "title": "Building a Lead Scoring Framework Using Fit, Intent and Engagement",
+      "subtitle": "Three-lane scoring with transparent combine rules, decay, and reason codes for sales acceptance.",
+      "category": "CRM & MarTech",
+      "tags": [
+        "Lead scoring",
+        "Fit",
+        "Intent",
+        "Engagement"
+      ],
+      "published": "2026-12-11",
+      "updated": "2026-12-28",
+      "reading_minutes": 9,
+      "featured": false,
+      "excerpt": "Separate fit, intent, and engagement into explainable lanes, then combine them into routing decisions marketing and sales can debug together.",
+      "file": "lead-scoring-fit-intent-engagement.md"
+    },
+    {
+      "slug": "hubspot-salesforce-integration-governance",
+      "title": "HubSpot and Salesforce Integration: Architecture, Data Mapping and Lifecycle Governance",
+      "subtitle": "Ownership matrices, conflict policy, minimal viable sync, and monitoring for a durable HubSpot\u2013Salesforce estate.",
+      "category": "CRM & MarTech",
+      "tags": [
+        "HubSpot",
+        "Salesforce",
+        "Integration",
+        "Data mapping",
+        "Lifecycle"
+      ],
+      "published": "2026-12-14",
+      "updated": "2026-12-28",
+      "reading_minutes": 9,
+      "featured": false,
+      "excerpt": "Treat HubSpot\u2013Salesforce sync as a governed data product: field maps, lifecycle dictionaries, loop prevention, and operational runbooks.",
+      "file": "hubspot-salesforce-integration-governance.md"
+    },
+    {
+      "slug": "ai-marketing-intelligence-context-centre",
+      "title": "Building an AI-Powered Marketing Intelligence Context Centre",
+      "subtitle": "Unified context, constrained tools, recommendations with citations, and human approval before automated action.",
+      "category": "AI & Automation",
+      "tags": [
+        "AI",
+        "Context centre",
+        "MCP",
+        "Governance",
+        "RevOps"
+      ],
+      "published": "2026-12-17",
+      "updated": "2026-12-28",
+      "reading_minutes": 9,
+      "featured": false,
+      "excerpt": "Design a marketing intelligence context store so AI agents reason over governed CRM, campaign, intent, and engagement data\u2014with approval gates for writes.",
+      "file": "ai-marketing-intelligence-context-centre.md"
+    },
+    {
+      "slug": "enterprise-marketing-automation-workflows",
+      "title": "Enterprise Marketing Automation: Designing Workflows That Scale",
+      "subtitle": "Modular workflow classes, idempotency, exception queues, and change control across MAP and orchestrators.",
+      "category": "Marketing Technology",
+      "tags": [
+        "Workflows",
+        "Automation",
+        "n8n",
+        "Operations"
+      ],
+      "published": "2026-12-20",
+      "updated": "2026-12-28",
+      "reading_minutes": 9,
+      "featured": false,
+      "excerpt": "How to design enterprise marketing automation workflows as modular, observable processes instead of unmaintainable canvas monoliths.",
+      "file": "enterprise-marketing-automation-workflows.md"
+    },
+    {
+      "slug": "marketing-attribution-ga4-gtm-crm",
+      "title": "Marketing Attribution Architecture Using GA4, GTM and CRM Data",
+      "subtitle": "UTM contracts, event design, CRM capture, warehouse joins, and honest multi-model reporting.",
+      "category": "Marketing Analytics",
+      "tags": [
+        "GA4",
+        "GTM",
+        "Attribution",
+        "CRM",
+        "BigQuery"
+      ],
+      "published": "2026-12-22",
+      "updated": "2026-12-28",
+      "reading_minutes": 8,
+      "featured": false,
+      "excerpt": "Connect GA4, GTM, and CRM outcomes with clear taxonomy, identity strategy, and labelled attribution models\u2014including known gaps.",
+      "file": "marketing-attribution-ga4-gtm-crm.md"
     },
     {
       "slug": "building-ai-agents-with-mcp",
       "title": "Building AI Agents with MCP: From APIs to Intelligent Workflows",
-      "subtitle": "Model Context Protocol patterns for tools, auth, error handling, and human-in-the-loop controls.",
+      "subtitle": "Model Context Protocol patterns for narrow tools, auth, prompt-injection resistance, and human-in-the-loop writes.",
       "category": "MCP & AI Agents",
-      "tags": ["MCP", "AI agents", "APIs", "Security"],
-      "published": "2026-11-18",
-      "updated": "2026-11-18",
-      "reading_minutes": 10,
-      "featured": false,
-      "excerpt": "A grounded walkthrough of MCP architecture for marketing and CRM tooling — with security and failure modes included.",
-      "file": "building-ai-agents-with-mcp.md"
-    },
-    {
-      "slug": "automated-seo-backlink-research-workflow",
-      "title": "How to Build an Automated SEO and Backlink Research Workflow",
-      "subtitle": "Competitor research, enrichment, and Sheets-friendly pipelines without pretending every metric is gospel.",
-      "category": "SEO & Growth Engineering",
-      "tags": ["SEO", "Automation", "Playwright", "Sheets"],
-      "published": "2026-11-22",
-      "updated": "2026-11-22",
+      "tags": [
+        "MCP",
+        "AI agents",
+        "APIs",
+        "Security"
+      ],
+      "published": "2026-12-24",
+      "updated": "2026-12-28",
       "reading_minutes": 8,
       "featured": false,
-      "excerpt": "Design an off-page research workflow that combines discovery, enrichment, and review queues.",
-      "file": "automated-seo-backlink-research-workflow.md"
-    },
-    {
-      "slug": "marketing-attribution-ga4-gtm-crm",
-      "title": "Marketing Attribution with GA4, GTM and CRM Integration",
-      "subtitle": "UTMs, events, and closed-loop reporting patterns that keep source truth honest.",
-      "category": "Marketing Analytics",
-      "tags": ["GA4", "GTM", "Attribution", "CRM"],
-      "published": "2026-11-28",
-      "updated": "2026-11-28",
-      "reading_minutes": 9,
-      "featured": false,
-      "excerpt": "Connect campaign tracking to CRM outcomes with clear taxonomy and realistic attribution expectations.",
-      "file": "marketing-attribution-ga4-gtm-crm.md"
+      "excerpt": "A grounded walkthrough of MCP architecture for marketing and CRM tooling\u2014with security, evaluation, and failure modes included.",
+      "file": "building-ai-agents-with-mcp.md"
     },
     {
       "slug": "production-ready-n8n-automation-workflows",
       "title": "Building Production-Ready Automation Workflows with n8n",
-      "subtitle": "Retries, logging, secrets, and deployment habits that keep automations operable.",
+      "subtitle": "Retries, idempotency, logging, secrets, and deployment habits that keep MarTech automations operable.",
       "category": "AI & Automation",
-      "tags": ["n8n", "APIs", "Monitoring", "Security"],
-      "published": "2026-12-04",
-      "updated": "2026-12-04",
-      "reading_minutes": 10,
+      "tags": [
+        "n8n",
+        "APIs",
+        "Monitoring",
+        "Security"
+      ],
+      "published": "2026-12-26",
+      "updated": "2026-12-28",
+      "reading_minutes": 8,
       "featured": false,
-      "excerpt": "Treat n8n workflows like software: error handling, observability, and least-privilege credentials.",
+      "excerpt": "Treat n8n workflows like software: modular state machines, dead-letter queues, least-privilege credentials, and change control.",
       "file": "production-ready-n8n-automation-workflows.md"
+    },
+    {
+      "slug": "modern-revenue-operations-architecture",
+      "title": "Designing a Modern Revenue Operations Architecture",
+      "subtitle": "Shared vocabulary, CRM data contracts, SLA handoffs and analytics that leadership can trust.",
+      "category": "Revenue Operations",
+      "tags": [
+        "RevOps",
+        "CRM",
+        "Lifecycle",
+        "Governance",
+        "Analytics"
+      ],
+      "published": "2026-12-28",
+      "updated": "2026-12-28",
+      "reading_minutes": 9,
+      "featured": false,
+      "excerpt": "A practical RevOps architecture: identity, lifecycle, automation, intelligence, attribution and governance\u2014without invented ROI claims.",
+      "file": "modern-revenue-operations-architecture.md"
     }
   ]
 }
