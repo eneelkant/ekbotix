@@ -1,89 +1,102 @@
 # Ekbotix
 
-Personal professional portfolio and interactive online resume for **Neelkant E.** — **AI & Marketing Automation Specialist**.
+Personal professional portfolio for **Neelkant E.** — **AI & Marketing Automation Specialist**.
 
 > Building intelligent systems that turn repetitive work into automated workflows.
 
-Career arc: Digital Marketing → Marketing Automation → CRM & MarTech → Data & Analytics → AI Automation → AI Agents.
+**Live GitHub Pages:** https://eneelkant.github.io/ekbotix/
 
-This is **not** a marketing agency website. Ekbotix is a personal technology/product brand with real portfolio pages and a working **Email Verifier** product.
+Ekbotix is a personal technology/product brand — not a marketing agency site.
 
-## Requirements
+## Website overview (Portfolio 2.0)
 
-- PHP 8.x (`php-cli`, `curl`/`sockets` recommended, `mbstring`)
-- Apache with `mod_rewrite` **or** PHP built-in server for local dev
-- Outbound DNS; outbound TCP 25 optional (SMTP verification)
+Static site under `docs/` (GitHub Pages):
 
-## Local setup
+| Route | Purpose |
+|-------|---------|
+| `/` | Homepage — positioning, evolution, featured repos, expertise, insights |
+| `/about/` | Professional story |
+| `/work/` | Selected projects |
+| `/store/` | GitHub Store catalogue with search/filter/sort |
+| `/store/<repo>/` | Repository detail pages |
+| `/blog/` | Blog index with search/categories |
+| `/blog/<slug>/` | Five demonstration technical articles |
+| `/research/` | Experiments & MCP research |
+| `/contact/` | Contact / GitHub channels |
+
+## Technology stack
+
+- **Pages:** static HTML/CSS/JS generated from JSON + Markdown (`scripts/build-site/`)
+- **PHP app (optional hosting):** PHP 8 front controller, Email Verifier product
+- **CI/CD:** GitHub Actions → GitHub Pages (`docs/`)
+
+## Architecture
+
+See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
+
+```text
+index.php + app/ + pages/ + products/   → PHP application
+docs/                                   → GitHub Pages static site
+scripts/build-site|sync-github-repos|validate-site
+template/                               → READ-ONLY Fluxi reference
+```
+
+## Local development
+
+### Static site
 
 ```bash
-git clone https://github.com/eneelkant/ekbotix.git
-cd ekbotix
+python3 scripts/sync-github-repos/sync.py   # optional refresh
+python3 scripts/build-site/build.py
+python3 scripts/validate-site/validate.py
+python3 -m http.server 8765 --directory docs
+```
+
+### PHP application
+
+```bash
 php -S 0.0.0.0:8080 router-dev.php
 ```
 
-Open `http://localhost:8080/`.
+## GitHub repository sync
 
-### Apache
-
-Point the document root at this repository. `.htaccess` routes clean URLs to `index.php`.
-
-### Environment (optional)
-
-| Variable | Purpose |
-|----------|---------|
-| `EKBOTIX_BASE_URL` | Absolute site URL for canonicals (e.g. `https://example.com`) |
-| `EKBOTIX_CONTACT_EMAIL` | Contact form recipient |
-| `EKBOTIX_SMTP_VERIFY` | `true`/`false` email verifier SMTP probes |
-| `EKBOTIX_SMTP_HELO` | SMTP EHLO domain |
-| `EKBOTIX_LINKEDIN` | Optional LinkedIn URL |
-| `EKBOTIX_ENV` | `production` / `development` |
-
-## Directory structure
-
-```text
-index.php                 Front controller
-.htaccess                 Clean URL routing
-app/                      Config, router, security, helpers, data
-pages/                    Page views
-components/               Header, nav, footer, cards
-assets/                   CSS/JS/images/fonts (production copies)
-products/email-verifier/  PHP verification product + API + tests
-blog/                     Insight article bodies
-docs/                     Audits and licensing
-template/                 READ-ONLY Fluxi reference (not required at runtime)
+```bash
+python3 scripts/sync-github-repos/sync.py
+python3 scripts/build-site/build.py
 ```
 
-## Products
+Metadata is committed to `docs/data/repositories.json` so the site never depends on a live browser API call or exposed token.
 
-### Email Verifier
+## Blog publishing
 
-- UI: `/products/email-verifier`
-- API: `POST /products/email-verifier/api/verify.php`
-- Docs: `products/email-verifier/README.md`, `docs/REACHER-*.md`
+See [docs/BLOG_PUBLISHING.md](docs/BLOG_PUBLISHING.md).
 
-Independent PHP implementation referencing [Reacher check-if-email-exists](https://github.com/reacherhq/check-if-email-exists) for stages and JSON shape. **Not official Reacher.**
+## GitHub Pages deployment
+
+See [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md).
+
+Settings → Pages → **GitHub Actions**. Workflow deploys `docs/` on relevant `main` pushes and supports `workflow_dispatch`.
 
 ## Testing
 
 ```bash
-# Lint all production PHP
+python3 scripts/validate-site/validate.py
+python3 tests/test_static_site.py
 find . -name '*.php' -not -path './template/*' -print0 | xargs -0 -n1 php -l
-
-# Email verifier suite
 php products/email-verifier/tests/run-tests.php
 ```
 
-## Template independence
+## SEO
 
-`/template/` may be deleted without breaking production. Assets live under `/assets/`.
+Unique titles/descriptions, canonical URLs for `https://eneelkant.github.io/ekbotix/…`, Open Graph tags, `docs/sitemap.xml`, `docs/robots.txt`, Article/Person JSON-LD where applicable.
 
-## Licensing
+## Troubleshooting
 
-- Project `LICENSE`: Apache-2.0 (repository root)
-- Fluxi theme: third-party reference under `/template/`
-- Reacher: dual AGPL/commercial — see `docs/REACHER-LICENSE.md` (no Rust sources vendored)
+- **Nested route 404 on refresh:** ensure `.nojekyll` exists and Pages uses Actions/`docs`.
+- **Broken assets on Pages:** rebuild so relative paths match page depth; do not hardcode `/assets/...` from nested pages.
+- **Store stats stale:** run the sync script and rebuild.
+- **PHP contact/API:** not available on GitHub Pages; needs PHP hosting.
 
-## Agent notes
+## License
 
-See `AGENTS.md`.
+Apache-2.0 (repository root). Fluxi template remains third-party reference under `/template/`. Email Verifier is an independent PHP implementation; see `docs/REACHER-LICENSE.md`.

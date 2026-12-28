@@ -20,11 +20,13 @@ Ekbotix is a **personal professional portfolio** for Neelkant E. (AI & Marketing
 - Apache `.htaccess` clean URLs
 - Fluxi-derived assets under `/assets/`
 - Email Verifier under `products/email-verifier/`
+- GitHub Pages static site under `docs/` (Portfolio 2.0) — no PHP at runtime
 
 ## Local run
 
 ```bash
 php -S 0.0.0.0:8080 router-dev.php
+python3 scripts/build-site/build.py && python3 -m http.server 8765 --directory docs
 ```
 
 ## Tests
@@ -32,11 +34,11 @@ php -S 0.0.0.0:8080 router-dev.php
 ```bash
 find . -name '*.php' -not -path './template/*' -print0 | xargs -0 -n1 php -l
 php products/email-verifier/tests/run-tests.php
+python3 scripts/validate-site/validate.py
+python3 tests/test_static_site.py
 ```
 
 ## Docs
 
-- `docs/FLUXI-AUDIT.md`
-- `docs/REACHER-PHP-ANALYSIS.md`
-- `docs/REACHER-LICENSE.md`
-- `docs/EMAIL-VERIFIER-TESTING.md`
+- `docs/ARCHITECTURE.md`, `docs/DEPLOYMENT.md`, `docs/BLOG_PUBLISHING.md`
+- `docs/FLUXI-AUDIT.md`, `docs/REACHER-PHP-ANALYSIS.md`, `docs/REACHER-LICENSE.md`, `docs/EMAIL-VERIFIER-TESTING.md`
