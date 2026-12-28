@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Building an AI-Powered Marketing Intelligence Context Centre | Ekbotix</title>
+  <meta name="description" content="Design a marketing intelligence context store so AI agents reason over governed CRM, campaign, intent, and engagement data—with approval gates for writes.">
+  <link rel="canonical" href="https://eneelkant.github.io/ekbotix/blog/ai-marketing-intelligence-context-centre/">
+  <meta property="og:title" content="Building an AI-Powered Marketing Intelligence Context Centre | Ekbotix">
+  <meta property="og:description" content="Design a marketing intelligence context store so AI agents reason over governed CRM, campaign, intent, and engagement data—with approval gates for writes.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://eneelkant.github.io/ekbotix/blog/ai-marketing-intelligence-context-centre/">
+  <meta property="og:image" content="https://eneelkant.github.io/ekbotix/assets/images/profile/neelkant-portrait.webp">
+  <meta property="og:site_name" content="Ekbotix">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Building an AI-Powered Marketing Intelligence Context Centre | Ekbotix">
+  <meta name="twitter:description" content="Design a marketing intelligence context store so AI agents reason over governed CRM, campaign, intent, and engagement data—with approval gates for writes.">
+  <meta name="twitter:image" content="https://eneelkant.github.io/ekbotix/assets/images/profile/neelkant-portrait.webp">
+  <link rel="icon" href="../../assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../assets/css/site.css">
+  
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Building an AI-Powered Marketing Intelligence Context Centre", "datePublished": "2026-12-17", "dateModified": "2026-12-28", "author": {"@type": "Person", "name": "Neelkant Ekbote"}, "mainEntityOfPage": "https://eneelkant.github.io/ekbotix/blog/ai-marketing-intelligence-context-centre/"}</script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="brand" href="../../index.html" aria-label="Ekbotix home"><span class="brand-mark">E<span>.</span></span> Ekbotix</a>
+      <button class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav"><span></span><span></span><span></span></button>
+      <nav class="nav-links" id="site-nav" aria-label="Primary"><a href="../../index.html">Home</a><a href="../../about/">About</a><a href="../../experience/">Experience</a><a href="../../expertise/">Expertise</a><a href="../../projects/">Projects</a><a href="../../architecture/">Architecture</a><a href="../../blog/">Insights</a><a href="../../store/">Store</a><a href="../../contact/">Contact</a><a class="nav-github" href="https://github.com/eneelkant" rel="noopener noreferrer" target="_blank">GitHub ↗</a></nav>
+    </div>
+  </header>
+  <main id="main">
+  
+        <section class="page-hero"><div class="container prose" style="max-width:48rem">
+          <p class="section-kicker">AI &amp; Automation</p>
+          <h1>Building an AI-Powered Marketing Intelligence Context Centre</h1>
+          <p>Unified context, constrained tools, recommendations with citations, and human approval before automated action.</p>
+          <div class="article-meta">
+            <span>By Neelkant E.</span>
+            <span>Published 2026-12-17</span>
+            <span>Updated 2026-12-28</span>
+            <span>9 min read</span>
+          </div>
+          <div class="tags"><span class='tag'>AI</span><span class='tag'>Context centre</span><span class='tag'>MCP</span><span class='tag'>Governance</span><span class='tag'>RevOps</span></div>
+        </div></section>
+        <section class="section" style="padding-top:0"><div class="container">
+          <div class="toc"><strong>Table of contents</strong><a href="#executive-summary">Executive Summary</a><a href="#business-context">Business Context</a><a href="#the-problem">The Problem</a><a href="#architecture">Architecture</a><a href="#implementation">Implementation</a><a href="#reference-jobs-in-more-detail">Reference jobs in more detail</a><a href="#risks-and-governance">Risks and Governance</a><a href="#build-sequence-for-a-ninety-day-pilot">Build sequence for a ninety-day pilot</a><a href="#recommendations">Recommendations</a><a href="#conclusion">Conclusion</a></div>
+          <article class="prose"><h2 id="executive-summary">Executive Summary</h2>
+<p>AI creates leverage in marketing operations only when it reasons over governed context—not when it improvises from incomplete CRM screenshots and chat history. A Marketing Intelligence Context Centre is an architecture pattern: unify CRM, campaign, intent, engagement, and selected external signals into a controlled context store; apply AI for summarisation and recommendation; require human approval for consequential actions.</p>
+<p>This original Ekbotix article describes how to design that centre for enterprise marketing teams. Demonstration workflows are labelled. No fabricated productivity percentages are presented as audited results. Where LinkedIn narrative describes AI agents and MCP-connected workflows reducing repetitive work, that is cited as a <strong>LinkedIn-stated qualitative outcome</strong>, not an independent metric study.</p>
+<h2 id="business-context">Business Context</h2>
+<p>Marketing stacks produce abundant data and scarce usable context. An AE asks, “Why is this account hot?” and receives three dashboards, a stale spreadsheet, and a Slack thread. An AI assistant asked the same question without architecture will guess confidently.</p>
+<p>Teams adopting AI agents for lead ops, ads operations, reporting, and content face a common failure mode: tools are connected, but context is fragmented, untrusted, or illegally over-permissioned. The Context Centre pattern addresses that by making context a product with owners, schemas, freshness SLAs, and access control—then placing AI above it as a reasoning layer, not as a direct peer of every SaaS API.</p>
+<p>At 66degrees, work spanned AI-powered agents, MCP integrations, and workflows across Salesforce/Account Engagement, ads platforms, and service tools. The architectural lesson is portable: natural-language operations require validation, governance, and auditability—or they recreate shadow IT with better grammar.</p>
+<h2 id="the-problem">The Problem</h2>
+<h3 id="context-sprawl">Context sprawl</h3>
+<p>Relevant account context lives in:</p>
+<ul>
+<li>CRM fields and activity history.</li>
+<li>MAP engagement.</li>
+<li>Ad platforms.</li>
+<li>Web analytics.</li>
+<li>Support tickets.</li>
+<li>Shared drives and slide decks.</li>
+<li>Intent providers.</li>
+</ul>
+<p>Humans stitch these mentally. Naive AI stitching hallucinates joins.</p>
+<h3 id="prompt-time-retrieval-without-contracts">Prompt-time retrieval without contracts</h3>
+<p>Stuffing PDFs into a prompt is not a context centre. Without schemas, citations, and freshness metadata, recommendations are unverifiable.</p>
+<h3 id="action-without-approval">Action without approval</h3>
+<p>Allowing models to update campaigns or CRM records directly skips the control plane. Errors scale faster than human mistakes.</p>
+<h3 id="missing-audit-trail">Missing audit trail</h3>
+<p>If nobody can answer “what context did the model see?” and “what tool did it call?”, the system will not survive security review.</p>
+<h2 id="architecture">Architecture</h2>
+<h3 id="logical-components">Logical components</h3>
+<p><code>`</code>text CRM Data ----------+ Campaign Data -----+ Intent Data -------+--&gt; Unified Context Store --&gt; AI Reasoning Layer Engagement Data ---+              |                      | External Signals --+              |                      v |               Recommendations |                      | |               Human Approval |                      | +---------&gt; Automated Action (CRM · MAP · Ads) <code>`</code></p>
+<h3 id="unified-context-store">Unified context store</h3>
+<p>The store is not necessarily a new vendor. It can be:</p>
+<ul>
+<li>A warehouse mart with well-defined account/person feature tables.</li>
+<li>An operational store fed by ETL/ELT and selective reverse ETL.</li>
+<li>A retrieval layer over approved document corpuses with ACLs.</li>
+</ul>
+<p>Requirements:</p>
+<ul>
+<li>Stable entity IDs (account, person, campaign, opportunity).</li>
+<li>Typed attributes with source and <code>as_of</code> timestamps.</li>
+<li>Explicit unknown/null handling (do not invent values).</li>
+<li>Access policies mirroring CRM sensitivity.</li>
+</ul>
+<h3 id="ai-reasoning-layer">AI reasoning layer</h3>
+<p>Responsibilities:</p>
+<ul>
+<li>Retrieve allowed context for a task.</li>
+<li>Produce structured recommendations (JSON schemas beat prose).</li>
+<li>Cite sources (record IDs, report names, timestamps).</li>
+<li>Refuse when confidence or data freshness is insufficient.</li>
+</ul>
+<h3 id="tooling-via-mcp-or-equivalent">Tooling via MCP or equivalent</h3>
+<p>Expose narrow tools:</p>
+<ul>
+<li><code>context.get_account_brief(account_id)</code></li>
+<li><code>crm.get_opportunity(opp_id)</code></li>
+<li><code>ads.list_campaign_performance(account_id, window)</code></li>
+<li><code>crm.propose_task(...)</code> (proposal only)</li>
+<li><code>crm.apply_approved_change(change_id)</code> (after human approval)</li>
+</ul>
+<p>MCP servers fit this pattern when hosts mediate permissions and users can see tool calls. Broad “do anything in Salesforce” tools are an anti-pattern.</p>
+<h3 id="human-approval-plane">Human approval plane</h3>
+<p>Define action classes:</p>
+<ul>
+<li><strong>Read</strong> — auto-allow under role ACLs.</li>
+<li><strong>Draft</strong> — auto-allow; stored as proposals.</li>
+<li><strong>Low-risk write</strong> — optional auto with rate limits (e.g., add to static list).</li>
+<li><strong>High-risk write</strong> — mandatory approval (owner change, ads budget, mass email).</li>
+</ul>
+<p>Log approver, timestamp, and diff.</p>
+<h2 id="implementation">Implementation</h2>
+<h3 id="step-1-choose-critical-questions">Step 1 — Choose critical questions</h3>
+<p>Build context for a short list of jobs-to-be-done:</p>
+<ul>
+<li>Account briefing for SDR/AE before outreach.</li>
+<li>Campaign anomaly explanation.</li>
+<li>MQL reason explanation for sales accept/reject.</li>
+<li>Weekly pipeline commentary draft for RevOps review.</li>
+</ul>
+<p>If the question set is unbounded, the store never converges.</p>
+<h3 id="step-2-define-feature-marts">Step 2 — Define feature marts</h3>
+<p>Example account brief features (illustrative):</p>
+<ul>
+<li>ICP fit tier and reasons.</li>
+<li>Open opportunities summary.</li>
+<li>Last 30 days high-intent events.</li>
+<li>Top engaged contacts and roles.</li>
+<li>Active plays and last sales disposition.</li>
+<li>Known data gaps.</li>
+</ul>
+<p>Hypothetical demonstration: an account brief that cites <code>intent_last_signal_at</code> older than 21 days should label intent as stale rather than “strong interest.”</p>
+<h3 id="step-3-ingestion-and-quality">Step 3 — Ingestion and quality</h3>
+<ul>
+<li>Batch first for reliability; add streaming only where latency matters.</li>
+<li>Validate schemas on ingest.</li>
+<li>Quarantine failed payloads.</li>
+<li>Publish freshness dashboards (<code>percent of Tier A accounts with CRM context &lt; 24h</code>).</li>
+</ul>
+<h3 id="step-4-retrieval-and-prompts">Step 4 — Retrieval and prompts</h3>
+<ul>
+<li>Retrieve structured features before free-text docs.</li>
+<li>Bound token windows; prefer summaries with links to source systems.</li>
+<li>Include “known unknowns” in the prompt context.</li>
+<li>Prohibit the model from fabricating metrics; instruct it to say “not in context.”</li>
+</ul>
+<h3 id="step-5-actions-and-agents">Step 5 — Actions and agents</h3>
+<ul>
+<li>Separate recommenders from executors.</li>
+<li>Use change tickets or approval UIs for writes.</li>
+<li>Prefer idempotent tools.</li>
+<li>Rate-limit per agent identity.</li>
+</ul>
+<h3 id="step-6-evaluation">Step 6 — Evaluation</h3>
+<p>Measure:</p>
+<ul>
+<li>Citation coverage (recommendations with sources).</li>
+<li>Approval acceptance rate.</li>
+<li>Time saved on briefing tasks (directional internal metric—methodology required).</li>
+<li>Incident count (incorrect updates caught in approval).</li>
+</ul>
+<p>Do not publish unverified ROI. LinkedIn-stated reduction of repetitive work through AI agents and MCP workflows is a qualitative career narrative signal—useful for positioning, not as a quantified customer case study without audit.</p>
+<h2 id="reference-jobs-in-more-detail">Reference jobs in more detail</h2>
+<h3 id="account-briefing">Account briefing</h3>
+<p>Input: account ID. Retrieve fit tier, open opportunities, recent intent, engaged contacts, last dispositions, active plays, and data freshness flags. Output: structured brief with citations and a recommended next action class (research, call, nurture, escalate). Human decides whether to create the task.</p>
+<h3 id="campaign-anomaly-explanation">Campaign anomaly explanation</h3>
+<p>Input: campaign ID and window. Retrieve delivery metrics, CRM conversion counts, tracking change log snippets, and known incidents. Output: ranked hypotheses with evidence (“GTM publish on Tuesday coincides with drop in <code>generate_lead</code>”). Do not allow the model to assert root cause without evidence in context.</p>
+<h3 id="mql-explanation-for-sales">MQL explanation for sales</h3>
+<p>Input: person ID. Retrieve fit/intent/engagement lanes, rule ID, recent activities, and account tier. Output: plain-language reason codes sales can accept or reject against. Store the explanation ID with the MQL for later calibration.</p>
+<p>Hypothetical demonstration: if engagement lane is high solely due to a newsletter click and intent is low, the brief must say so—fluent overselling of weak MQLs destroys trust in the Context Centre faster than missing features.</p>
+<h3 id="knowledge-boundaries">Knowledge boundaries</h3>
+<p>The centre should refuse:</p>
+<ul>
+<li>Legal advice, pricing commitments, or contractual interpretations.</li>
+<li>Inventing win rates not present in the feature mart.</li>
+<li>Cross-account retrieval outside the requester’s ACL.</li>
+</ul>
+<p>Refusal quality is a product feature.</p>
+<h2 id="risks-and-governance">Risks and Governance</h2>
+<h3 id="risks">Risks</h3>
+<ul>
+<li><strong>Confidentiality</strong> — model context leaking across ACLs.</li>
+<li><strong>Prompt injection</strong> via CRM notes or web content retrieved into context.</li>
+<li><strong>Compliance</strong> — training/retention policies for prompts and outputs.</li>
+<li><strong>Over-trust</strong> — fluent briefs that omit adverse signals.</li>
+<li><strong>Cost blow-ups</strong> — unbounded retrieval and tool loops.</li>
+</ul>
+<h3 id="governance-controls">Governance controls</h3>
+<ul>
+<li>Per-role context scopes.</li>
+<li>Redaction of secrets and sensitive PII categories.</li>
+<li>Treat tool outputs as untrusted when re-entering the model.</li>
+<li>Retention limits on prompt logs.</li>
+<li>Kill switch for write tools.</li>
+<li>Security review before production MCP servers receive write scopes.</li>
+</ul>
+<h3 id="operating-model">Operating model</h3>
+<ul>
+<li>Context product owner (RevOps/MarTech).</li>
+<li>AI ops owner for models/tools.</li>
+<li>Weekly error review of rejected approvals.</li>
+<li>Quarterly access recertification.</li>
+</ul>
+<h2 id="build-sequence-for-a-ninety-day-pilot">Build sequence for a ninety-day pilot</h2>
+<p>A pragmatic pilot (labelled demonstration timeline—adjust to your constraints):</p>
+<ul>
+<li><strong>Days 1–15:</strong> pick two jobs-to-be-done; define schemas; inventory source systems and ACL constraints.</li>
+<li><strong>Days 16–35:</strong> stand up account/person feature marts; freshness dashboards; sample briefs without AI.</li>
+<li><strong>Days 36–55:</strong> add AI reasoning with citations; read-only tools only; operator feedback form.</li>
+<li><strong>Days 56–75:</strong> introduce proposal writes for tasks; approval UI; evaluate acceptance and incidents.</li>
+<li><strong>Days 76–90:</strong> decide expand, revise, or stop; publish internal findings with methodology—no vanity ROI slides.</li>
+</ul>
+<p>Success criteria should include trust metrics (approval quality, refusal correctness) alongside speed. A faster wrong brief is not a win.</p>
+<h3 id="relationship-to-mcp-and-n8n">Relationship to MCP and n8n</h3>
+<p>Use MCP for interactive tool access; use n8n for deterministic pipelines that fill the context store and execute approved changes; use the Context Centre as the shared brain. Competing “AI projects” that each scrape CRM differently recreate the fragmentation problem the centre exists to solve.</p>
+<h2 id="recommendations">Recommendations</h2>
+<ol>
+<li><strong>Build the context store before the chatbot.</strong></li>
+<li><strong>Structure recommendations</strong>; demand citations.</li>
+<li><strong>Default writes to approval.</strong></li>
+<li><strong>Expose narrow tools</strong>, especially for CRM and ads.</li>
+<li><strong>Instrument freshness and unknowns.</strong></li>
+<li><strong>Evaluate with real tasks</strong>, not demo prompts alone.</li>
+<li><strong>Label internal pilots</strong> clearly when sharing externally.</li>
+</ol>
+<h2 id="conclusion">Conclusion</h2>
+<p>An AI-powered Marketing Intelligence Context Centre turns fragmented MarTech data into governed context, then applies AI as a supervised reasoning and action layer. The competitive advantage is not a model brand—it is trustworthy context, constrained tools, and auditable human control. That is how AI becomes part of marketing operations architecture instead of a side experiment.</p>
+<hr>
+<p>*This article is original Ekbotix technical writing by Neelkant E. It is not a republication of third-party research.*</p></article>
+          <div class="card" style="margin-top:2rem;max-width:44rem">
+            <h2 style="font-size:1.2rem">Share</h2>
+            <p><a href="https://www.linkedin.com/sharing/share-offsite/?url=https://eneelkant.github.io/ekbotix/blog/ai-marketing-intelligence-context-centre/" target="_blank" rel="noopener noreferrer">LinkedIn</a> ·
+            <a href="https://twitter.com/intent/tweet?url=https://eneelkant.github.io/ekbotix/blog/ai-marketing-intelligence-context-centre/&text=Building an AI-Powered Marketing Intelligence Context Centre" target="_blank" rel="noopener noreferrer">X / Twitter</a> ·
+            <a href="https://eneelkant.github.io/ekbotix/blog/ai-marketing-intelligence-context-centre/">Canonical link</a></p>
+            <h2 style="font-size:1.2rem;margin-top:1rem">Related</h2>
+            <ul><li><a href="../../blog/production-ready-n8n-automation-workflows/">Building Production-Ready Automation Workflows with n8n</a></li><li><a href="../../blog/enterprise-ready-marketing-automation-architecture/">Building an Enterprise-Ready Marketing Automation Architecture</a></li></ul>
+          </div>
+        </div></section>
+        
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <a class="brand" href="../../index.html"><span class="brand-mark">E<span>.</span></span> Ekbotix</a>
+        <p style="margin-top:0.75rem">Neelkant E. — Senior Marketing Automation Specialist | MarTech Architect | CRM &amp; AI Automation Consultant. Engineering Marketing Intelligence. Automating Growth.</p>
+      </div>
+      <div><h3>Explore</h3><a href="../../index.html">Home</a><a href="../../about/">About</a><a href="../../experience/">Experience</a><a href="../../expertise/">Expertise</a><a href="../../projects/">Projects</a><a href="../../architecture/">Architecture</a><a href="../../blog/">Insights</a><a href="../../store/">Store</a><a href="../../contact/">Contact</a></div>
+      <div>
+        <h3>Elsewhere</h3>
+        <a href="https://github.com/eneelkant" rel="noopener noreferrer" target="_blank">GitHub profile</a>
+        <a href="../../store/">GitHub Store</a>
+        <a href="../../blog/">Blog</a>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>© <span id="year"></span> Ekbotix · Neelkant E.</span>
+      <span>Bengaluru, India</span>
+    </div>
+  </footer>
+  <script defer src="../../assets/js/site.js"></script>
+  
+</body>
+</html>

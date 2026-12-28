@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Building a Lead Scoring Framework Using Fit, Intent and Engagement | Ekbotix</title>
+  <meta name="description" content="Separate fit, intent, and engagement into explainable lanes, then combine them into routing decisions marketing and sales can debug together.">
+  <link rel="canonical" href="https://eneelkant.github.io/ekbotix/blog/lead-scoring-fit-intent-engagement/">
+  <meta property="og:title" content="Building a Lead Scoring Framework Using Fit, Intent and Engagement | Ekbotix">
+  <meta property="og:description" content="Separate fit, intent, and engagement into explainable lanes, then combine them into routing decisions marketing and sales can debug together.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://eneelkant.github.io/ekbotix/blog/lead-scoring-fit-intent-engagement/">
+  <meta property="og:image" content="https://eneelkant.github.io/ekbotix/assets/images/profile/neelkant-portrait.webp">
+  <meta property="og:site_name" content="Ekbotix">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Building a Lead Scoring Framework Using Fit, Intent and Engagement | Ekbotix">
+  <meta name="twitter:description" content="Separate fit, intent, and engagement into explainable lanes, then combine them into routing decisions marketing and sales can debug together.">
+  <meta name="twitter:image" content="https://eneelkant.github.io/ekbotix/assets/images/profile/neelkant-portrait.webp">
+  <link rel="icon" href="../../assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../assets/css/site.css">
+  
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Building a Lead Scoring Framework Using Fit, Intent and Engagement", "datePublished": "2026-12-11", "dateModified": "2026-12-28", "author": {"@type": "Person", "name": "Neelkant Ekbote"}, "mainEntityOfPage": "https://eneelkant.github.io/ekbotix/blog/lead-scoring-fit-intent-engagement/"}</script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="brand" href="../../index.html" aria-label="Ekbotix home"><span class="brand-mark">E<span>.</span></span> Ekbotix</a>
+      <button class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav"><span></span><span></span><span></span></button>
+      <nav class="nav-links" id="site-nav" aria-label="Primary"><a href="../../index.html">Home</a><a href="../../about/">About</a><a href="../../experience/">Experience</a><a href="../../expertise/">Expertise</a><a href="../../projects/">Projects</a><a href="../../architecture/">Architecture</a><a href="../../blog/">Insights</a><a href="../../store/">Store</a><a href="../../contact/">Contact</a><a class="nav-github" href="https://github.com/eneelkant" rel="noopener noreferrer" target="_blank">GitHub ↗</a></nav>
+    </div>
+  </header>
+  <main id="main">
+  
+        <section class="page-hero"><div class="container prose" style="max-width:48rem">
+          <p class="section-kicker">CRM &amp; MarTech</p>
+          <h1>Building a Lead Scoring Framework Using Fit, Intent and Engagement</h1>
+          <p>Three-lane scoring with transparent combine rules, decay, and reason codes for sales acceptance.</p>
+          <div class="article-meta">
+            <span>By Neelkant E.</span>
+            <span>Published 2026-12-11</span>
+            <span>Updated 2026-12-28</span>
+            <span>9 min read</span>
+          </div>
+          <div class="tags"><span class='tag'>Lead scoring</span><span class='tag'>Fit</span><span class='tag'>Intent</span><span class='tag'>Engagement</span></div>
+        </div></section>
+        <section class="section" style="padding-top:0"><div class="container">
+          <div class="toc"><strong>Table of contents</strong><a href="#executive-summary">Executive Summary</a><a href="#business-context">Business Context</a><a href="#the-problem">The Problem</a><a href="#architecture">Architecture</a><a href="#implementation">Implementation</a><a href="#platform-implementation-notes">Platform implementation notes</a><a href="#risks-and-governance">Risks and Governance</a><a href="#communication-and-change-management">Communication and change management</a><a href="#recommendations">Recommendations</a><a href="#conclusion">Conclusion</a></div>
+          <article class="prose"><h2 id="executive-summary">Executive Summary</h2>
+<p>Lead scoring works when it separates three questions that marketing automation often collapses into one number: Is this the right company and role (fit)? Is there evidence of active buying interest (intent)? Have they meaningfully interacted with us (engagement)? A framework that scores those dimensions independently—and combines them with transparent rules—produces routing that sales can trust.</p>
+<p>This article documents an original Ekbotix lead scoring architecture for B2B teams using HubSpot, Salesforce, Marketo, Account Engagement, or hybrid stacks. Demonstration thresholds are hypothetical. Do not copy them as benchmarks. No fabricated conversion lifts are claimed. LinkedIn-stated outcomes from prior roles are labelled when mentioned.</p>
+<h2 id="business-context">Business Context</h2>
+<p>Scoring exists to allocate attention. Without it, inbound volume either overwhelms sales or marketing over-nurtures everyone. With a bad score, the opposite happens: SDRs chase newsletter clickers while high-fit demo requests wait behind arbitrary point totals.</p>
+<p>Enterprise teams also need scoring that survives audits and handoffs:</p>
+<ul>
+<li>Why was this lead routed?</li>
+<li>Which model version produced the score?</li>
+<li>Can marketing change weights without silently breaking sales SLAs?</li>
+</ul>
+<p>Fit, intent, and engagement map cleanly onto data you can govern—and onto conversations sales already has (“right account?”, “are they looking now?”, “have they engaged?”).</p>
+<h2 id="the-problem">The Problem</h2>
+<h3 id="single-opaque-scores">Single opaque scores</h3>
+<p>A composite from 0–100 that mixes job title points with email opens teaches no one. When sales disagrees, there is no dimension to debug.</p>
+<h3 id="engagement-masquerading-as-intent">Engagement masquerading as intent</h3>
+<p>Opens and generic blog views are cheap. Treating them as buying intent inflates MQL counts and destroys accept rates.</p>
+<h3 id="fit-ignored-until-too-late">Fit ignored until too late</h3>
+<p>Routing on behaviour alone pulls low-fit volume into scarce queues. Paid channels then “succeed” at generating unqualified MQLs.</p>
+<h3 id="no-decay-or-recycle">No decay or recycle</h3>
+<p>Scores that only rise create permanent hot leads. Real interest decays; models must decay too.</p>
+<h3 id="points-maintained-like-folklore">Points maintained like folklore</h3>
+<p>Undocumented point tables drift as new forms and campaigns appear. Within a year, nobody can explain the number.</p>
+<h2 id="architecture">Architecture</h2>
+<h3 id="three-lane-model">Three-lane model</h3>
+<p><code>`</code>text Fit lane        → fit_score / fit_tier Intent lane     → intent_score / intent_band Engagement lane → engagement_score / engagement_band \              |              / +------ Combine rules ------+ | routing_decision (MQL / nurture / reject / review) <code>`</code></p>
+<h3 id="fit-lane">Fit lane</h3>
+<p>Fit evaluates person + account alignment:</p>
+<ul>
+<li>Account ICP tier (from ICP framework).</li>
+<li>Role seniority and function relevance.</li>
+<li>Geography and segment eligibility.</li>
+<li>Disqualifiers (competitor, student, existing customer in wrong motion).</li>
+</ul>
+<p>Fit should change when enrichment or account data changes—not when someone clicks an email.</p>
+<h3 id="intent-lane">Intent lane</h3>
+<p>Intent captures buying-timed evidence:</p>
+<ul>
+<li>High-intent site actions (pricing, demo, contact sales).</li>
+<li>Product evaluation behaviour (if applicable).</li>
+<li>Explicit requests (callback, RFP).</li>
+<li>Validated third-party intent at account level (optional, corroborated).</li>
+<li>Sales-indicated active evaluation.</li>
+</ul>
+<p>Weight actions by cost of being wrong. A demo request outranks a topic surge.</p>
+<h3 id="engagement-lane">Engagement lane</h3>
+<p>Engagement measures relationship depth and responsiveness:</p>
+<ul>
+<li>Meaningful content consumption (gated high-value assets, webinar attendance).</li>
+<li>Multi-threading across contacts at the account (for ABM contexts).</li>
+<li>Email/SMS replies (not opens alone).</li>
+<li>Recency windows and frequency caps.</li>
+</ul>
+<p>Engagement supports nurturing and prioritisation inside a fit band; it should rarely promote low-fit leads alone into sales queues.</p>
+<h3 id="combination-policy">Combination policy</h3>
+<p>Prefer rules over mysterious weighted sums for the first production version:</p>
+<ul>
+<li><strong>Route to sales</strong> when fit ≥ threshold AND (intent ≥ threshold OR (engagement ≥ threshold AND intent ≥ soft threshold)).</li>
+<li><strong>Marketing nurture</strong> when fit passes but intent/engagement are low.</li>
+<li><strong>Review queue</strong> when intent is high but fit is uncertain.</li>
+<li><strong>Suppress</strong> when disqualified.</li>
+</ul>
+<p>Store component scores and the fired rule ID on the record.</p>
+<h3 id="data-contracts">Data contracts</h3>
+<p>Minimum fields:</p>
+<ul>
+<li><code>fit_score</code>, <code>fit_tier</code>, <code>fit_scored_at</code>, <code>fit_model_version</code></li>
+<li><code>intent_score</code>, <code>intent_band</code>, <code>intent_last_signal_at</code></li>
+<li><code>engagement_score</code>, <code>engagement_band</code>, <code>engagement_decay_at</code></li>
+<li><code>score_combine_rule_id</code></li>
+<li><code>mql_reason_codes</code></li>
+</ul>
+<p>MAP and CRM must agree which system calculates which lane if both can score.</p>
+<h2 id="implementation">Implementation</h2>
+<h3 id="1-inventory-behaviours-and-assign-lanes">1. Inventory behaviours and assign lanes</h3>
+<p>List every form, event, and tracked action. Assign each to fit, intent, engagement, or ignore. Ignoring is a feature—vanity events create score noise.</p>
+<h3 id="2-define-decay">2. Define decay</h3>
+<ul>
+<li>Engagement decays on a half-life (hypothetical demonstration: meaningful engagement decays over 30–60 days).</li>
+<li>Intent decays faster than fit (hypothetical demonstration: high-intent band expires in 7–14 days without corroboration).</li>
+<li>Fit remains until firmographic/role data changes.</li>
+</ul>
+<p>Implement decay with scheduled recalculation, not only on new events.</p>
+<h3 id="3-build-the-calculator-where-it-can-be-tested">3. Build the calculator where it can be tested</h3>
+<p>Options:</p>
+<ul>
+<li>Native MAP scoring for simple rules.</li>
+<li>CRM calculated fields / flows.</li>
+<li>Orchestration job reading warehouse features for advanced models.</li>
+</ul>
+<p>Wherever it lives, require unit-testable examples: given inputs, expect routing decision.</p>
+<h3 id="4-wire-lifecycle-and-sla">4. Wire lifecycle and SLA</h3>
+<p>MQL should mean “passed combine rules and is eligible for sales SLA,” not “hit 50 points.” Pair scoring with:</p>
+<ul>
+<li>Assignment rules.</li>
+<li>Accept/reject dispositions.</li>
+<li>Recycle paths with cool-down.</li>
+</ul>
+<h3 id="5-sales-ux">5. Sales UX</h3>
+<p>Surface the three bands and reason codes in the lead/contact layout. A single number can remain as a summary, but the lanes must be visible.</p>
+<h3 id="6-calibration-loop">6. Calibration loop</h3>
+<p>Weekly during rollout; monthly thereafter:</p>
+<ul>
+<li>Accept rate by rule ID.</li>
+<li>Time-to-touch.</li>
+<li>Opportunity conversion by band combinations.</li>
+<li>False positive review (sales rejects).</li>
+</ul>
+<p>Adjust thresholds with version bumps. Communicate changes.</p>
+<p>In HubSpot and Salesforce programmes across prior roles, LinkedIn-stated narratives have associated CRM and scoring/automation work with contact growth and conversion changes. Treat those as <strong>LinkedIn-stated outcomes pending verification</strong>—your live scoring programme needs its own baseline measurement, not inherited vanity figures.</p>
+<h3 id="hypothetical-scoring-vignette-demonstration-only">Hypothetical scoring vignette (demonstration only)</h3>
+<p>A contact at a Fit A account requests a demo (intent high) but has low historical email engagement. Combine rules should still route to sales. Another contact at Fit C with high blog engagement should not. A Fit A contact with repeated pricing views and a webinar attendance may route even without a form “demo” event if your policy defines that corroboration pattern—and the rule ID should say so.</p>
+<h2 id="platform-implementation-notes">Platform implementation notes</h2>
+<h3 id="hubspot-oriented-patterns">HubSpot-oriented patterns</h3>
+<p>Use calculated properties or custom code actions carefully for lane scores; keep enrollment triggers on decision outputs (<code>routing_decision</code>) rather than raw point churn. Avoid multiple active scoring models writing the same property. Sync outputs to Salesforce with conflict policy: usually CRM receives the decision and reason codes; dual live calculators create drift.</p>
+<h3 id="salesforce-account-engagement-patterns">Salesforce / Account Engagement patterns</h3>
+<p>If scoring lives in Account Engagement or Marketo and CRM is Salesforce, document which engine is authoritative. Opportunity contact roles should not be overwritten by marketing scores. Lead conversion mapping must carry lane fields and rule IDs or sales loses explainability at the exact moment they need it.</p>
+<h3 id="orchestrated-scoring">Orchestrated scoring</h3>
+<p>For advanced feature sets (warehouse intent joins, product usage), compute lanes in a scheduled job and write results via API. Benefits: testability and versioning. Costs: latency. Pair with near-real-time shortcuts for demo requests so high-intent paths do not wait for the batch.</p>
+<h3 id="mql-economics">MQL economics</h3>
+<p>Scoring without capacity planning recreates the original problem. Define maximum daily MQL per queue and overflow to review or nurture. Hypothetical demonstration: if SDRs can work forty MQLs per day acceptably, a model producing two hundred “perfectly scored” MQLs is not successful—it is a backlog generator. Tune thresholds to capacity and quality, not to marketing OKRs alone.</p>
+<h2 id="risks-and-governance">Risks and Governance</h2>
+<h3 id="risks">Risks</h3>
+<ul>
+<li><strong>Goodhart’s law</strong> — teams optimise for MQL volume under the score.</li>
+<li><strong>Dark social blindness</strong> — offline influence under-credited; do not overclaim precision.</li>
+<li><strong>PII over-collection</strong> — scoring is not a reason to store sensitive attributes you do not need.</li>
+<li><strong>Cross-system double counting</strong> — MAP and CRM both increment engagement.</li>
+<li><strong>Silent model edits</strong> — point changes without release notes.</li>
+</ul>
+<h3 id="governance">Governance</h3>
+<ul>
+<li>Scoring council (marketing ops + sales ops) owns versions.</li>
+<li>Change window and rollback plan.</li>
+<li>Documentation of every point-bearing event.</li>
+<li>Ban on open-based intent promotion unless explicitly justified and reviewed.</li>
+<li>Audit log for bulk rescores.</li>
+</ul>
+<h2 id="communication-and-change-management">Communication and change management</h2>
+<p>Announce score model versions the way engineering announces releases: what changed, who is affected, how to report false positives, and when the change lands. Provide a short sales enablement card showing example reason codes. Hypothetical demonstration: swapping intent weights without telling SDRs why “hot” leads suddenly look different will be interpreted as incompetence rather than calibration.</p>
+<p>When accept rates fall after a release, roll back or hotfix with the same discipline—do not quietly nudge points in the UI until the chart looks flattering. Store before/after samples for the scoring council.</p>
+<h3 id="negative-scoring-and-suppression">Negative scoring and suppression</h3>
+<p>Enterprise frameworks need first-class suppression: competitors, students, freemail where inappropriate, litigation holds, and customers in sensitive success states. Negative rules should be visible and tested. A model that only adds points will eventually route someone you must not route.</p>
+<h2 id="recommendations">Recommendations</h2>
+<ol>
+<li><strong>Ship three lanes before fancy ML.</strong> Explainability builds adoption.</li>
+<li><strong>Let intent dominate urgency; let fit dominate eligibility.</strong></li>
+<li><strong>Decay aggressively</strong> on engagement and intent.</li>
+<li><strong>Version everything</strong> and store rule IDs on routed records.</li>
+<li><strong>Calibrate to accept rate</strong>, not to marketing volume targets alone.</li>
+<li><strong>Quarantine uncertain fit + high intent</strong> into review rather than automatic reject or automatic route.</li>
+<li><strong>Label pilots clearly</strong> when sharing internal results externally.</li>
+</ol>
+<h2 id="conclusion">Conclusion</h2>
+<p>Lead scoring is a decision system. Fit, intent, and engagement give you a vocabulary sales and marketing can share, debug, and govern. When those lanes are explicit—and combination rules are versioned—the score stops being theatre and starts being infrastructure for revenue operations.</p>
+<hr>
+<p>*This article is original Ekbotix technical writing by Neelkant E. It is not a republication of third-party research.*</p></article>
+          <div class="card" style="margin-top:2rem;max-width:44rem">
+            <h2 style="font-size:1.2rem">Share</h2>
+            <p><a href="https://www.linkedin.com/sharing/share-offsite/?url=https://eneelkant.github.io/ekbotix/blog/lead-scoring-fit-intent-engagement/" target="_blank" rel="noopener noreferrer">LinkedIn</a> ·
+            <a href="https://twitter.com/intent/tweet?url=https://eneelkant.github.io/ekbotix/blog/lead-scoring-fit-intent-engagement/&text=Building a Lead Scoring Framework Using Fit, Intent and Engagement" target="_blank" rel="noopener noreferrer">X / Twitter</a> ·
+            <a href="https://eneelkant.github.io/ekbotix/blog/lead-scoring-fit-intent-engagement/">Canonical link</a></p>
+            <h2 style="font-size:1.2rem;margin-top:1rem">Related</h2>
+            <ul><li><a href="../../blog/hubspot-salesforce-integration-governance/">HubSpot and Salesforce Integration: Architecture, Data Mapping and Lifecycle Governance</a></li><li><a href="../../blog/enterprise-ready-marketing-automation-architecture/">Building an Enterprise-Ready Marketing Automation Architecture</a></li></ul>
+          </div>
+        </div></section>
+        
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <a class="brand" href="../../index.html"><span class="brand-mark">E<span>.</span></span> Ekbotix</a>
+        <p style="margin-top:0.75rem">Neelkant E. — Senior Marketing Automation Specialist | MarTech Architect | CRM &amp; AI Automation Consultant. Engineering Marketing Intelligence. Automating Growth.</p>
+      </div>
+      <div><h3>Explore</h3><a href="../../index.html">Home</a><a href="../../about/">About</a><a href="../../experience/">Experience</a><a href="../../expertise/">Expertise</a><a href="../../projects/">Projects</a><a href="../../architecture/">Architecture</a><a href="../../blog/">Insights</a><a href="../../store/">Store</a><a href="../../contact/">Contact</a></div>
+      <div>
+        <h3>Elsewhere</h3>
+        <a href="https://github.com/eneelkant" rel="noopener noreferrer" target="_blank">GitHub profile</a>
+        <a href="../../store/">GitHub Store</a>
+        <a href="../../blog/">Blog</a>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>© <span id="year"></span> Ekbotix · Neelkant E.</span>
+      <span>Bengaluru, India</span>
+    </div>
+  </footer>
+  <script defer src="../../assets/js/site.js"></script>
+  
+</body>
+</html>
