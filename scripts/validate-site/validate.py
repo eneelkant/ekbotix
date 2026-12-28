@@ -21,7 +21,13 @@ REQUIRED = [
     "contact/index.html",
     "assets/css/site.css",
     "assets/js/site.js",
+    "assets/js/avatar/avatar-scene.js",
+    "assets/js/avatar/avatar-controller.js",
     "assets/images/favicon.svg",
+    "assets/images/profile/neelkant-portrait.webp",
+    "assets/images/profile/neelkant-avatar-poster.webp",
+    "assets/images/profile/neelkant-original.webp",
+    "assets/models/neelkant-avatar.glb",
     "data/repositories.json",
     "data/articles.json",
     "sitemap.xml",
@@ -65,6 +71,11 @@ def main() -> int:
     ]:
         if not (DOCS / "blog" / slug / "index.html").exists():
             errors.append(f"missing blog article {slug}")
+
+    home = (DOCS / "index.html").read_text(encoding="utf-8", errors="ignore")
+    for needle in ["avatar-mount", "Talk to my AI Avatar", "neelkant-avatar-poster", "avatar-scene.js"]:
+        if needle not in home:
+            errors.append(f"homepage missing {needle}")
 
     if errors:
         print("VALIDATION FAILED")

@@ -1,6 +1,6 @@
 # Ekbotix GitHub Pages site
 
-This directory is the **static** Portfolio 2.0 site deployed to:
+This directory is the **static** Portfolio 3.0 site deployed to:
 
 https://eneelkant.github.io/ekbotix/
 

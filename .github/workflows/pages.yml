@@ -34,9 +34,14 @@ jobs:
         run: |
           set -euo pipefail
           python3 scripts/validate-site/validate.py
+          python3 tests/test_static_site.py
+          python3 tests/test_avatar.py
           test -s docs/index.html
           test -s docs/assets/css/site.css
           test -s docs/assets/js/site.js
+          test -s docs/assets/js/avatar/avatar-scene.js
+          test -s docs/assets/models/neelkant-avatar.glb
+          test -s docs/assets/images/profile/neelkant-portrait.webp
           test -s docs/store/index.html
           test -s docs/blog/index.html
           test -f docs/.nojekyll

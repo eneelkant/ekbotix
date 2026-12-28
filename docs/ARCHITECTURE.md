@@ -30,7 +30,14 @@ Committed HTML under `docs/` is the deployable artifact so Pages never needs a p
 
 ## Design system
 
-Original Ekbotix visual language (Fraunces + Figtree, ink + teal). Inspired by premium editorial portfolios in structure — not a copy of third-party branding or assets.
+Portfolio 3.0: monochrome editorial inspired by Neelkant’s studio portrait, Apple-inspired system font stack (`-apple-system`, SF Pro where available), restrained accents. Structure inspired by premium personal sites — not a copy of third-party branding or assets.
+
+## 3D avatar
+
+- Runtime: `docs/assets/js/avatar/avatar-scene.js` + `avatar-controller.js`
+- Model: `docs/assets/models/neelkant-avatar.glb` (replaceable; morph targets `mouthOpen`, `eyeBlink`, `smile`)
+- Identity textures from the real portrait under `docs/assets/images/profile/`
+- Lazy-loaded near viewport; IntersectionObserver pauses work off-screen; reduced-motion respected
 
 ## Security notes
 
