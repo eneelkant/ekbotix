@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Building AI Agents with MCP: From APIs to Intelligent Workflows | Ekbotix</title>
+  <meta name="description" content="A grounded walkthrough of MCP architecture for marketing and CRM tooling — with security and failure modes included.">
+  <link rel="canonical" href="https://eneelkant.github.io/ekbotix/blog/building-ai-agents-with-mcp/">
+  <meta property="og:title" content="Building AI Agents with MCP: From APIs to Intelligent Workflows | Ekbotix">
+  <meta property="og:description" content="A grounded walkthrough of MCP architecture for marketing and CRM tooling — with security and failure modes included.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://eneelkant.github.io/ekbotix/blog/building-ai-agents-with-mcp/">
+  <meta property="og:site_name" content="Ekbotix">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Building AI Agents with MCP: From APIs to Intelligent Workflows | Ekbotix">
+  <meta name="twitter:description" content="A grounded walkthrough of MCP architecture for marketing and CRM tooling — with security and failure modes included.">
+  <link rel="icon" href="../../assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../assets/css/site.css">
+  
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Building AI Agents with MCP: From APIs to Intelligent Workflows", "datePublished": "2026-11-18", "dateModified": "2026-11-18", "author": {"@type": "Person", "name": "Neelkant Ekbote"}, "mainEntityOfPage": "https://eneelkant.github.io/ekbotix/blog/building-ai-agents-with-mcp/"}</script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="brand" href="../../index.html" aria-label="Ekbotix home"><span class="brand-mark">E<span>.</span></span> Ekbotix</a>
+      <button class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav"><span></span><span></span><span></span></button>
+      <nav class="nav-links" id="site-nav" aria-label="Primary"><a href="../../index.html">Home</a><a href="../../about/">About</a><a href="../../work/">Work</a><a href="../../store/">Store</a><a href="../../blog/">Blog</a><a href="../../research/">Research</a><a href="../../contact/">Contact</a><a class="nav-github" href="https://github.com/eneelkant" rel="noopener noreferrer" target="_blank">GitHub ↗</a></nav>
+    </div>
+  </header>
+  <main id="main">
+  
+        <section class="page-hero"><div class="container prose" style="max-width:48rem">
+          <p class="section-kicker">MCP &amp; AI Agents</p>
+          <h1>Building AI Agents with MCP: From APIs to Intelligent Workflows</h1>
+          <p>Model Context Protocol patterns for tools, auth, error handling, and human-in-the-loop controls.</p>
+          <div class="article-meta">
+            <span>By Neelkant E.</span>
+            <span>Published 2026-11-18</span>
+            <span>Updated 2026-11-18</span>
+            <span>10 min read</span>
+          </div>
+          <div class="tags"><span class='tag'>MCP</span><span class='tag'>AI agents</span><span class='tag'>APIs</span><span class='tag'>Security</span></div>
+        </div></section>
+        <section class="section" style="padding-top:0"><div class="container">
+          <div class="toc"><strong>Table of contents</strong><a href="#agents-need-tools-not-vibes">Agents need tools, not vibes</a><a href="#mcp-architecture-in-brief">MCP architecture in brief</a><a href="#designing-tools-for-martech">Designing tools for MarTech</a><a href="#authentication">Authentication</a><a href="#security-boundaries">Security boundaries</a><a href="#error-handling">Error handling</a><a href="#practical-example-flow">Practical example flow</a><a href="#closing">Closing</a><a href="#resources-vs-tools">Resources vs tools</a><a href="#testing-mcp-servers">Testing MCP servers</a><a href="#observability-for-agents">Observability for agents</a><a href="#human-in-the-loop-patterns">Human-in-the-loop patterns</a><a href="#where-ekbotix-experiments-fit">Where Ekbotix experiments fit</a><a href="#closing-reminder">Closing reminder</a><a href="#versioning-tools">Versioning tools</a><a href="#multi-server-compositions">Multi-server compositions</a><a href="#evaluation">Evaluation</a><a href="#prompting-for-tool-use">Prompting for tool use</a><a href="#local-development-loop">Local development loop</a><a href="#threat-model-sketch">Threat model sketch</a><a href="#operator-experience">Operator experience</a><a href="#appendix-checklist-before-production-scopes">Appendix: checklist before production scopes</a></div>
+          <article class="prose"><h2 id="agents-need-tools-not-vibes">Agents need tools, not vibes</h2>
+<p>An AI agent that “helps marketing” without constrained tools will invent actions. Model Context Protocol (MCP) gives hosts a structured way to expose tools and resources. This demonstration article explains practical MCP patterns for API-backed workflows. It is technical guidance, not a claim of production certification.</p>
+<h2 id="mcp-architecture-in-brief">MCP architecture in brief</h2>
+<p>At a high level:</p>
+<ul>
+<li><strong>Host</strong> — the agent runtime (for example Cursor or another MCP-capable client).</li>
+<li><strong>Server</strong> — a process that advertises tools/resources.</li>
+<li><strong>Tools</strong> — typed operations (create lead, fetch campaign, verify email).</li>
+<li><strong>Resources</strong> — readable context (schemas, docs, datasets).</li>
+</ul>
+<p>The agent proposes tool calls; the host mediates permissions and display.</p>
+<h2 id="designing-tools-for-martech">Designing tools for MarTech</h2>
+<p>Good tools are narrow:</p>
+<ul>
+<li><code>crm.get_contact(email)</code> instead of <code>crm.do_anything</code>.</li>
+<li><code>ads.list_campaigns(account_id)</code> with explicit account scoping.</li>
+<li><code>verify.email(address)</code> returning structured reachability, not prose.</li>
+</ul>
+<p>Include JSON schemas for inputs and outputs. Ambiguous tools produce ambiguous behaviour.</p>
+<h2 id="authentication">Authentication</h2>
+<p>Never embed long-lived secrets in prompts.</p>
+<ul>
+<li>Prefer OAuth or short-lived tokens stored in the host secret store.</li>
+<li>Scope tokens to least privilege (read-only where possible).</li>
+<li>Rotate credentials; log which tool used which client ID — not the secret value.</li>
+</ul>
+<p>Hypothetical: a Salesforce MCP server should use an external client / connected app pattern with constrained scopes, not a shared admin password.</p>
+<h2 id="security-boundaries">Security boundaries</h2>
+<p>Assume the model can be prompt-injected:</p>
+<ul>
+<li>Deny destructive tools by default (delete, mass update).</li>
+<li>Require confirmation for writes above a risk threshold.</li>
+<li>Allowlist domains and objects.</li>
+<li>Redact PII in logs.</li>
+</ul>
+<p>Treat tool results as untrusted input when feeding them back into the model.</p>
+<h2 id="error-handling">Error handling</h2>
+<p>APIs fail. Agents should surface failures clearly:</p>
+<ul>
+<li>Distinguish auth errors, validation errors, and upstream 5xx.</li>
+<li>Retry only idempotent reads by default.</li>
+<li>Return structured error objects tools can parse.</li>
+</ul>
+<p>A silent retry loop that creates duplicate CRM records is worse than a visible failure.</p>
+<h2 id="practical-example-flow">Practical example flow</h2>
+<ol>
+<li>User asks to qualify a list of emails before HubSpot import.</li>
+<li>Agent calls <code>verify.email</code> per address (rate-limited).</li>
+<li>Agent writes a summary table of safe / risky / invalid / unknown.</li>
+<li>Human approves which rows enter CRM.</li>
+<li>Agent calls <code>crm.upsert_contact</code> only for approved rows.</li>
+</ol>
+<p>This pattern appears across Ekbotix-related repositories exploring MCP for Salesforce, ads, and email validation.</p>
+<h2 id="closing">Closing</h2>
+<p>MCP is infrastructure for accountable agents. The hard part is product thinking: which tools exist, who may call them, and what happens when the world returns an error.</p>
+<h2 id="resources-vs-tools">Resources vs tools</h2>
+<p>Resources are for reading context (OpenAPI snippets, field dictionaries, playbooks). Tools are for actions. Mixing them confuses hosts and operators. Keep resource URIs stable so prompts can cite them.</p>
+<h2 id="testing-mcp-servers">Testing MCP servers</h2>
+<p>Add contract tests:</p>
+<ul>
+<li>Invalid auth returns a clear error.</li>
+<li>Missing required fields fail validation before the upstream API call.</li>
+<li>Rate-limit responses are surfaced.</li>
+<li>Golden fixtures for successful tool outputs.</li>
+</ul>
+<p>Run servers locally with stubbed APIs in CI. Do not require live Salesforce or ads accounts for every pull request.</p>
+<h2 id="observability-for-agents">Observability for agents</h2>
+<p>Log: tool name, latency, success/failure, and a redacted argument fingerprint. Do not log full email bodies or access tokens. When debugging a bad CRM write, you need the correlation ID more than the model’s chain-of-thought.</p>
+<h2 id="human-in-the-loop-patterns">Human-in-the-loop patterns</h2>
+<ul>
+<li>Draft → approve → execute for outbound messages.</li>
+<li>Batch preview tables before bulk upserts.</li>
+<li>Dual control for production credential rotation.</li>
+</ul>
+<p>Agents accelerate operators; they should not silently become the operator of record.</p>
+<h2 id="where-ekbotix-experiments-fit">Where Ekbotix experiments fit</h2>
+<p>Public repositories under the eneelkant account explore Salesforce MCP setup, email verification MCP servers, and ads-related plugins. Inspect each README for maturity. Experimental does not mean production-ready.</p>
+<h2 id="closing-reminder">Closing reminder</h2>
+<p>Intelligent workflows earn trust through boring engineering: schemas, auth, tests, and limits.</p>
+<h2 id="versioning-tools">Versioning tools</h2>
+<p>Treat tool schemas like APIs: additive changes preferred, breaking changes versioned (<code>crm.upsert_contact.v2</code>). Hosts and prompts that hardcode argument names will break otherwise. Publish a changelog beside the server.</p>
+<h2 id="multi-server-compositions">Multi-server compositions</h2>
+<p>Real work spans CRM + verification + docs search. Compose multiple MCP servers in the host rather than building a monolith server that does everything. Isolation improves blast-radius control when one integration misbehaves.</p>
+<h2 id="evaluation">Evaluation</h2>
+<p>Maintain a small eval set of prompts and expected tool traces. When you change prompts or models, re-run the eval. Agent quality regresses silently without it. Keep eval data free of production PII.</p>
+<h2 id="prompting-for-tool-use">Prompting for tool use</h2>
+<p>Prompts should name available tools and when not to call them. “Always call CRM write” is harmful. Prefer: “Call verification first; only upsert after human approval when confidence is low or reachability is unknown.”</p>
+<p>Include examples of refusal: requests to export entire contact databases, disable MFA, or spam sequences should be declined by policy text in the system prompt and by missing tools.</p>
+<h2 id="local-development-loop">Local development loop</h2>
+<ol>
+<li>Run MCP server with mock backend.</li>
+<li>Connect host.</li>
+<li>Exercise each tool manually.</li>
+<li>Run contract tests.</li>
+<li>Point to staging credentials.</li>
+<li>Only then consider production scopes.</li>
+</ol>
+<p>Skipping mocks is how teams discover rate limits the hard way.</p>
+<h2 id="threat-model-sketch">Threat model sketch</h2>
+<p>Consider an attacker who controls a CRM note field that later enters the agent context. That is classic indirect prompt injection. Mitigations include: sanitising tool outputs, refusing free-form “run this SQL” tools, and requiring allowlisted object names. Security for agents is application security with a stochastic component.</p>
+<h2 id="operator-experience">Operator experience</h2>
+<p>Surfaces should show pending tool calls with arguments before execution for high-risk actions. Transcript export helps audits. If operators cannot explain what the agent did last Tuesday, the system is not operable.</p>
+<h2 id="appendix-checklist-before-production-scopes">Appendix: checklist before production scopes</h2>
+<p>Mocks green, contract tests green, staging credentials only, write tools behind approval, logging redaction verified, rate limits documented, owner on-call identified.</p>
+<hr>
+<p>*Demonstration article for the Ekbotix blog. Not a previously published external paper, client case study, or peer-reviewed claim.*</p></article>
+          <div class="card" style="margin-top:2rem;max-width:44rem">
+            <h2 style="font-size:1.2rem">Share</h2>
+            <p><a href="https://www.linkedin.com/sharing/share-offsite/?url=https://eneelkant.github.io/ekbotix/blog/building-ai-agents-with-mcp/" target="_blank" rel="noopener noreferrer">LinkedIn</a> ·
+            <a href="https://twitter.com/intent/tweet?url=https://eneelkant.github.io/ekbotix/blog/building-ai-agents-with-mcp/&text=Building AI Agents with MCP: From APIs to Intelligent Workflows" target="_blank" rel="noopener noreferrer">X / Twitter</a> ·
+            <a href="https://eneelkant.github.io/ekbotix/blog/building-ai-agents-with-mcp/">Canonical link</a></p>
+            <h2 style="font-size:1.2rem;margin-top:1rem">Related</h2>
+            <ul><li><a href="../../blog/scalable-marketing-automation-hubspot-salesforce/">Building a Scalable Marketing Automation Architecture with HubSpot and Salesforce</a></li><li><a href="../../blog/automated-seo-backlink-research-workflow/">How to Build an Automated SEO and Backlink Research Workflow</a></li></ul>
+          </div>
+        </div></section>
+        
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <a class="brand" href="../../index.html"><span class="brand-mark">E<span>.</span></span> Ekbotix</a>
+        <p style="margin-top:0.75rem">Neelkant E. — AI &amp; Marketing Automation Specialist. Building intelligent systems that turn repetitive work into automated workflows.</p>
+      </div>
+      <div><h3>Explore</h3><a href="../../index.html">Home</a><a href="../../about/">About</a><a href="../../work/">Work</a><a href="../../store/">Store</a><a href="../../blog/">Blog</a><a href="../../research/">Research</a><a href="../../contact/">Contact</a></div>
+      <div>
+        <h3>Elsewhere</h3>
+        <a href="https://github.com/eneelkant" rel="noopener noreferrer" target="_blank">GitHub profile</a>
+        <a href="../../store/">GitHub Store</a>
+        <a href="../../blog/">Blog</a>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>© <span id="year"></span> Ekbotix · Neelkant E.</span>
+      <span>Bengaluru, India</span>
+    </div>
+  </footer>
+  <script defer src="../../assets/js/site.js"></script>
+</body>
+</html>
