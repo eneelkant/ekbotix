@@ -1,0 +1,78 @@
+{
+  "categories": [
+    "AI & Automation",
+    "Marketing Technology",
+    "CRM & MarTech",
+    "Marketing Analytics",
+    "Developer Tools",
+    "MCP & AI Agents",
+    "SEO & Growth Engineering"
+  ],
+  "articles": [
+    {
+      "slug": "scalable-marketing-automation-hubspot-salesforce",
+      "title": "Building a Scalable Marketing Automation Architecture with HubSpot and Salesforce",
+      "subtitle": "A practical blueprint for lifecycle stages, lead qualification, sync design, and reporting without inventing vanity metrics.",
+      "category": "CRM & MarTech",
+      "tags": ["HubSpot", "Salesforce", "Lifecycle", "Data quality"],
+      "published": "2026-11-12",
+      "updated": "2026-11-12",
+      "reading_minutes": 9,
+      "featured": true,
+      "excerpt": "How to design CRM and MAP architecture so contacts, lifecycle stages, and sync jobs stay coherent as volume grows.",
+      "file": "scalable-marketing-automation-hubspot-salesforce.md"
+    },
+    {
+      "slug": "building-ai-agents-with-mcp",
+      "title": "Building AI Agents with MCP: From APIs to Intelligent Workflows",
+      "subtitle": "Model Context Protocol patterns for tools, auth, error handling, and human-in-the-loop controls.",
+      "category": "MCP & AI Agents",
+      "tags": ["MCP", "AI agents", "APIs", "Security"],
+      "published": "2026-11-18",
+      "updated": "2026-11-18",
+      "reading_minutes": 10,
+      "featured": false,
+      "excerpt": "A grounded walkthrough of MCP architecture for marketing and CRM tooling — with security and failure modes included.",
+      "file": "building-ai-agents-with-mcp.md"
+    },
+    {
+      "slug": "automated-seo-backlink-research-workflow",
+      "title": "How to Build an Automated SEO and Backlink Research Workflow",
+      "subtitle": "Competitor research, enrichment, and Sheets-friendly pipelines without pretending every metric is gospel.",
+      "category": "SEO & Growth Engineering",
+      "tags": ["SEO", "Automation", "Playwright", "Sheets"],
+      "published": "2026-11-22",
+      "updated": "2026-11-22",
+      "reading_minutes": 8,
+      "featured": false,
+      "excerpt": "Design an off-page research workflow that combines discovery, enrichment, and review queues.",
+      "file": "automated-seo-backlink-research-workflow.md"
+    },
+    {
+      "slug": "marketing-attribution-ga4-gtm-crm",
+      "title": "Marketing Attribution with GA4, GTM and CRM Integration",
+      "subtitle": "UTMs, events, and closed-loop reporting patterns that keep source truth honest.",
+      "category": "Marketing Analytics",
+      "tags": ["GA4", "GTM", "Attribution", "CRM"],
+      "published": "2026-11-28",
+      "updated": "2026-11-28",
+      "reading_minutes": 9,
+      "featured": false,
+      "excerpt": "Connect campaign tracking to CRM outcomes with clear taxonomy and realistic attribution expectations.",
+      "file": "marketing-attribution-ga4-gtm-crm.md"
+    },
+    {
+      "slug": "production-ready-n8n-automation-workflows",
+      "title": "Building Production-Ready Automation Workflows with n8n",
+      "subtitle": "Retries, logging, secrets, and deployment habits that keep automations operable.",
+      "category": "AI & Automation",
+      "tags": ["n8n", "APIs", "Monitoring", "Security"],
+      "published": "2026-12-04",
+      "updated": "2026-12-04",
+      "reading_minutes": 10,
+      "featured": false,
+      "excerpt": "Treat n8n workflows like software: error handling, observability, and least-privilege credentials.",
+      "file": "production-ready-n8n-automation-workflows.md"
+    }
+  ]
+}

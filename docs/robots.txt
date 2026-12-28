@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://eneelkant.github.io/ekbotix/sitemap.xml
