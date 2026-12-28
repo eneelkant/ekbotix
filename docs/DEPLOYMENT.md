@@ -9,6 +9,9 @@
 
 Live URL: https://eneelkant.github.io/ekbotix/
 
+Key 4.0 routes: `/experience/`, `/resume/`, `/expertise/`, `/projects/`, `/architecture/`, `/blog/`, `/store/`.
+Portrait and 3D avatar assets must not be reintroduced.
+
 ## Local static preview
 
 ```bash

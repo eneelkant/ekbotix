@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
-"""Build the Ekbotix static GitHub Pages site under docs/."""
+"""Build the Ekbotix 4.0 static GitHub Pages site under docs/."""
 
 from __future__ import annotations
 
 import html
 import json
 import re
+import shutil
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -22,6 +23,9 @@ SITE = load_json("site.json")
 REPOS = load_json("repositories.json")
 ARTICLES = load_json("articles.json")
 PROJECTS = load_json("projects.json")
+EXPERIENCE = load_json("experience.json")
+EXPERTISE = load_json("expertise.json")
+DIAGRAMS = load_json("diagrams.json")
 
 
 def e(text: str | None) -> str:
@@ -29,7 +33,6 @@ def e(text: str | None) -> str:
 
 
 def depth_prefix(path: str) -> str:
-    # path like '', 'about/', 'store/projects/foo/'
     parts = [p for p in path.strip("/").split("/") if p]
     return "" if not parts else "../" * len(parts)
 
@@ -42,14 +45,12 @@ def abs_url(path: str) -> str:
 
 
 def href(path: str, page_path: str = "") -> str:
-    """Build a relative href from page_path (e.g. 'store/', 'blog/slug/') to site path."""
     if path.startswith("http"):
         return path
     depth = depth_prefix(page_path)
     if path == "/":
         return f"{depth}index.html" if depth else "./"
     clean = path.strip("/")
-    # Files with extensions must not gain a trailing slash.
     if "." in clean.split("/")[-1]:
         return f"{depth}{clean}"
     return f"{depth}{clean}/"
@@ -59,6 +60,11 @@ def md_inline(text: str) -> str:
     text = e(text)
     text = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", text)
     text = re.sub(r"`(.+?)`", r"<code>\1</code>", text)
+    text = re.sub(
+        r"\[([^\]]+)\]\((https?://[^)]+)\)",
+        r'<a href="\2" rel="noopener noreferrer" target="_blank">\1</a>',
+        text,
+    )
     return text
 
 
@@ -68,6 +74,9 @@ def render_markdown(md: str) -> tuple[str, list[tuple[str, str]]]:
     toc: list[tuple[str, str]] = []
     in_ul = False
     in_ol = False
+    in_code = False
+    code_lang = ""
+    code_buf: list[str] = []
     para: list[str] = []
 
     def flush_para():
@@ -85,8 +94,32 @@ def render_markdown(md: str) -> tuple[str, list[tuple[str, str]]]:
             out.append("</ol>")
             in_ol = False
 
+    def flush_code():
+        nonlocal in_code, code_lang, code_buf
+        raw = "\n".join(code_buf)
+        if code_lang == "mermaid":
+            out.append(f'<div class="diagram-card"><pre class="mermaid">{e(raw)}</pre></div>')
+        else:
+            out.append(f"<pre><code>{e(raw)}</code></pre>")
+        in_code = False
+        code_lang = ""
+        code_buf = []
+
     for raw in lines:
-        line = raw.rstrip()
+        line = raw.rstrip("\n")
+        if in_code:
+            if line.strip().startswith("```"):
+                flush_code()
+            else:
+                code_buf.append(line)
+            continue
+        if line.strip().startswith("```"):
+            flush_para()
+            close_lists()
+            in_code = True
+            code_lang = line.strip()[3:].strip().lower()
+            code_buf = []
+            continue
         if not line.strip():
             flush_para()
             close_lists()
@@ -136,7 +169,18 @@ def render_markdown(md: str) -> tuple[str, list[tuple[str, str]]]:
         para.append(line.strip())
     flush_para()
     close_lists()
+    if in_code:
+        flush_code()
     return "\n".join(out), toc
+
+
+def mermaid_scripts() -> str:
+    return """
+  <script type="module">
+    import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+    mermaid.initialize({ startOnLoad: true, theme: 'neutral', securityLevel: 'strict' });
+  </script>
+"""
 
 
 def layout(
@@ -152,10 +196,12 @@ def layout(
 ) -> str:
     depth = depth_prefix(path)
     page_title = title if title.endswith("Ekbotix") else f"{title} | Ekbotix"
-    canonical = abs_url(path if path.endswith("/") or path == "" else path + "/")
     if path in ("", "/"):
         canonical = abs_url("/")
-    og_image = abs_url("/assets/images/profile/neelkant-portrait.webp")
+    else:
+        clean = path if path.endswith("/") else path + "/"
+        canonical = abs_url(clean)
+    og_image = abs_url("/assets/images/favicon.svg")
     nav_html = []
     for item in SITE["nav"]:
         current = item["href"].rstrip("/") == ("/" + path.strip("/")).rstrip("/") or (
@@ -171,6 +217,28 @@ def layout(
     schema_tag = ""
     if schema:
         schema_tag = f'<script type="application/ld+json">{json.dumps(schema, ensure_ascii=False)}</script>'
+    breadcrumb = None
+    if path not in ("", "/"):
+        crumbs = [{"@type": "ListItem", "position": 1, "name": "Home", "item": abs_url("/")}]
+        parts = [p for p in path.strip("/").split("/") if p]
+        acc = []
+        for i, part in enumerate(parts, start=2):
+            acc.append(part)
+            crumbs.append(
+                {
+                    "@type": "ListItem",
+                    "position": i,
+                    "name": part.replace("-", " ").title(),
+                    "item": abs_url("/".join(acc) + "/"),
+                }
+            )
+        breadcrumb = {
+            "@context": "https://schema.org",
+            "@type": "BreadcrumbList",
+            "itemListElement": crumbs,
+        }
+    if breadcrumb:
+        schema_tag += f'<script type="application/ld+json">{json.dumps(breadcrumb, ensure_ascii=False)}</script>'
     footer_nav = "".join(
         f'<a href="{e(href(i["href"], path))}">{e(i["label"])}</a>' for i in SITE["nav"]
     )
@@ -188,7 +256,7 @@ def layout(
   <meta property="og:url" content="{e(canonical)}">
   <meta property="og:image" content="{e(og_image)}">
   <meta property="og:site_name" content="Ekbotix">
-  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="{e(page_title)}">
   <meta name="twitter:description" content="{e(description)}">
   <meta name="twitter:image" content="{e(og_image)}">
@@ -219,8 +287,9 @@ def layout(
       <div>
         <h3>Elsewhere</h3>
         <a href="{e(SITE['github'])}" rel="noopener noreferrer" target="_blank">GitHub profile</a>
+        <a href="{e(SITE.get('linkedin', '#'))}" rel="noopener noreferrer" target="_blank">LinkedIn</a>
         <a href="{e(href('/store/', path))}">GitHub Store</a>
-        <a href="{e(href('/blog/', path))}">Blog</a>
+        <a href="{e(href('/resume/', path))}">Resume</a>
       </div>
     </div>
     <div class="container footer-bottom">
@@ -245,9 +314,30 @@ def write_page(rel_dir: str, html_doc: str):
     print("wrote", path.relative_to(ROOT))
 
 
+def article_by_slug(slug: str):
+    return next((a for a in ARTICLES["articles"] if a["slug"] == slug), None)
+
+
+def diagram_block(diagram_id: str, page_path: str = "") -> str:
+    d = next((x for x in DIAGRAMS["diagrams"] if x["id"] == diagram_id), None)
+    if not d:
+        return ""
+    mmd = (DATA / "diagrams" / d["file"]).read_text(encoding="utf-8")
+    return f"""
+    <div class="diagram-card" id="{e(d['id'])}">
+      <h3>{e(d['title'])}</h3>
+      <p>{e(d['summary'])}</p>
+      <pre class="mermaid" role="img" aria-label="{e(d['title'])}: {e(d['summary'])}">{e(mmd)}</pre>
+      <p style="margin:0.75rem 0 0;font-size:0.85rem"><a href="{e(href('/architecture/#' + d['id'], page_path))}">Open in Architecture library</a>
+      · <a href="{e(href('/data/diagrams/' + d['file'], page_path))}" download>Download Mermaid source</a></p>
+    </div>"""
+
+
 def build_home():
     featured = [r for r in REPOS["repositories"] if r.get("featured")][:6]
     articles = ARTICLES["articles"][:3]
+    roles = EXPERIENCE["roles"][:3]
+    cases = PROJECTS.get("cases", [])[:3]
     cards = []
     for r in featured:
         cards.append(
@@ -268,131 +358,143 @@ def build_home():
           <div class="card-stats"><span>{e(a['published'])}</span><span>{a['reading_minutes']} min</span></div>
         </article>"""
         )
-    evolution = [
+    role_cards = []
+    for r in roles:
+        role_cards.append(
+            f"""<article class="card">
+          <div class="card-meta"><span class="pill">{e(r['period'])}</span></div>
+          <h3>{e(r['title'])}</h3>
+          <p><strong>{e(r['company'])}</strong> · {e(r.get('location', ''))}</p>
+          <p>{e(r['overview'])}</p>
+        </article>"""
+        )
+    case_cards = []
+    for c in cases:
+        case_cards.append(
+            f"""<article class="card">
+          <div class="card-meta"><span class="pill">{e(c['company'])}</span></div>
+          <h3><a href="{e(href('/projects/' + c['slug'] + '/', ''))}">{e(c['title'])}</a></h3>
+          <p>{e(c['problem'])}</p>
+        </article>"""
+        )
+    domains = "".join(
+        f"""<article class="card"><h3><a href="{e(href('/expertise/#' + d['slug'], ''))}">{e(d['title'])}</a></h3><p>{e(d['overview'])}</p></article>"""
+        for d in EXPERTISE["domains"]
+    )
+    evo_steps = [
         "Digital Marketing",
         "Marketing Automation",
         "CRM & MarTech",
         "Data & Analytics",
         "AI Automation",
-        "AI Agents",
+        "AI Agents & MCP",
     ]
     evo = []
-    for i, step in enumerate(evolution):
+    for i, step in enumerate(evo_steps):
         evo.append(f"<li>{e(step)}</li>")
-        if i < len(evolution) - 1:
+        if i < len(evo_steps) - 1:
             evo.append('<li aria-hidden="true">→</li>')
-    skills = {
-        "Marketing Automation": ["HubSpot", "Salesforce Account Engagement", "Campaign automation", "Lead routing"],
-        "CRM & MarTech": ["Salesforce", "CRM sync", "Lifecycle ops", "Preference centres"],
-        "AI & Agent Development": ["MCP", "LLM workflows", "Agent tooling", "Human-in-the-loop"],
-        "Data Analytics": ["GA4", "GTM", "BigQuery", "Looker Studio"],
-        "API Integrations": ["REST APIs", "Webhooks", "Apps Script", "n8n / Zapier"],
-        "Developer Tools": ["PHP", "Python", "JavaScript", "TypeScript", "GitHub"],
-    }
-    skill_html = []
-    for title, tags in skills.items():
-        skill_html.append(
-            "<div class='skill-group'><h3>"
-            + e(title)
-            + "</h3><div class='tags'>"
-            + "".join(f"<span class='tag'>{e(t)}</span>" for t in tags)
-            + "</div></div>"
-        )
+    specs = " · ".join(
+        [
+            "Marketing Automation",
+            "CRM Architecture",
+            "MarTech",
+            "Revenue Operations",
+            "AI Agents",
+            "MCP",
+        ]
+    )
     body = f"""
     <section class="hero" aria-label="Introduction">
-      <div class="hero-grid">
-        <div>
-          <div class="hero-brand">Ekbotix · {e(SITE['person'])}</div>
-          <h1>Building intelligent systems. Automating what matters.</h1>
-          <p class="hero-roles">Marketing Automation · MarTech · CRM Architecture · AI Agents · MCP · Developer Tools</p>
-          <p class="hero-lead">I'm Neelkant — a technology and marketing automation specialist building intelligent workflows, AI-powered tools, CRM integrations and developer systems.</p>
-          <p class="hero-support">{e(SITE['description'])}</p>
-          <div class="btn-row">
-            <a class="btn btn-primary" href="{e(href('/work/', ''))}">Explore My Work</a>
-            <a class="btn btn-accent" href="{e(href('/store/', ''))}">Explore GitHub Store</a>
-            <button class="btn btn-secondary" type="button" data-avatar-talk-proxy>Talk to My Avatar</button>
-          </div>
-          <div class="scroll-hint" aria-hidden="true"><span></span> Scroll</div>
+      <div class="hero-inner">
+        <div class="hero-brand">Ekbotix · {e(SITE['person'])}</div>
+        <h1>{e(SITE['tagline'])}</h1>
+        <p class="hero-roles">{e(specs)}</p>
+        <p class="hero-lead">{e(SITE['description'])}</p>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="{e(href('/experience/', ''))}">Explore Experience</a>
+          <a class="btn btn-accent" href="{e(href('/blog/', ''))}">View Technical Insights</a>
+          <a class="btn btn-secondary" href="{e(href('/store/', ''))}">Explore GitHub Projects</a>
         </div>
-        <aside class="avatar-panel" data-avatar-panel aria-label="Interactive 3D speaking avatar of Neelkant">
-          <div class="avatar-stage">
-            <div id="avatar-mount" data-asset-base="">
-              <img data-avatar-poster src="assets/images/profile/neelkant-avatar-poster.webp" width="720" height="720" alt="Portrait of Neelkant E. — cinematic monochrome studio photograph used as the avatar identity reference">
-            </div>
-          </div>
-          <div class="avatar-controls">
-            <div class="avatar-status" data-avatar-status>Idle · WebGL avatar</div>
-            <p class="avatar-caption" data-avatar-caption>Hi, I'm Neelkant. Welcome to Ekbotix.</p>
-            <div class="btn-row" style="margin-top:0">
-              <button class="btn btn-primary" type="button" data-avatar-talk>Talk to my AI Avatar</button>
-              <button class="btn btn-secondary" type="button" data-avatar-stop hidden>Stop</button>
-            </div>
-            <div class="avatar-prompts" data-avatar-prompts aria-label="Suggested questions"></div>
-          </div>
-        </aside>
+        <div class="scroll-hint" aria-hidden="true"><span></span> Scroll</div>
       </div>
     </section>
     <section class="section">
       <div class="container">
-        <p class="section-kicker">Personal introduction</p>
-        <h2>Systems that connect data, tools, and teams</h2>
-        <p>Ekbotix is my personal technology brand — not an agency site. I design and ship automation that stays inspectable: clear ownership, honest uncertainty, and code you can open on GitHub.</p>
+        <p class="section-kicker">Professional introduction</p>
+        <h2>Systems that connect strategy, CRM, data and automation</h2>
+        <p>{e(EXPERIENCE['summary'])}</p>
+        <p style="font-size:0.9rem">Experience duration (LinkedIn): {e(EXPERIENCE.get('total_experience',''))} · Source: <a href="{e(EXPERIENCE['linkedin'])}" rel="noopener noreferrer" target="_blank">LinkedIn</a></p>
         <ul class="evolution">{''.join(evo)}</ul>
       </div>
     </section>
     <section class="section" style="padding-top:0">
       <div class="container">
-        <p class="section-kicker">What I build</p>
-        <h2>Practical automation for marketing systems</h2>
-        <div class="skill-groups" style="margin-top:1.25rem">{''.join(skill_html)}</div>
+        <p class="section-kicker">Experience highlights</p>
+        <h2>Recent roles</h2>
+        <div class="card-grid" style="margin-top:1.25rem">{''.join(role_cards)}</div>
+        <div class="btn-row"><a class="btn btn-secondary" href="{e(href('/experience/', ''))}">Full experience</a>
+        <a class="btn btn-secondary" href="{e(href('/resume/', ''))}">Download resume</a></div>
       </div>
     </section>
     <section class="section">
       <div class="container">
-        <p class="section-kicker">Featured projects</p>
-        <h2>Selected repositories</h2>
-        <p>Verified from the public GitHub profile. Stars and dates come from committed repository metadata.</p>
-        <div class="card-grid" style="margin-top:1.25rem">{''.join(cards)}</div>
-        <div class="btn-row"><a class="btn btn-secondary" href="{e(href('/store/', ''))}">Browse the Store</a></div>
+        <p class="section-kicker">Core expertise</p>
+        <h2>Consulting domains</h2>
+        <div class="card-grid" style="margin-top:1.25rem">{domains}</div>
       </div>
     </section>
     <section class="section" style="padding-top:0">
       <div class="container">
-        <p class="section-kicker">GitHub Store preview</p>
-        <h2>Developer tools as a catalogue</h2>
-        <p>Search and filter public repositories by category and language — including MCP servers, marketing automation, SEO tooling, and experiments.</p>
-        <div class="btn-row"><a class="btn btn-primary" href="{e(href('/store/', ''))}">Open the Store</a></div>
+        <p class="section-kicker">Selected projects</p>
+        <h2>Case studies from verified work</h2>
+        <div class="card-grid" style="margin-top:1.25rem">{''.join(case_cards)}</div>
+        <div class="btn-row"><a class="btn btn-secondary" href="{e(href('/projects/', ''))}">All projects</a></div>
       </div>
     </section>
     <section class="section">
       <div class="container">
-        <p class="section-kicker">Latest writing</p>
-        <h2>Insights from the work</h2>
+        <p class="section-kicker">Architecture &amp; engineering</p>
+        <h2>Original reference diagrams</h2>
+        <p>Eight maintainable Mermaid diagrams covering automation, ICP scoring, intent, AI context, CRM sync, lifecycle, RevOps and attribution.</p>
+        {diagram_block('01-enterprise-marketing-automation', '')}
+        <div class="btn-row"><a class="btn btn-primary" href="{e(href('/architecture/', ''))}">Architecture library</a></div>
+      </div>
+    </section>
+    <section class="section" style="padding-top:0">
+      <div class="container">
+        <p class="section-kicker">Featured technical articles</p>
+        <h2>Insights from implementation</h2>
         <div class="card-grid" style="margin-top:1.25rem">{''.join(article_cards)}</div>
-        <div class="btn-row"><a class="btn btn-secondary" href="{e(href('/blog/', ''))}">Visit the Blog</a></div>
+        <div class="btn-row"><a class="btn btn-secondary" href="{e(href('/blog/', ''))}">All insights</a></div>
       </div>
     </section>
-    <section class="section" style="padding-top:0">
+    <section class="section">
       <div class="container">
         <p class="section-kicker">Professional timeline</p>
-        <h2>Career evolution</h2>
+        <h2>Career progression</h2>
         <div class="timeline" style="margin-top:1.25rem">
-          <article><h3>Digital Marketing</h3><p>Campaigns and channel execution as the foundation.</p></article>
-          <article><h3>Marketing Automation</h3><p>Lifecycle programs, scoring, and orchestration.</p></article>
-          <article><h3>CRM &amp; MarTech</h3><p>HubSpot, Salesforce, sync design, and data quality.</p></article>
-          <article><h3>Data &amp; Analytics</h3><p>GA4, GTM, and warehouse-friendly reporting.</p></article>
-          <article><h3>AI Automation</h3><p>n8n/API workflows with production discipline.</p></article>
-          <article><h3>AI Agent Development</h3><p>MCP tools, human review, and open repositories.</p></article>
+          {''.join(f"<article><p class='period'>{e(r['period'])}</p><h3>{e(r['title'])}</h3><p>{e(r['company'])} — {e(r['overview'])}</p></article>" for r in EXPERIENCE['roles'])}
         </div>
+      </div>
+    </section>
+    <section class="section" style="padding-top:0">
+      <div class="container">
+        <p class="section-kicker">GitHub Store</p>
+        <h2>Open tools and MCP projects</h2>
+        <p>Browse public repositories — MCP servers, marketing automation, SEO tooling and experiments.</p>
+        <div class="card-grid" style="margin-top:1.25rem">{''.join(cards)}</div>
+        <div class="btn-row"><a class="btn btn-primary" href="{e(href('/store/', ''))}">Open the Store</a></div>
       </div>
     </section>
     <section class="cta-band">
       <div class="container">
-        <h2>Let's build something accountable</h2>
-        <p>Explore the work, talk to the avatar, or start a conversation.</p>
+        <h2>Let's build accountable marketing systems</h2>
+        <p>Experience, architecture and open tooling — without invented metrics.</p>
         <div class="btn-row" style="justify-content:center">
           <a class="btn btn-primary" href="{e(href('/contact/', ''))}">Contact</a>
-          <a class="btn btn-secondary" href="{e(SITE['github'])}" target="_blank" rel="noopener noreferrer">GitHub profile</a>
+          <a class="btn btn-secondary" href="{e(SITE['linkedin'])}" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          <a class="btn btn-secondary" href="{e(SITE['github'])}" target="_blank" rel="noopener noreferrer">GitHub</a>
         </div>
       </div>
     </section>
@@ -403,32 +505,9 @@ def build_home():
         "name": SITE["person_full"],
         "jobTitle": SITE["title"],
         "url": abs_url("/"),
-        "image": abs_url("/assets/images/profile/neelkant-portrait.webp"),
-        "sameAs": [SITE["github"]],
+        "sameAs": [SITE["github"], SITE["linkedin"]],
+        "address": {"@type": "PostalAddress", "addressLocality": SITE.get("location", "")},
     }
-    avatar_scripts = """
-  <script type="importmap">
-  {
-    "imports": {
-      "three": "https://unpkg.com/three@0.170.0/build/three.module.js",
-      "three/addons/": "https://unpkg.com/three@0.170.0/examples/jsm/"
-    }
-  }
-  </script>
-  <script defer src="assets/js/avatar/avatar-scene.js"></script>
-  <script defer src="assets/js/avatar/avatar-controller.js"></script>
-  <script>
-    document.addEventListener('DOMContentLoaded', function () {
-      document.querySelectorAll('[data-avatar-talk-proxy]').forEach(function (btn) {
-        btn.addEventListener('click', function () {
-          var real = document.querySelector('[data-avatar-talk]');
-          if (real) real.click();
-          document.querySelector('[data-avatar-panel]')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
-        });
-      });
-    });
-  </script>
-"""
     write_page(
         "",
         layout(
@@ -437,7 +516,7 @@ def build_home():
             "",
             body,
             schema=schema,
-            extra_scripts=avatar_scripts,
+            extra_scripts=mermaid_scripts(),
         ),
     )
 
@@ -450,27 +529,23 @@ def build_about():
       <p class="hero-lead">{e(SITE['tagline'])}</p>
     </div></section>
     <section class="section" style="padding-top:0"><div class="container">
-      <div class="about-split">
-        <img class="portrait-inline" src="{e(href('/assets/images/profile/neelkant-portrait.webp', 'about/'))}" width="440" height="440" alt="Studio portrait of Neelkant E. in monochrome — eyeglasses, moustache, thoughtful pose">
-        <div class="prose">
-          <p>{e(SITE['description'])}</p>
-          <h2>Career evolution</h2>
-          <p>The path runs from digital marketing into marketing automation, CRM and MarTech architecture, data and analytics, AI automation, and AI agents. Each stage added a systems layer: not only campaigns, but pipelines, integrations, and decision logic.</p>
-          <h2>Philosophy</h2>
-          <p>Useful automation is constrained: clear ownership, measurable operational improvement, and honest uncertainty. Unknown is better than a false “safe.” Products should be inspectable — which is why Ekbotix ships code, not only slides.</p>
-          <h2>Specialisation</h2>
-          <ul>
-            <li>Marketing automation and lifecycle operations (HubSpot, Salesforce, Marketo/Pardot where relevant to stack work)</li>
-            <li>CRM / MarTech architecture and integrations</li>
-            <li>Analytics plumbing (GA4, GTM, warehouse-friendly reporting)</li>
-            <li>AI agents and MCP tooling with human review</li>
-            <li>Developer tools, APIs, n8n, and Zapier-style orchestration</li>
-          </ul>
-          <div class="note">Employers, degrees, certifications, awards, and client metrics are only listed when verified. Missing personal details remain omitted rather than invented. The homepage 3D avatar uses this photograph as its identity reference.</div>
-          <div class="btn-row">
-            <a class="btn btn-primary" href="{e(href('/work/', 'about/'))}">View work</a>
-            <a class="btn btn-secondary" href="{e(href('/contact/', 'about/'))}">Contact</a>
-          </div>
+      <div class="prose">
+        <p>{e(EXPERIENCE['summary'])}</p>
+        <h2>Positioning</h2>
+        <p>{e(SITE['title'])}. The practice connects marketing strategy, CRM systems, data and automation engineering so lead capture, qualification, routing, campaigns and reporting stay operable under growth.</p>
+        <h2>Career evolution</h2>
+        <p>Digital Marketing → Marketing Automation → CRM &amp; MarTech → Data &amp; Analytics → AI Automation → AI Agents &amp; MCP Engineering.</p>
+        <h2>Philosophy</h2>
+        <p>Useful automation is constrained: clear ownership, measurable operational improvement, and honest uncertainty. Unknown is better than a false “safe.” Products should be inspectable — which is why Ekbotix ships code, not only slides.</p>
+        <h2>Education</h2>
+        <ul>{''.join(f"<li>{e(ed['degree'])}, {e(ed['school'])} ({e(ed['period'])})</li>" for ed in EXPERIENCE.get('education', []))}</ul>
+        <h2>Certifications</h2>
+        <ul>{''.join(f"<li><a href='{e(c.get('url','#'))}' rel='noopener noreferrer' target='_blank'>{e(c['name'])}</a> — {e(c['issuer'])} ({e(c.get('issued',''))})</li>" for c in EXPERIENCE.get('certifications', []))}</ul>
+        <div class="note">Employers, dates and metrics follow the public LinkedIn profile and verified project evidence. Unverified claims are omitted or marked for verification rather than invented. This site does not display a personal photograph or 3D avatar.</div>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="{e(href('/experience/', 'about/'))}">Experience</a>
+          <a class="btn btn-secondary" href="{e(href('/resume/', 'about/'))}">Resume</a>
+          <a class="btn btn-secondary" href="{e(SITE['linkedin'])}" target="_blank" rel="noopener noreferrer">LinkedIn</a>
         </div>
       </div>
     </div></section>
@@ -478,57 +553,254 @@ def build_about():
     write_page("about", layout("About", "About Neelkant E. and the Ekbotix practice.", "about/", body))
 
 
-def build_work():
-    cards = []
-    for p in PROJECTS["work"]:
-        cards.append(f"""
-        <article class="card">
-          <div class="card-meta"><span class="pill">{e(p['category'])}</span></div>
-          <h3>{e(p['title'])}</h3>
-          <p><strong>Problem.</strong> {e(p['problem'])}</p>
-          <p><strong>Approach.</strong> {e(p['approach'])}</p>
-          <p><strong>Architecture.</strong> {e(p['architecture'])}</p>
-          <div class="tags">{''.join(f"<span class='tag'>{e(t)}</span>" for t in p['technology'])}</div>
-          <p style="margin-top:0.85rem"><strong>Outcome.</strong> {e(p['outcome'])}</p>
-          <div class="card-actions">
-            <a href="{e(p['github'])}" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-            <a href="{e(href('/store/' + p['store_slug'] + '/', 'work/'))}">Store details</a>
-          </div>
-        </article>""")
-    body = f"""
-    <section class="page-hero"><div class="container">
-      <p class="section-kicker">Work</p>
-      <h1>Selected projects</h1>
-      <p>Problem, approach, architecture, and GitHub links — without fabricated adoption metrics.</p>
-    </div></section>
-    <section class="section" style="padding-top:0"><div class="container"><div class="card-grid">{''.join(cards)}</div></div></section>
-    """
-    write_page("work", layout("Work", "Selected Ekbotix projects and systems.", "work/", body))
-
-
-def build_research():
-    cards = []
-    for r in PROJECTS["research"]:
-        links = "".join(
-            f'<a href="{e(l["url"])}" target="_blank" rel="noopener noreferrer">{e(l["label"])} ↗</a>'
-            for l in r.get("links", [])
+def build_experience():
+    roles_html = []
+    for r in EXPERIENCE["roles"]:
+        techs = "".join(f"<span class='tag'>{e(t)}</span>" for t in r.get("technologies") or [])
+        resp = "".join(f"<li>{e(x)}</li>" for x in r.get("responsibilities") or [])
+        outs = "".join(f"<li>{e(x)}</li>" for x in r.get("outcomes") or [])
+        projs = "".join(f"<li>{e(x)}</li>" for x in r.get("projects") or [])
+        roles_html.append(
+            f"""
+        <article class="role-card" id="{e(re.sub(r'[^a-z0-9]+', '-', r['company'].lower()).strip('-'))}">
+          <p class="period">{e(r['period'])} · {e(r.get('location',''))}</p>
+          <h2>{e(r['title'])}</h2>
+          <p class="role-meta">{e(r['company'])}</p>
+          <p>{e(r['overview'])}</p>
+          <h3>Responsibilities</h3><ul>{resp}</ul>
+          <h3>Platforms &amp; technologies</h3><div class="tags">{techs}</div>
+          <h3>Projects</h3><ul>{projs}</ul>
+          <h3>Outcomes</h3><ul>{outs}</ul>
+        </article>"""
         )
-        cards.append(f"""
-        <article class="card">
-          <div class="card-meta"><span class="pill">{e(r['status'])}</span></div>
-          <h3>{e(r['title'])}</h3>
-          <p>{e(r['summary'])}</p>
-          <div class="card-actions">{links}</div>
-        </article>""")
+    timeline = "".join(
+        f"<article><p class='period'>{e(r['period'])}</p><h3>{e(r['title'])}</h3><p>{e(r['company'])}</p><p>{e('; '.join((r.get('projects') or [])[:3]))}</p></article>"
+        for r in EXPERIENCE["roles"]
+    )
     body = f"""
     <section class="page-hero"><div class="container">
-      <p class="section-kicker">Research</p>
-      <h1>Experiments &amp; technical notes</h1>
-      <p>MCP development, verification pipelines, and automation research — labelled by maturity.</p>
+      <p class="section-kicker">Experience</p>
+      <h1>Online professional resume</h1>
+      <p class="hero-lead">{e(EXPERIENCE['summary'])}</p>
+      <p style="font-size:0.9rem">Source of truth: <a href="{e(EXPERIENCE['linkedin'])}" rel="noopener noreferrer" target="_blank">LinkedIn</a> · {e(EXPERIENCE.get('total_experience',''))}</p>
+      <div class="btn-row"><a class="btn btn-primary" href="{e(href('/resume/', 'experience/'))}">Printable / PDF resume</a></div>
+    </div></section>
+    <section class="section" style="padding-top:0"><div class="container">
+      <p class="section-kicker">Career timeline</p>
+      <h2>Progression</h2>
+      <div class="timeline" style="margin-top:1.25rem">{timeline}</div>
+    </div></section>
+    <section class="section"><div class="container">
+      <p class="section-kicker">Roles</p>
+      <h2>Detailed employment history</h2>
+      {''.join(roles_html)}
+    </div></section>
+    """
+    write_page(
+        "experience",
+        layout(
+            "Experience",
+            "Professional experience for Neelkant E. — marketing automation, CRM, MarTech and AI automation.",
+            "experience/",
+            body,
+        ),
+    )
+
+
+def build_expertise():
+    blocks = []
+    for d in EXPERTISE["domains"]:
+        problems = "".join(f"<li>{e(p)}</li>" for p in d.get("problems") or [])
+        tech = "".join(f"<span class='tag'>{e(t)}</span>" for t in d.get("technologies") or [])
+        arts = []
+        for slug in d.get("related_articles") or []:
+            a = article_by_slug(slug)
+            if a:
+                arts.append(
+                    f'<li><a href="{e(href("/blog/" + a["slug"] + "/", "expertise/"))}">{e(a["title"])}</a></li>'
+                )
+        diag = diagram_block(d.get("diagram", ""), "expertise/") if d.get("diagram") else ""
+        blocks.append(
+            f"""
+        <article class="role-card" id="{e(d['slug'])}">
+          <h2>{e(d['title'])}</h2>
+          <p>{e(d['overview'])}</p>
+          <h3>Business problems</h3><ul>{problems}</ul>
+          <h3>Technical approach</h3><p>{e(d['approach'])}</p>
+          <h3>Technologies</h3><div class="tags">{tech}</div>
+          <h3>Related articles</h3><ul>{''.join(arts) or '<li>See Insights.</li>'}</ul>
+          {diag}
+        </article>"""
+        )
+    body = f"""
+    <section class="page-hero"><div class="container">
+      <p class="section-kicker">Expertise</p>
+      <h1>Consulting domains</h1>
+      <p>Architecture and operating models — not a logo wall. Each domain explains problems, approach and related writing.</p>
+    </div></section>
+    <section class="section" style="padding-top:0"><div class="container">{''.join(blocks)}</div></section>
+    """
+    write_page(
+        "expertise",
+        layout(
+            "Expertise",
+            "Marketing automation, CRM, RevOps, analytics and AI workflow consulting domains.",
+            "expertise/",
+            body,
+            extra_scripts=mermaid_scripts(),
+        ),
+    )
+
+
+def build_projects():
+    cases = PROJECTS.get("cases") or []
+    cards = []
+    for c in cases:
+        cards.append(
+            f"""<article class="card">
+          <div class="card-meta"><span class="pill">{e(c['company'])}</span></div>
+          <h3><a href="{e(href('/projects/' + c['slug'] + '/', 'projects/'))}">{e(c['title'])}</a></h3>
+          <p>{e(c['problem'])}</p>
+          <div class="tags" style="margin-top:0.6rem">{''.join(f"<span class='tag'>{e(t)}</span>" for t in (c.get('tech') or [])[:6])}</div>
+        </article>"""
+        )
+    body = f"""
+    <section class="page-hero"><div class="container">
+      <p class="section-kicker">Projects</p>
+      <h1>Case studies</h1>
+      <p>Verified professional and open-source work. Client-confidential detail is omitted; LinkedIn-stated metrics are labelled for verification.</p>
     </div></section>
     <section class="section" style="padding-top:0"><div class="container"><div class="card-grid">{''.join(cards)}</div></div></section>
     """
-    write_page("research", layout("Research", "Ekbotix research experiments and MCP explorations.", "research/", body))
+    write_page("projects", layout("Projects", "Ekbotix project case studies.", "projects/", body))
+
+    repo_index = {r["slug"]: r for r in REPOS["repositories"]}
+    for c in cases:
+        objs = "".join(f"<li>{e(o)}</li>" for o in c.get("objectives") or [])
+        tech = "".join(f"<span class='tag'>{e(t)}</span>" for t in c.get("tech") or [])
+        gh = []
+        for slug in c.get("github") or []:
+            r = repo_index.get(slug)
+            if r:
+                gh.append(
+                    f'<li><a href="{e(href("/store/" + slug + "/", "projects/" + c["slug"] + "/"))}">{e(r["name"])}</a> · <a href="{e(r["html_url"])}" target="_blank" rel="noopener noreferrer">GitHub ↗</a></li>'
+                )
+            else:
+                gh.append(f"<li>{e(slug)}</li>")
+        body = f"""
+        <section class="page-hero"><div class="container">
+          <p class="section-kicker">{e(c['company'])}</p>
+          <h1>{e(c['title'])}</h1>
+          <p>{e(c['context'])}</p>
+        </div></section>
+        <section class="section" style="padding-top:0"><div class="container prose">
+          <h2>Business problem</h2><p>{e(c['problem'])}</p>
+          <h2>Objectives</h2><ul>{objs}</ul>
+          <h2>Architecture</h2><p>{e(c['architecture'])}</p>
+          <h2>Technologies</h2><div class="tags">{tech}</div>
+          <h2>Results</h2><p>{e(c.get('results',''))}</p>
+          <h2>Lessons learned</h2><p>{e(c.get('lessons',''))}</p>
+          {"<h2>Related GitHub repositories</h2><ul>" + "".join(gh) + "</ul>" if gh else ""}
+          <div class="note">Confidential client data, credentials and proprietary internals are not published. Quantitative claims from LinkedIn remain marked for verification unless independently audited.</div>
+          <div class="btn-row"><a class="btn btn-secondary" href="{e(href('/projects/', 'projects/' + c['slug'] + '/'))}">All projects</a></div>
+        </div></section>
+        """
+        write_page(
+            f"projects/{c['slug']}",
+            layout(c["title"], c["problem"], f"projects/{c['slug']}/", body),
+        )
+
+
+def build_architecture():
+    cats: dict[str, list] = {}
+    for d in DIAGRAMS["diagrams"]:
+        cats.setdefault(d["category"], []).append(d)
+    sections = []
+    for cat, items in cats.items():
+        blocks = "".join(diagram_block(d["id"], "architecture/") for d in items)
+        sections.append(f"<h2>{e(cat)}</h2>{blocks}")
+    body = f"""
+    <section class="page-hero"><div class="container">
+      <p class="section-kicker">Architecture</p>
+      <h1>Original reference diagrams</h1>
+      <p>Ekbotix design-system diagrams inspired by consulting practice themes. They are original Mermaid sources — not reproductions of third-party slides.</p>
+    </div></section>
+    <section class="section" style="padding-top:0"><div class="container">{''.join(sections)}</div></section>
+    """
+    write_page(
+        "architecture",
+        layout(
+            "Architecture",
+            "Original Ekbotix architecture diagrams for marketing automation, CRM, RevOps and AI.",
+            "architecture/",
+            body,
+            extra_scripts=mermaid_scripts(),
+        ),
+    )
+
+
+def build_resume():
+    roles = []
+    for r in EXPERIENCE["roles"]:
+        roles.append(
+            f"""
+        <section style="margin-bottom:1.25rem">
+          <h3 style="margin:0">{e(r['title'])} — {e(r['company'])}</h3>
+          <p style="margin:0.2rem 0 0.5rem;font-size:0.9rem;color:var(--muted)">{e(r['period'])} · {e(r.get('location',''))}</p>
+          <p style="margin:0 0 0.5rem">{e(r['overview'])}</p>
+          <ul>{''.join(f'<li>{e(x)}</li>' for x in (r.get('responsibilities') or [])[:4])}</ul>
+        </section>"""
+        )
+    comps = [
+        "Marketing automation architecture",
+        "CRM & HubSpot / Salesforce integration",
+        "Revenue operations & lead intelligence",
+        "GA4 / GTM attribution",
+        "AI agents & MCP engineering",
+        "n8n / API workflow orchestration",
+    ]
+    projects = "".join(
+        f"<li><strong>{e(c['title'])}</strong> — {e(c['company'])}</li>" for c in (PROJECTS.get("cases") or [])
+    )
+    body = f"""
+    <section class="page-hero"><div class="container">
+      <p class="section-kicker">Resume</p>
+      <h1>{e(SITE['person_full'])}</h1>
+      <p class="hero-lead">{e(SITE['title'])}</p>
+      <div class="btn-row">
+        <a class="btn btn-primary" href="{e(href('/assets/resume/neelkant-ekbote-resume.pdf', 'resume/'))}" download>Download PDF</a>
+        <button class="btn btn-secondary" type="button" onclick="window.print()">Print</button>
+        <a class="btn btn-secondary" href="{e(SITE['linkedin'])}" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      </div>
+    </div></section>
+    <section class="section" style="padding-top:0"><div class="container">
+      <div class="resume-sheet">
+        <p><strong>{e(SITE['location'])}</strong> · <a href="{e(SITE['linkedin'])}">{e(SITE['linkedin'])}</a> · <a href="{e(SITE['github'])}">{e(SITE['github'])}</a> · <a href="{e(abs_url('/'))}">{e(abs_url('/'))}</a></p>
+        <h2>Executive summary</h2>
+        <p>{e(EXPERIENCE['summary'])}</p>
+        <h2>Core competencies</h2>
+        <div class="tags">{''.join(f'<span class="tag">{e(c)}</span>' for c in comps)}</div>
+        <h2 style="margin-top:1.5rem">Professional experience</h2>
+        {''.join(roles)}
+        <h2>Selected projects</h2>
+        <ul>{projects}</ul>
+        <h2>Education</h2>
+        <ul>{''.join(f"<li>{e(ed['degree'])}, {e(ed['school'])} ({e(ed['period'])})</li>" for ed in EXPERIENCE.get('education', []))}</ul>
+        <h2>Certifications</h2>
+        <ul>{''.join(f"<li>{e(c['name'])} — {e(c['issuer'])} ({e(c.get('issued',''))})</li>" for c in EXPERIENCE.get('certifications', []))}</ul>
+        <div class="note">Metrics quoted from LinkedIn remain subject to independent verification before use in external marketing claims.</div>
+      </div>
+    </div></section>
+    """
+    write_page(
+        "resume",
+        layout(
+            "Resume",
+            "Downloadable professional resume for Neelkant Ekbote — MarTech, CRM and AI automation.",
+            "resume/",
+            body,
+        ),
+    )
 
 
 def build_contact():
@@ -536,14 +808,15 @@ def build_contact():
     <section class="page-hero"><div class="container">
       <p class="section-kicker">Contact</p>
       <h1>Let's connect</h1>
-      <p>Professional conversations about automation systems, MarTech architecture, analytics plumbing, and AI agents.</p>
+      <p>Professional conversations about marketing automation architecture, CRM integration, RevOps design, analytics plumbing and AI agents.</p>
     </div></section>
     <section class="section" style="padding-top:0"><div class="container">
       <div class="card" style="max-width:40rem">
-        <h2 style="font-size:1.35rem">Preferred channel</h2>
-        <p>Use GitHub for technical collaboration and repository discussions. Personal phone numbers are not published on this site.</p>
+        <h2 style="font-size:1.35rem">Preferred channels</h2>
+        <p>Use LinkedIn for professional introductions and GitHub for technical collaboration. Personal phone numbers are not published on this site.</p>
         <div class="btn-row">
-          <a class="btn btn-primary" href="{e(SITE['github'])}" target="_blank" rel="noopener noreferrer">GitHub profile</a>
+          <a class="btn btn-primary" href="{e(SITE['linkedin'])}" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          <a class="btn btn-secondary" href="{e(SITE['github'])}" target="_blank" rel="noopener noreferrer">GitHub profile</a>
           <a class="btn btn-secondary" href="{e(SITE['github'] + '/ekbotix')}" target="_blank" rel="noopener noreferrer">Ekbotix repository</a>
         </div>
         <div class="note" style="margin-top:1.25rem">The PHP contact form remains available on PHP hosting. GitHub Pages is static and does not execute server-side mailers.</div>
@@ -560,7 +833,8 @@ def build_store():
     cards = []
     for r in repos:
         search = " ".join([r["name"], r.get("description") or "", r["category"], r["language"]])
-        cards.append(f"""
+        cards.append(
+            f"""
         <article class="card" data-repo-card data-category="{e(r['category'])}" data-language="{e(r['language'])}" data-stars="{r['stars']}" data-updated="{e(r.get('updated_at') or '')}" data-search="{e(search)}">
           <div class="card-meta">
             <span class="pill">{e(r['category'])}</span>
@@ -580,7 +854,8 @@ def build_store():
             <a href="{e(r['html_url'])}" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
             <a href="{e(href('/store/' + r['slug'] + '/', 'store/'))}">View details</a>
           </div>
-        </article>""")
+        </article>"""
+        )
     cat_opts = "".join(f'<option value="{e(c)}">{e(c)}</option>' for c in categories)
     lang_opts = "".join(f'<option value="{e(l)}">{e(l)}</option>' for l in languages)
     body = f"""
@@ -656,6 +931,20 @@ def build_store():
         )
 
 
+ARTICLE_DIAGRAMS = {
+    "enterprise-ready-marketing-automation-architecture": "01-enterprise-marketing-automation",
+    "icp-account-prioritisation-framework": "02-icp-account-scoring",
+    "buying-intent-to-revenue-abm": "03-buying-intent-signals",
+    "lead-scoring-fit-intent-engagement": "02-icp-account-scoring",
+    "hubspot-salesforce-integration-governance": "05-hubspot-salesforce-integration",
+    "ai-marketing-intelligence-context-centre": "04-ai-marketing-context-centre",
+    "enterprise-marketing-automation-workflows": "06-lead-lifecycle",
+    "marketing-attribution-ga4-gtm-crm": "08-marketing-attribution",
+    "building-ai-agents-with-mcp": "04-ai-marketing-context-centre",
+    "modern-revenue-operations-architecture": "07-revenue-operations",
+}
+
+
 def build_blog():
     articles = ARTICLES["articles"]
     featured = next((a for a in articles if a.get("featured")), articles[0])
@@ -663,19 +952,21 @@ def build_blog():
     cards = []
     for a in articles:
         search = " ".join([a["title"], a["excerpt"], a["category"], " ".join(a.get("tags") or [])])
-        cards.append(f"""
+        cards.append(
+            f"""
         <article class="card" data-article-card data-category="{e(a['category'])}" data-search="{e(search)}">
           <div class="card-meta"><span class="pill">{e(a['category'])}</span></div>
           <h3><a href="{e(href('/blog/' + a['slug'] + '/', 'blog/'))}">{e(a['title'])}</a></h3>
           <p>{e(a['excerpt'])}</p>
           <div class="article-meta"><span>{e(SITE['person'])}</span><span>{e(a['published'])}</span><span>{a['reading_minutes']} min read</span></div>
-        </article>""")
+        </article>"""
+        )
     cat_opts = "".join(f'<option value="{e(c)}">{e(c)}</option>' for c in cats)
     body = f"""
     <section class="page-hero"><div class="container">
-      <p class="section-kicker">Blog</p>
-      <h1>Insights on automation, MarTech, and agents</h1>
-      <p>Demonstration articles for the Ekbotix publication — useful technical writing, not fabricated case studies.</p>
+      <p class="section-kicker">Insights</p>
+      <h1>Technical writing on MarTech, RevOps and AI automation</h1>
+      <p>Implementation-oriented guides grounded in consulting practice. Original diagrams; no republished proprietary research.</p>
     </div></section>
     <section class="section" style="padding-top:0" data-blog><div class="container">
       <article class="card" style="margin-bottom:1.5rem">
@@ -694,11 +985,15 @@ def build_blog():
       <div class="card-grid">{''.join(cards)}</div>
     </div></section>
     """
-    write_page("blog", layout("Blog", "Ekbotix blog — automation, MarTech, MCP, and analytics.", "blog/", body))
+    write_page("blog", layout("Insights", "Ekbotix insights — automation, MarTech, MCP, and analytics.", "blog/", body))
 
     for a in articles:
-        md = (DATA / "articles" / a["file"]).read_text(encoding="utf-8")
+        md_path = DATA / "articles" / a["file"]
+        md = md_path.read_text(encoding="utf-8") if md_path.exists() else f"## Coming soon\n\n{a['excerpt']}"
         content, toc = render_markdown(md)
+        diag_id = ARTICLE_DIAGRAMS.get(a["slug"])
+        if diag_id:
+            content = diagram_block(diag_id, f"blog/{a['slug']}/") + content
         toc_html = "".join(f'<a href="#{e(slug)}">{e(title)}</a>' for slug, title in toc)
         related = [x for x in articles if x["slug"] != a["slug"] and x["category"] == a["category"]][:2]
         if len(related) < 2:
@@ -714,8 +1009,9 @@ def build_blog():
             "headline": a["title"],
             "datePublished": a["published"],
             "dateModified": a.get("updated") or a["published"],
-            "author": {"@type": "Person", "name": SITE["person_full"]},
+            "author": {"@type": "Person", "name": SITE["person_full"], "url": abs_url("/")},
             "mainEntityOfPage": share,
+            "description": a["excerpt"],
         }
         body = f"""
         <section class="page-hero"><div class="container prose" style="max-width:48rem">
@@ -745,14 +1041,35 @@ def build_blog():
         """
         write_page(
             f"blog/{a['slug']}",
-            layout(a["title"], a["excerpt"], f"blog/{a['slug']}/", body, og_type="article", schema=schema),
+            layout(
+                a["title"],
+                a["excerpt"],
+                f"blog/{a['slug']}/",
+                body,
+                og_type="article",
+                schema=schema,
+                extra_scripts=mermaid_scripts(),
+            ),
         )
 
 
 def build_seo_files():
-    urls = ["/", "/about/", "/work/", "/store/", "/blog/", "/research/", "/contact/"]
+    urls = [
+        "/",
+        "/about/",
+        "/experience/",
+        "/expertise/",
+        "/projects/",
+        "/architecture/",
+        "/resume/",
+        "/store/",
+        "/blog/",
+        "/contact/",
+    ]
     for r in REPOS["repositories"]:
         urls.append(f"/store/{r['slug']}/")
+    for c in PROJECTS.get("cases") or []:
+        urls.append(f"/projects/{c['slug']}/")
     for a in ARTICLES["articles"]:
         urls.append(f"/blog/{a['slug']}/")
     today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
@@ -768,7 +1085,6 @@ def build_seo_files():
         f"User-agent: *\nAllow: /\nSitemap: {abs_url('/sitemap.xml')}\n",
         encoding="utf-8",
     )
-    # 404
     not_found = layout(
         "Page not found",
         "The requested Ekbotix page could not be found.",
@@ -784,30 +1100,36 @@ def build_seo_files():
 
 
 def build_favicon():
-    svg = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#12141A"/><text x="14" y="44" font-family="Georgia, serif" font-size="36" font-weight="700" fill="#fff">E</text><circle cx="46" cy="42" r="5" fill="#5EEAD4"/></svg>"""
+    svg = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#1d1d1f"/><text x="14" y="44" font-family="-apple-system, Helvetica, Arial, sans-serif" font-size="36" font-weight="700" fill="#fff">E</text><circle cx="46" cy="42" r="5" fill="#d2d2d7"/></svg>"""
     path = DOCS / "assets" / "images" / "favicon.svg"
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(svg, encoding="utf-8")
 
 
 def cleanup_old_pages():
-    # Remove superseded multi-page folders from earlier static site
-    for name in ("expertise", "case-studies", "stack"):
+    for name in ("work", "research", "case-studies", "stack"):
         p = DOCS / name
         if p.exists():
-            for f in p.rglob("*"):
-                if f.is_file():
-                    f.unlink()
-            for d in sorted(p.rglob("*"), reverse=True):
-                if d.is_dir():
-                    d.rmdir()
-            p.rmdir()
+            shutil.rmtree(p)
             print("removed", name)
-    # Remove legacy flat assets if present
-    for legacy in [DOCS / "assets" / "site.css", DOCS / "assets" / "site.js", DOCS / "assets" / "favicon.svg"]:
+    for legacy in [
+        DOCS / "assets" / "site.css",
+        DOCS / "assets" / "site.js",
+        DOCS / "assets" / "favicon.svg",
+    ]:
         if legacy.exists():
             legacy.unlink()
             print("removed", legacy.name)
+    # Ensure avatar directories are gone
+    for path in [
+        DOCS / "assets" / "js" / "avatar",
+        DOCS / "assets" / "models",
+        DOCS / "assets" / "images" / "profile",
+        ROOT / "scripts" / "build-avatar",
+    ]:
+        if path.exists():
+            shutil.rmtree(path)
+            print("removed", path.relative_to(ROOT))
 
 
 def main():
@@ -815,8 +1137,11 @@ def main():
     build_favicon()
     build_home()
     build_about()
-    build_work()
-    build_research()
+    build_experience()
+    build_expertise()
+    build_projects()
+    build_architecture()
+    build_resume()
     build_contact()
     build_store()
     build_blog()

@@ -1,83 +1,106 @@
 {
-  "work": [
+  "cases": [
     {
-      "slug": "ekbotix-portfolio",
-      "title": "Ekbotix Portfolio & Email Verifier",
-      "category": "Developer Tools",
-      "problem": "A personal brand needed both a credible narrative and working software — not screenshots alone.",
-      "approach": "Ship a PHP portfolio application with a modular email verification product, plus a static GitHub Pages presentation layer.",
-      "architecture": "Root PHP front controller + products/email-verifier; docs/ static site for Pages.",
-      "technology": ["PHP 8", "Apache", "JavaScript", "GitHub Pages"],
-      "outcome": "Documented in-repo; live Pages site and PHP product code coexist without claiming unverified client ROI.",
-      "github": "https://github.com/eneelkant/ekbotix",
-      "store_slug": "ekbotix"
+      "slug": "66degrees-ai-marketing-ops",
+      "title": "AI-powered marketing operations & MCP tooling",
+      "company": "66degrees",
+      "context": "Senior Marketing Automation Specialist work spanning agents, MCP integrations and connected marketing workflows.",
+      "problem": "Repetitive marketing operations across CRM, ads, content and reporting needed safer automation with governance.",
+      "objectives": [
+        "Connect lead \u2192 CRM \u2192 routing flows",
+        "Introduce MCP/AI agent tooling",
+        "Maintain auditability"
+      ],
+      "architecture": "AI agents + MCP servers + Salesforce/Account Engagement + ads and content tooling with human-in-the-loop controls.",
+      "tech": [
+        "MCP",
+        "Salesforce",
+        "Account Engagement",
+        "Google Ads",
+        "LinkedIn Ads"
+      ],
+      "github": [
+        "salesforce-account-management-mcp",
+        "linkedin-ads-manager-ai-plugin",
+        "google-ads-claude-plugin",
+        "66degrees-content-marketing"
+      ],
+      "results": "Qualitative: LinkedIn describes reduced repetitive work and enterprise-ready automation patterns. No independent ROI audit published here.",
+      "lessons": "Treat agents as products: scopes, evals, and approval gates."
     },
     {
-      "slug": "salesforce-mcp",
-      "title": "Salesforce Account Management MCP",
-      "category": "MCP & Integrations",
-      "problem": "AI hosts need structured, permissioned access to Salesforce account workflows.",
-      "approach": "Explore hosted MCP configuration with an external client pattern.",
-      "architecture": "MCP server / Salesforce external client setup as documented in the repository.",
-      "technology": ["MCP", "Salesforce", "AI hosts"],
-      "outcome": "Public repository available for inspection; treat as integration research unless README states otherwise.",
-      "github": "https://github.com/eneelkant/salesforce-account-management-mcp",
-      "store_slug": "salesforce-account-management-mcp"
+      "slug": "jove-hubspot-salesforce",
+      "title": "HubSpot\u2013Salesforce data & automation architecture",
+      "company": "JoVE",
+      "context": "HubSpot Developer role managing large contact volumes and cross-platform data.",
+      "problem": "Millions of HubSpot records with hygiene and Salesforce sync complexity.",
+      "objectives": [
+        "Improve data quality",
+        "Stabilise sync",
+        "Automate ops workflows"
+      ],
+      "architecture": "HubSpot custom objects/bundles aligned to Salesforce entities; Zapier/n8n/Node/Retool automation.",
+      "tech": [
+        "HubSpot",
+        "Salesforce",
+        "n8n",
+        "Zapier",
+        "Node.js",
+        "Retool"
+      ],
+      "github": [],
+      "results": "LinkedIn-stated outcomes include marketing contact growth and conversion improvements \u2014 verify before external case-study claims.",
+      "lessons": "At scale, data model and sync ownership beat more workflows."
     },
     {
-      "slug": "email-validation-mcp",
-      "title": "Email Validation MCP Tool",
-      "category": "Marketing Automation",
-      "problem": "Bad addresses pollute CRM and automation enrollments.",
-      "approach": "Self-hosted verification exposed through MCP for local/unlimited validation paths.",
-      "architecture": "TypeScript MCP server with optional deploy companion repository.",
-      "technology": ["TypeScript", "MCP", "Email verification"],
-      "outcome": "Open-source tool published on GitHub; hosting constraints apply as with any SMTP/DNS verifier.",
-      "github": "https://github.com/eneelkant/email-validation-tool",
-      "store_slug": "email-validation-tool"
+      "slug": "winline-multi-client-martech",
+      "title": "Multi-client HubSpot implementations & CRM migrations",
+      "company": "Winline Technologies",
+      "context": "HubSpot Specialist delivering for analytics, SaaS and consulting clients.",
+      "problem": "Clients needed CRM migrations, hygiene, scoring and ads/analytics integrations.",
+      "objectives": [
+        "Implement HubSpot",
+        "Migrate CRM data",
+        "Automate pipelines"
+      ],
+      "architecture": "Client-specific HubSpot portals with migrations from Salesforce/Pipedrive/SugarCRM and GTM/ads integrations.",
+      "tech": [
+        "HubSpot",
+        "Salesforce",
+        "GA4",
+        "GTM",
+        "6sense"
+      ],
+      "github": [],
+      "results": "Multi-client delivery across Express Analytics, Sapaad and Cloudify (per LinkedIn). Quantitative ROI figures require client-approved verification.",
+      "lessons": "Reusable field dictionaries and launch checklists accelerate multi-client work."
     },
     {
-      "slug": "seo-automation",
-      "title": "Event & Off-page SEO Automation",
-      "category": "SEO & Growth",
-      "problem": "Repetitive off-page research and event-related SEO tasks.",
-      "approach": "Combine Cursor, a custom MCP server, and Playwright for assisted research workflows.",
-      "architecture": "Python automation + browser automation + MCP.",
-      "technology": ["Python", "Playwright", "MCP", "Cursor"],
-      "outcome": "Experimental automation repository — verify before production claims.",
-      "github": "https://github.com/eneelkant/event-off-page-seo-automation",
-      "store_slug": "event-off-page-seo-automation"
-    }
-  ],
-  "research": [
-    {
-      "slug": "mcp-agent-patterns",
-      "title": "MCP agent patterns for MarTech tools",
-      "status": "Research",
-      "summary": "Exploring tool boundaries, auth, and human review gates for agents that touch CRM and ads platforms.",
-      "links": [
-        { "label": "Salesforce MCP repo", "url": "https://github.com/eneelkant/salesforce-account-management-mcp" },
-        { "label": "Ads plugins", "url": "https://github.com/eneelkant?tab=repositories&q=ads" }
-      ]
-    },
-    {
-      "slug": "verification-pipelines",
-      "title": "Email verification pipelines",
-      "status": "Experiment",
-      "summary": "Comparing self-hosted verification approaches (PHP product in Ekbotix; TypeScript MCP tool) and documenting SMTP hosting limits honestly.",
-      "links": [
-        { "label": "email-validation-tool", "url": "https://github.com/eneelkant/email-validation-tool" },
-        { "label": "Ekbotix verifier docs", "url": "https://github.com/eneelkant/ekbotix/tree/main/products/email-verifier" }
-      ]
-    },
-    {
-      "slug": "security-testing-lab",
-      "title": "Authorized website checking toolkit",
-      "status": "Experiment",
-      "summary": "Python tooling for website checks. Only for systems you are authorized to test.",
-      "links": [
-        { "label": "pen-testing repo", "url": "https://github.com/eneelkant/pen-testing" }
-      ]
+      "slug": "open-source-mcp-tools",
+      "title": "Open-source MCP & automation tools",
+      "company": "Ekbotix / public GitHub",
+      "context": "Public repositories demonstrating MCP and automation engineering.",
+      "problem": "Need inspectable tools for ads, email validation, SEO research and Salesforce MCP setup.",
+      "objectives": [
+        "Ship public tools",
+        "Document architecture",
+        "Support agent hosts"
+      ],
+      "architecture": "MCP servers and automation repos under eneelkant.",
+      "tech": [
+        "TypeScript",
+        "Python",
+        "MCP",
+        "Playwright"
+      ],
+      "github": [
+        "email-validation-tool",
+        "event-off-page-seo-automation",
+        "pen-testing",
+        "ekbotix"
+      ],
+      "results": "Public repositories available for inspection; stars/forks as recorded in Store metadata.",
+      "lessons": "Open tools build credibility when READMEs state limits honestly."
     }
   ]
 }

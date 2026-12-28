@@ -35,16 +35,23 @@ jobs:
           set -euo pipefail
           python3 scripts/validate-site/validate.py
           python3 tests/test_static_site.py
-          python3 tests/test_avatar.py
           test -s docs/index.html
           test -s docs/assets/css/site.css
           test -s docs/assets/js/site.js
-          test -s docs/assets/js/avatar/avatar-scene.js
-          test -s docs/assets/models/neelkant-avatar.glb
-          test -s docs/assets/images/profile/neelkant-portrait.webp
+          test -s docs/experience/index.html
+          test -s docs/expertise/index.html
+          test -s docs/projects/index.html
+          test -s docs/architecture/index.html
+          test -s docs/resume/index.html
+          test -s docs/assets/resume/neelkant-ekbote-resume.pdf
           test -s docs/store/index.html
           test -s docs/blog/index.html
           test -f docs/.nojekyll
+          # Portrait / 3D avatar must remain removed
+          test ! -e docs/assets/js/avatar
+          test ! -e docs/assets/models
+          test ! -e docs/assets/images/profile
+          ! grep -R --include='*.html' --include='*.js' -nE 'data-avatar|avatar-scene|neelkant-portrait|Talk to My Avatar' docs || (echo 'avatar remnants found' && exit 1)
           # Ensure production HTML does not depend on /template
           ! grep -R --include='*.html' --include='*.css' --include='*.js' -n 'template/' docs || (echo 'template dependency found' && exit 1)
 

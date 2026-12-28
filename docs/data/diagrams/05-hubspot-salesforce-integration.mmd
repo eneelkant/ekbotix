@@ -1,0 +1,7 @@
+flowchart LR
+  HS[HubSpot Contacts<br/>Companies · Deals] <--> MAP[Field Mapping<br/>Ownership Rules]
+  MAP <--> SF[Salesforce Leads/Contacts<br/>Accounts · Opportunities]
+  MAP --> LC[Lifecycle Sync]
+  LC --> DQ[Data Quality<br/>Dedupe · Errors]
+  DQ --> MON[Monitoring<br/>Queues · Alerts]
+  DQ --> REP[Reporting]

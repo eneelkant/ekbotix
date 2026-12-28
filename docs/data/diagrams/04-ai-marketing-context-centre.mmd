@@ -1,0 +1,10 @@
+flowchart TB
+  CRM[CRM Data] --> CTX[Unified Context Store]
+  CAMP[Campaign Data] --> CTX
+  INT[Intent Data] --> CTX
+  ENG[Engagement Data] --> CTX
+  EXT[External Signals] --> CTX
+  CTX --> AI[AI Reasoning Layer]
+  AI --> REC[Recommendations]
+  REC --> HUM[Human Approval]
+  HUM --> ACT[Automated Action<br/>CRM · MAP · Ads]

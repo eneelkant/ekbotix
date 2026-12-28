@@ -1,150 +1,239 @@
-## Agents need tools, not vibes
+## Executive Summary
 
-An AI agent that “helps marketing” without constrained tools will invent actions. Model Context Protocol (MCP) gives hosts a structured way to expose tools and resources. This demonstration article explains practical MCP patterns for API-backed workflows. It is technical guidance, not a claim of production certification.
+Model Context Protocol (MCP) gives AI agents a structured way to use tools and resources instead of inventing actions from vibes. For marketing and CRM operations, MCP is valuable when tools are narrow, authenticated, observable, and gated—especially for writes. This article is a refreshed original Ekbotix technical guide to designing MCP-backed agents for MarTech workflows.
 
-## MCP architecture in brief
+Demonstration flows are labelled. This is not a claim of official MCP certification or vendor endorsement. LinkedIn-stated narrative about AI agents and MCP-connected workflows reducing repetitive work is qualitative career context, not an audited productivity study.
 
-At a high level:
+## Business Context
 
-- **Host** — the agent runtime (for example Cursor or another MCP-capable client).
-- **Server** — a process that advertises tools/resources.
-- **Tools** — typed operations (create lead, fetch campaign, verify email).
-- **Resources** — readable context (schemas, docs, datasets).
+Marketing operations increasingly ask assistants to qualify leads, summarise accounts, draft campaign commentary, inspect Google Ads or LinkedIn Ads performance, open Jira tickets, or update Salesforce fields. Without constrained tools, models hallucinate API outcomes. With unconstrained credentials, they can damage CRM data at machine speed.
 
-The agent proposes tool calls; the host mediates permissions and display.
+MCP addresses the interface problem: hosts advertise tools with schemas; servers execute; users (and security teams) can reason about what an agent is allowed to do. In programmes that connect agents to Salesforce Account Engagement ecosystems, ads platforms, and content workflows, the differentiator is governance—validation, auditability, and human control—not merely connectivity.
 
-## Designing tools for MarTech
+## The Problem
 
-Good tools are narrow:
+### API wrappers without product thinking
 
-- `crm.get_contact(email)` instead of `crm.do_anything`.
-- `ads.list_campaigns(account_id)` with explicit account scoping.
-- `verify.email(address)` returning structured reachability, not prose.
+Exposing an entire CRM REST surface as one tool creates an unsafe superuser. Agents need task-sized operations.
 
-Include JSON schemas for inputs and outputs. Ambiguous tools produce ambiguous behaviour.
+### Secrets in prompts
 
-## Authentication
+Long-lived tokens pasted into instructions leak through logs and context. Agents must use host secret stores and OAuth patterns.
 
-Never embed long-lived secrets in prompts.
+### Prompt injection
 
-- Prefer OAuth or short-lived tokens stored in the host secret store.
-- Scope tokens to least privilege (read-only where possible).
-- Rotate credentials; log which tool used which client ID — not the secret value.
+CRM notes, web pages, and ticket descriptions can instruct the model to exfiltrate data or call destructive tools. Tool design must assume hostile text inside retrieved content.
 
-Hypothetical: a Salesforce MCP server should use an external client / connected app pattern with constrained scopes, not a shared admin password.
+### Silent side effects
 
-## Security boundaries
+Retries that re-create leads, or bulk updates without dry runs, turn minor model errors into data incidents.
 
-Assume the model can be prompt-injected:
+### Demo-quality error handling
 
-- Deny destructive tools by default (delete, mass update).
-- Require confirmation for writes above a risk threshold.
-- Allowlist domains and objects.
+“Try again” loops hide auth failures and validation errors that humans need to see.
+
+## Architecture
+
+### MCP roles
+
+- **Host** — agent runtime that mediates permissions and UI for tool calls.
+- **Server** — process advertising tools/resources for a domain (CRM, ads, email verify, docs).
+- **Tools** — typed operations with JSON schemas.
+- **Resources** — readable context (schemas, runbooks, approved datasets).
+
+```text
+User goal → Host/Agent → Tool call proposal → Permission/UX
+                              |
+                         MCP Server
+                              |
+                     External API / DB
+                              |
+                      Structured result
+                              |
+                    (optional) Human approval → Write tool
+```
+
+### Tool design principles for MarTech
+
+Prefer:
+
+- `crm.get_contact(email)`
+- `crm.create_task(account_id, body, due_at)`
+- `ads.list_campaigns(account_id)`
+- `verify.email(address)`
+
+Avoid:
+
+- `crm.execute_soql(raw)`
+- `ads.update_anything(payload)`
+- `http.request(url, body)` as a general escape hatch in production
+
+Include explicit account/environment scoping in every signature.
+
+### Auth architecture
+
+- OAuth or short-lived tokens in the host secret store.
+- Per-environment credentials (sandbox vs production).
+- Least privilege scopes; read-only servers where possible.
+- Rotation procedures; log client identity, never secret values.
+
+Hypothetical demonstration: a Salesforce MCP server should use a connected app with constrained scopes and an integration user—not a shared system administrator password embedded in config committed to git.
+
+### Safety architecture
+
+- Deny destructive tools by default.
+- Separate `propose_*` and `apply_*` tools.
+- Allowlists for objects, fields, and ad account IDs.
 - Redact PII in logs.
+- Treat tool results as untrusted on subsequent model turns.
 
-Treat tool results as untrusted input when feeding them back into the model.
+## Implementation
 
-## Error handling
+### 1. Start with read-only servers
 
-APIs fail. Agents should surface failures clearly:
+Ship account briefs, campaign fetches, and schema resources first. Measure usefulness before enabling writes.
 
-- Distinguish auth errors, validation errors, and upstream 5xx.
-- Retry only idempotent reads by default.
-- Return structured error objects tools can parse.
+### 2. Schema everything
 
-A silent retry loop that creates duplicate CRM records is worse than a visible failure.
+Inputs and outputs should be strict. Ambiguous tools produce ambiguous behaviour and weak evaluations.
 
-## Practical example flow
+### 3. Build a reference flow (demonstration)
 
-1. User asks to qualify a list of emails before HubSpot import.
-2. Agent calls `verify.email` per address (rate-limited).
-3. Agent writes a summary table of safe / risky / invalid / unknown.
-4. Human approves which rows enter CRM.
-5. Agent calls `crm.upsert_contact` only for approved rows.
+1. User asks to qualify emails before HubSpot import.
+2. Agent calls `verify.email` per address with rate limits.
+3. Agent returns a structured table: deliverable, risky, invalid.
+4. Human approves import set.
+5. Only then may a write tool create CRM records.
 
-This pattern appears across Ekbotix-related repositories exploring MCP for Salesforce, ads, and email validation.
+Label this as a demonstration pattern; production thresholds and vendors vary.
 
-## Closing
+### 4. Wire to context centres
 
-MCP is infrastructure for accountable agents. The hard part is product thinking: which tools exist, who may call them, and what happens when the world returns an error.
+Agents should retrieve governed context (see Context Centre article) before recommending CRM updates. Do not let the model invent fit tiers.
 
-## Resources vs tools
+### 5. Observability
 
-Resources are for reading context (OpenAPI snippets, field dictionaries, playbooks). Tools are for actions. Mixing them confuses hosts and operators. Keep resource URIs stable so prompts can cite them.
+- Correlation ID per user task.
+- Tool call transcript stored with retention limits.
+- Error taxonomy: auth, validation, upstream 5xx, rate limit.
+- Alerts on write-tool error spikes.
 
-## Testing MCP servers
+### 6. Evaluation
 
-Add contract tests:
+Maintain fixture tasks:
 
-- Invalid auth returns a clear error.
-- Missing required fields fail validation before the upstream API call.
-- Rate-limit responses are surfaced.
-- Golden fixtures for successful tool outputs.
+- “Summarise why this MQL routed.”
+- “List paused campaigns in account X.”
+- “Draft—but do not send—a follow-up task.”
 
-Run servers locally with stubbed APIs in CI. Do not require live Salesforce or ads accounts for every pull request.
+Score citation presence, refusal correctness, and schema validity—not only fluency.
 
-## Observability for agents
+### 7. Deployment
 
-Log: tool name, latency, success/failure, and a redacted argument fingerprint. Do not log full email bodies or access tokens. When debugging a bad CRM write, you need the correlation ID more than the model’s chain-of-thought.
+- Version servers; pin tool schemas.
+- Code review for new write tools.
+- Kill switch to disable write scopes quickly.
+- Staging hosts against sandbox APIs.
 
-## Human-in-the-loop patterns
+Open-source MCP and marketing tooling published under the eneelkant GitHub account illustrates the implementation style: domain-specific servers rather than monoliths. Treat public repos as engineering evidence, not as guaranteed drop-in enterprise products without your security review.
 
-- Draft → approve → execute for outbound messages.
-- Batch preview tables before bulk upserts.
-- Dual control for production credential rotation.
+## MarTech server catalogue (practical)
 
-Agents accelerate operators; they should not silently become the operator of record.
+A sensible early estate might include separate servers:
 
-## Where Ekbotix experiments fit
+- **CRM read** — contacts, accounts, opportunities, tasks (read).
+- **CRM write-gated** — propose/apply task creation and field updates.
+- **MAP read** — list membership, recent email engagement summaries.
+- **Ads read** — Google Ads / LinkedIn Ads performance within allowlisted accounts.
+- **Verification** — email reachability checks before imports.
+- **Docs/runbooks** — resources for approved operating procedures.
 
-Public repositories under the eneelkant account explore Salesforce MCP setup, email verification MCP servers, and ads-related plugins. Inspect each README for maturity. Experimental does not mean production-ready.
+Keep servers split so credentials and blast radius stay limited. A content-drafting server should not hold Salesforce write scopes.
 
-## Closing reminder
+### Human-in-the-loop UX
 
-Intelligent workflows earn trust through boring engineering: schemas, auth, tests, and limits.
+Hosts should show:
 
-## Versioning tools
+- Tool name and arguments before high-risk calls.
+- Diffs for field updates.
+- Links back to CRM records.
+- Easy reject with reason (feeds evaluation sets).
 
-Treat tool schemas like APIs: additive changes preferred, breaking changes versioned (`crm.upsert_contact.v2`). Hosts and prompts that hardcode argument names will break otherwise. Publish a changelog beside the server.
+Hypothetical demonstration: an agent proposes changing lead owner based on territory rules; the UI shows old owner, new owner, rule ID, and requires confirm. Without that, “AI routing” is just unsupervised automation with extra steps.
 
-## Multi-server compositions
+### Complementary architecture
 
-Real work spans CRM + verification + docs search. Compose multiple MCP servers in the host rather than building a monolith server that does everything. Isolation improves blast-radius control when one integration misbehaves.
+MCP agents work best beside a Context Centre and production orchestrators: n8n for deterministic multi-step jobs; agents for interactive investigation and drafting; CRM/MAP as systems of record. Do not replace your lifecycle dictionary with prompt prose.
 
-## Evaluation
+## Risks and Governance
 
-Maintain a small eval set of prompts and expected tool traces. When you change prompts or models, re-run the eval. Agent quality regresses silently without it. Keep eval data free of production PII.
+### Risks
 
-## Prompting for tool use
+- Data exfiltration via tool results pasted into external model logs.
+- Privilege escalation through overly broad OAuth scopes.
+- Automation storms from agent loops.
+- Compliance issues if prompts retain personal data too long.
+- Shadow IT servers running with personal API keys.
 
-Prompts should name available tools and when not to call them. “Always call CRM write” is harmful. Prefer: “Call verification first; only upsert after human approval when confidence is low or reachability is unknown.”
+### Governance controls
 
-Include examples of refusal: requests to export entire contact databases, disable MFA, or spam sequences should be declined by policy text in the system prompt and by missing tools.
+- Security review gate for production write tools.
+- Human approval for high-risk actions (budget changes, ownership changes, mass email).
+- Rate limits per tool and per principal.
+- Inventory of MCP servers and owners.
+- Periodic recertification of credentials.
+- Explicit ban on committing secrets.
 
-## Local development loop
+### Failure modes to rehearse
 
-1. Run MCP server with mock backend.
-2. Connect host.
-3. Exercise each tool manually.
-4. Run contract tests.
-5. Point to staging credentials.
-6. Only then consider production scopes.
+- Expired OAuth refresh.
+- Partial batch verify failures.
+- Prompt injection in a CRM description field attempting to force `delete`.
+- Duplicate create on retry without idempotency keys.
 
-Skipping mocks is how teams discover rate limits the hard way.
+## Implementation checklist for a first production server
 
-## Threat model sketch
+Before exposing a CRM or ads MCP server to operators:
 
-Consider an attacker who controls a CRM note field that later enters the agent context. That is classic indirect prompt injection. Mitigations include: sanitising tool outputs, refusing free-form “run this SQL” tools, and requiring allowlisted object names. Security for agents is application security with a stochastic component.
+1. Write a one-page threat model (injection, exfiltration, destructive writes, credential theft).
+2. Confirm sandbox credentials work end-to-end with the host you will use in production.
+3. Freeze the tool list; resist “just one more SOQL tool.”
+4. Add structured logging with correlation IDs and PII redaction tests.
+5. Create five evaluation fixtures including at least one injection attempt in a notes field.
+6. Define who can enable write scopes and how they are disabled in an incident.
+7. Train operators on what the agent will refuse and how to escalate.
 
-## Operator experience
+Hypothetical demonstration: a first release that only answers “why was this lead routed?” using read tools often delivers more trust than a release that can update ten CRM fields. Expand write surface only after accept rates and incident counts look healthy.
 
-Surfaces should show pending tool calls with arguments before execution for high-risk actions. Transcript export helps audits. If operators cannot explain what the agent did last Tuesday, the system is not operable.
+### Documentation artefacts
 
-## Appendix: checklist before production scopes
+Ship each server with:
 
-Mocks green, contract tests green, staging credentials only, write tools behind approval, logging redaction verified, rate limits documented, owner on-call identified.
+- Tool catalogue and example invocations.
+- Auth setup runbook.
+- Known limitations (rate limits, object coverage).
+- Support owner and escalation path.
 
+Undocumented servers become abandoned servers—usually right before a quarter-end campaign depends on them.
+
+## Recommendations
+
+1. **Narrow tools beat wide APIs** for agent safety and reliability.
+2. **Read-only first**; writes behind proposals and approvals.
+3. **Least-privilege auth** with environment separation.
+4. **Assume prompt injection**; allowlist and confirm.
+5. **Structure outputs** for machines and auditors.
+6. **Evaluate on fixtures** before rolling out to ops teams.
+7. **Document servers as products** with owners and runbooks.
+
+## What “done” looks like
+
+An MCP programme for marketing operations is working when operators can complete defined jobs faster with fewer tab switches, every consequential write is approved or clearly allowlisted, security can inspect tool inventories and logs, and failures are visible without silent data corruption. It is not “done” when a demo answers a clever prompt once. Prefer boring reliability over theatrical autonomy.
+
+## Conclusion
+
+MCP turns AI agents from conversational amateurs into tool-using operators—for better or worse. In marketing automation, the “better” path is deliberate architecture: constrained tools, strong auth, governed context, human approval, and observable failures. That is how agents earn a place beside HubSpot, Salesforce, and ads platforms instead of becoming another unverified integration risk.
 
 ---
 
-*Demonstration article for the Ekbotix blog. Not a previously published external paper, client case study, or peer-reviewed claim.*
+*This article is original Ekbotix technical writing by Neelkant E. It is not a republication of third-party research.*

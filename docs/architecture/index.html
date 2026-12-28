@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Architecture | Ekbotix</title>
+  <meta name="description" content="Original Ekbotix architecture diagrams for marketing automation, CRM, RevOps and AI.">
+  <link rel="canonical" href="https://eneelkant.github.io/ekbotix/architecture/">
+  <meta property="og:title" content="Architecture | Ekbotix">
+  <meta property="og:description" content="Original Ekbotix architecture diagrams for marketing automation, CRM, RevOps and AI.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://eneelkant.github.io/ekbotix/architecture/">
+  <meta property="og:image" content="https://eneelkant.github.io/ekbotix/assets/images/favicon.svg">
+  <meta property="og:site_name" content="Ekbotix">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Architecture | Ekbotix">
+  <meta name="twitter:description" content="Original Ekbotix architecture diagrams for marketing automation, CRM, RevOps and AI.">
+  <meta name="twitter:image" content="https://eneelkant.github.io/ekbotix/assets/images/favicon.svg">
+  <link rel="icon" href="../assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/css/site.css">
+  
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://eneelkant.github.io/ekbotix/"}, {"@type": "ListItem", "position": 2, "name": "Architecture", "item": "https://eneelkant.github.io/ekbotix/architecture/"}]}</script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="brand" href="../index.html" aria-label="Ekbotix home"><span class="brand-mark">E<span>.</span></span> Ekbotix</a>
+      <button class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav"><span></span><span></span><span></span></button>
+      <nav class="nav-links" id="site-nav" aria-label="Primary"><a href="../index.html">Home</a><a href="../about/">About</a><a href="../experience/">Experience</a><a href="../expertise/">Expertise</a><a href="../projects/">Projects</a><a href="../architecture/" aria-current="page">Architecture</a><a href="../blog/">Insights</a><a href="../store/">Store</a><a href="../contact/">Contact</a><a class="nav-github" href="https://github.com/eneelkant" rel="noopener noreferrer" target="_blank">GitHub ↗</a></nav>
+    </div>
+  </header>
+  <main id="main">
+  
+    <section class="page-hero"><div class="container">
+      <p class="section-kicker">Architecture</p>
+      <h1>Original reference diagrams</h1>
+      <p>Ekbotix design-system diagrams inspired by consulting practice themes. They are original Mermaid sources — not reproductions of third-party slides.</p>
+    </div></section>
+    <section class="section" style="padding-top:0"><div class="container"><h2>Automation</h2>
+    <div class="diagram-card" id="01-enterprise-marketing-automation">
+      <h3>Enterprise Marketing Automation Architecture</h3>
+      <p>From data sources through CRM, MAP, qualification, sales handoff and analytics.</p>
+      <pre class="mermaid" role="img" aria-label="Enterprise Marketing Automation Architecture: From data sources through CRM, MAP, qualification, sales handoff and analytics.">flowchart LR
+  DS[Data Sources&lt;br/&gt;Web · Ads · Events · Forms] --&gt; DI[Data Integration&lt;br/&gt;APIs · ETL · CDP-lite]
+  DI --&gt; CRM[CRM&lt;br/&gt;Salesforce / HubSpot]
+  DI --&gt; MAP[Marketing Automation&lt;br/&gt;Lifecycle · Journeys]
+  MAP --&gt; LQ[Lead Qualification&lt;br/&gt;Fit · Intent · Engagement]
+  LQ --&gt; SH[Sales Handoff&lt;br/&gt;SLA · Routing]
+  CRM --&gt; AN[Analytics&lt;br/&gt;GA4 · Warehouse · Reports]
+  MAP --&gt; AN
+  SH --&gt; AN
+</pre>
+      <p style="margin:0.75rem 0 0;font-size:0.85rem"><a href="../architecture/#01-enterprise-marketing-automation/">Open in Architecture library</a>
+      · <a href="../data/diagrams/01-enterprise-marketing-automation.mmd" download>Download Mermaid source</a></p>
+    </div>
+    <div class="diagram-card" id="06-lead-lifecycle">
+      <h3>Lead Lifecycle Architecture</h3>
+      <p>Visitor through customer with recycle and suppression paths.</p>
+      <pre class="mermaid" role="img" aria-label="Lead Lifecycle Architecture: Visitor through customer with recycle and suppression paths.">flowchart LR
+  V[Visitor] --&gt; L[Lead]
+  L --&gt; MQL[MQL]
+  MQL --&gt; SQL[SQL]
+  SQL --&gt; OPP[Opportunity]
+  OPP --&gt; CUS[Customer]
+  MQL --&gt;|Reject / stale| REC[Recycle Nurture]
+  REC --&gt; L
+  L --&gt; SUP[Suppression&lt;br/&gt;Unsub · Competitor]
+</pre>
+      <p style="margin:0.75rem 0 0;font-size:0.85rem"><a href="../architecture/#06-lead-lifecycle/">Open in Architecture library</a>
+      · <a href="../data/diagrams/06-lead-lifecycle.mmd" download>Download Mermaid source</a></p>
+    </div><h2>RevOps</h2>
+    <div class="diagram-card" id="02-icp-account-scoring">
+      <h3>ICP and Account Scoring Framework</h3>
+      <p>Firmographic, technographic, behavioural and intent inputs into prioritisation.</p>
+      <pre class="mermaid" role="img" aria-label="ICP and Account Scoring Framework: Firmographic, technographic, behavioural and intent inputs into prioritisation.">flowchart TB
+  F[Firmographic] --&gt; FIT[ICP Fit Model]
+  T[Technographic] --&gt; FIT
+  B[Behavioural Engagement] --&gt; SCORE[Account Score]
+  I[Intent Signals] --&gt; SCORE
+  FIT --&gt; SCORE
+  SCORE --&gt; PRI[Prioritisation&lt;br/&gt;Tier · Owner · Play]
+</pre>
+      <p style="margin:0.75rem 0 0;font-size:0.85rem"><a href="../architecture/#02-icp-account-scoring/">Open in Architecture library</a>
+      · <a href="../data/diagrams/02-icp-account-scoring.mmd" download>Download Mermaid source</a></p>
+    </div>
+    <div class="diagram-card" id="03-buying-intent-signals">
+      <h3>Buying Intent and Signal Processing</h3>
+      <p>Collect, classify, validate, enrich, score, trigger and notify.</p>
+      <pre class="mermaid" role="img" aria-label="Buying Intent and Signal Processing: Collect, classify, validate, enrich, score, trigger and notify.">flowchart LR
+  C[Signal Collection] --&gt; CL[Classification]
+  CL --&gt; V[Intent Validation]
+  V --&gt; E[Account Enrichment]
+  E --&gt; S[Scoring]
+  S --&gt; W[Workflow Trigger]
+  W --&gt; N[Sales Notification&lt;br/&gt;+ Audit Log]
+</pre>
+      <p style="margin:0.75rem 0 0;font-size:0.85rem"><a href="../architecture/#03-buying-intent-signals/">Open in Architecture library</a>
+      · <a href="../data/diagrams/03-buying-intent-signals.mmd" download>Download Mermaid source</a></p>
+    </div>
+    <div class="diagram-card" id="07-revenue-operations">
+      <h3>Revenue Operations Architecture</h3>
+      <p>Marketing, sales, CS, CRM, analytics and automation converging on visibility.</p>
+      <pre class="mermaid" role="img" aria-label="Revenue Operations Architecture: Marketing, sales, CS, CRM, analytics and automation converging on visibility.">flowchart TB
+  MKT[Marketing] --&gt; REV[Unified Revenue Operations]
+  SALES[Sales] --&gt; REV
+  CS[Customer Success] --&gt; REV
+  CRM[CRM] --&gt; REV
+  AN[Analytics] --&gt; REV
+  AUT[Automation] --&gt; REV
+  REV --&gt; VIS[Revenue Visibility&lt;br/&gt;Pipeline · Forecast inputs]
+</pre>
+      <p style="margin:0.75rem 0 0;font-size:0.85rem"><a href="../architecture/#07-revenue-operations/">Open in Architecture library</a>
+      · <a href="../data/diagrams/07-revenue-operations.mmd" download>Download Mermaid source</a></p>
+    </div><h2>AI</h2>
+    <div class="diagram-card" id="04-ai-marketing-context-centre">
+      <h3>AI-Powered Marketing Context Centre</h3>
+      <p>Unified context, AI recommendations, human approval, automated action.</p>
+      <pre class="mermaid" role="img" aria-label="AI-Powered Marketing Context Centre: Unified context, AI recommendations, human approval, automated action.">flowchart TB
+  CRM[CRM Data] --&gt; CTX[Unified Context Store]
+  CAMP[Campaign Data] --&gt; CTX
+  INT[Intent Data] --&gt; CTX
+  ENG[Engagement Data] --&gt; CTX
+  EXT[External Signals] --&gt; CTX
+  CTX --&gt; AI[AI Reasoning Layer]
+  AI --&gt; REC[Recommendations]
+  REC --&gt; HUM[Human Approval]
+  HUM --&gt; ACT[Automated Action&lt;br/&gt;CRM · MAP · Ads]
+</pre>
+      <p style="margin:0.75rem 0 0;font-size:0.85rem"><a href="../architecture/#04-ai-marketing-context-centre/">Open in Architecture library</a>
+      · <a href="../data/diagrams/04-ai-marketing-context-centre.mmd" download>Download Mermaid source</a></p>
+    </div><h2>CRM</h2>
+    <div class="diagram-card" id="05-hubspot-salesforce-integration">
+      <h3>HubSpot and Salesforce Integration</h3>
+      <p>Field mapping, lifecycle sync, data quality and monitoring.</p>
+      <pre class="mermaid" role="img" aria-label="HubSpot and Salesforce Integration: Field mapping, lifecycle sync, data quality and monitoring.">flowchart LR
+  HS[HubSpot Contacts&lt;br/&gt;Companies · Deals] &lt;--&gt; MAP[Field Mapping&lt;br/&gt;Ownership Rules]
+  MAP &lt;--&gt; SF[Salesforce Leads/Contacts&lt;br/&gt;Accounts · Opportunities]
+  MAP --&gt; LC[Lifecycle Sync]
+  LC --&gt; DQ[Data Quality&lt;br/&gt;Dedupe · Errors]
+  DQ --&gt; MON[Monitoring&lt;br/&gt;Queues · Alerts]
+  DQ --&gt; REP[Reporting]
+</pre>
+      <p style="margin:0.75rem 0 0;font-size:0.85rem"><a href="../architecture/#05-hubspot-salesforce-integration/">Open in Architecture library</a>
+      · <a href="../data/diagrams/05-hubspot-salesforce-integration.mmd" download>Download Mermaid source</a></p>
+    </div><h2>Analytics</h2>
+    <div class="diagram-card" id="08-marketing-attribution">
+      <h3>Marketing Attribution Architecture</h3>
+      <p>Website → GTM → GA4/CRM → warehouse → attribution → reporting.</p>
+      <pre class="mermaid" role="img" aria-label="Marketing Attribution Architecture: Website → GTM → GA4/CRM → warehouse → attribution → reporting.">flowchart LR
+  WEB[Website] --&gt; GTM[GTM]
+  GTM --&gt; GA4[GA4]
+  GTM --&gt; CRM[CRM Lead Source]
+  ADS[Campaign / Ads Data] --&gt; GA4
+  ADS --&gt; CRM
+  GA4 --&gt; WH[Warehouse]
+  CRM --&gt; WH
+  WH --&gt; ATTR[Attribution Model]
+  ATTR --&gt; RPT[Reporting]
+</pre>
+      <p style="margin:0.75rem 0 0;font-size:0.85rem"><a href="../architecture/#08-marketing-attribution/">Open in Architecture library</a>
+      · <a href="../data/diagrams/08-marketing-attribution.mmd" download>Download Mermaid source</a></p>
+    </div></div></section>
+    
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <a class="brand" href="../index.html"><span class="brand-mark">E<span>.</span></span> Ekbotix</a>
+        <p style="margin-top:0.75rem">Neelkant E. — Senior Marketing Automation Specialist | MarTech Architect | CRM &amp; AI Automation Consultant. Engineering Marketing Intelligence. Automating Growth.</p>
+      </div>
+      <div><h3>Explore</h3><a href="../index.html">Home</a><a href="../about/">About</a><a href="../experience/">Experience</a><a href="../expertise/">Expertise</a><a href="../projects/">Projects</a><a href="../architecture/">Architecture</a><a href="../blog/">Insights</a><a href="../store/">Store</a><a href="../contact/">Contact</a></div>
+      <div>
+        <h3>Elsewhere</h3>
+        <a href="https://github.com/eneelkant" rel="noopener noreferrer" target="_blank">GitHub profile</a>
+        <a href="https://www.linkedin.com/in/neele/" rel="noopener noreferrer" target="_blank">LinkedIn</a>
+        <a href="../store/">GitHub Store</a>
+        <a href="../resume/">Resume</a>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>© <span id="year"></span> Ekbotix · Neelkant E.</span>
+      <span>Bengaluru, India</span>
+    </div>
+  </footer>
+  <script defer src="../assets/js/site.js"></script>
+  
+  <script type="module">
+    import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+    mermaid.initialize({ startOnLoad: true, theme: 'neutral', securityLevel: 'strict' });
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,7 @@
+flowchart TB
+  F[Firmographic] --> FIT[ICP Fit Model]
+  T[Technographic] --> FIT
+  B[Behavioural Engagement] --> SCORE[Account Score]
+  I[Intent Signals] --> SCORE
+  FIT --> SCORE
+  SCORE --> PRI[Prioritisation<br/>Tier · Owner · Play]
