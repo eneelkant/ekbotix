@@ -8,3 +8,7 @@
 .DS_Store
 Thumbs.db
 /vendor/
+
+# Avatar build tooling
+scripts/build-avatar/node_modules/
+scripts/build-avatar/package-lock.json

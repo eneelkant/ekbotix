@@ -8,14 +8,14 @@ Personal professional portfolio for **Neelkant E.** — **AI & Marketing Automat
 
 Ekbotix is a personal technology/product brand — not a marketing agency site.
 
-## Website overview (Portfolio 2.0)
+## Website overview (Portfolio 3.0)
 
 Static site under `docs/` (GitHub Pages):
 
 | Route | Purpose |
 |-------|---------|
-| `/` | Homepage — positioning, evolution, featured repos, expertise, insights |
-| `/about/` | Professional story |
+| `/` | Homepage — 3D speaking avatar, Apple-inspired type, featured work |
+| `/about/` | Professional story with portrait |
 | `/work/` | Selected projects |
 | `/store/` | GitHub Store catalogue with search/filter/sort |
 | `/store/<repo>/` | Repository detail pages |
@@ -23,6 +23,14 @@ Static site under `docs/` (GitHub Pages):
 | `/blog/<slug>/` | Five demonstration technical articles |
 | `/research/` | Experiments & MCP research |
 | `/contact/` | Contact / GitHub channels |
+
+### 3D speaking avatar
+
+- Three.js scene + replaceable `docs/assets/models/neelkant-avatar.glb`
+- Portrait-driven face texture from `docs/assets/images/profile/`
+- Web Speech API dialogue + approximate lip-sync
+- 2D poster fallback when WebGL is unavailable
+- See `docs/assets/models/README.md`
 
 ## Technology stack
 

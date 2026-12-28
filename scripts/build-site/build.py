@@ -49,6 +49,9 @@ def href(path: str, page_path: str = "") -> str:
     if path == "/":
         return f"{depth}index.html" if depth else "./"
     clean = path.strip("/")
+    # Files with extensions must not gain a trailing slash.
+    if "." in clean.split("/")[-1]:
+        return f"{depth}{clean}"
     return f"{depth}{clean}/"
 
 
@@ -144,6 +147,7 @@ def layout(
     *,
     og_type: str = "website",
     extra_head: str = "",
+    extra_scripts: str = "",
     schema: dict | None = None,
 ) -> str:
     depth = depth_prefix(path)
@@ -151,6 +155,7 @@ def layout(
     canonical = abs_url(path if path.endswith("/") or path == "" else path + "/")
     if path in ("", "/"):
         canonical = abs_url("/")
+    og_image = abs_url("/assets/images/profile/neelkant-portrait.webp")
     nav_html = []
     for item in SITE["nav"]:
         current = item["href"].rstrip("/") == ("/" + path.strip("/")).rstrip("/") or (
@@ -158,7 +163,7 @@ def layout(
         )
         aria = ' aria-current="page"' if current else ""
         nav_html.append(
-            f'<a href="{e(href(item["href"], depth))}"{aria}>{e(item["label"])}</a>'
+            f'<a href="{e(href(item["href"], path))}"{aria}>{e(item["label"])}</a>'
         )
     nav_html.append(
         f'<a class="nav-github" href="{e(SITE["github"])}" rel="noopener noreferrer" target="_blank">GitHub ↗</a>'
@@ -167,7 +172,7 @@ def layout(
     if schema:
         schema_tag = f'<script type="application/ld+json">{json.dumps(schema, ensure_ascii=False)}</script>'
     footer_nav = "".join(
-        f'<a href="{e(href(i["href"], depth))}">{e(i["label"])}</a>' for i in SITE["nav"]
+        f'<a href="{e(href(i["href"], path))}">{e(i["label"])}</a>' for i in SITE["nav"]
     )
     return f"""<!doctype html>
 <html lang="en">
@@ -181,10 +186,12 @@ def layout(
   <meta property="og:description" content="{e(description)}">
   <meta property="og:type" content="{e(og_type)}">
   <meta property="og:url" content="{e(canonical)}">
+  <meta property="og:image" content="{e(og_image)}">
   <meta property="og:site_name" content="Ekbotix">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="{e(page_title)}">
   <meta name="twitter:description" content="{e(description)}">
+  <meta name="twitter:image" content="{e(og_image)}">
   <link rel="icon" href="{depth}assets/images/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="{depth}assets/css/site.css">
   {extra_head}
@@ -194,7 +201,7 @@ def layout(
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="container nav-wrap">
-      <a class="brand" href="{e(href('/', depth))}" aria-label="Ekbotix home"><span class="brand-mark">E<span>.</span></span> Ekbotix</a>
+      <a class="brand" href="{e(href('/', path))}" aria-label="Ekbotix home"><span class="brand-mark">E<span>.</span></span> Ekbotix</a>
       <button class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav"><span></span><span></span><span></span></button>
       <nav class="nav-links" id="site-nav" aria-label="Primary">{''.join(nav_html)}</nav>
     </div>
@@ -205,15 +212,15 @@ def layout(
   <footer class="site-footer">
     <div class="container footer-grid">
       <div>
-        <a class="brand" href="{e(href('/', depth))}"><span class="brand-mark">E<span>.</span></span> Ekbotix</a>
+        <a class="brand" href="{e(href('/', path))}"><span class="brand-mark">E<span>.</span></span> Ekbotix</a>
         <p style="margin-top:0.75rem">{e(SITE['person'])} — {e(SITE['title'])}. {e(SITE['tagline'])}</p>
       </div>
       <div><h3>Explore</h3>{footer_nav}</div>
       <div>
         <h3>Elsewhere</h3>
         <a href="{e(SITE['github'])}" rel="noopener noreferrer" target="_blank">GitHub profile</a>
-        <a href="{e(href('/store/', depth))}">GitHub Store</a>
-        <a href="{e(href('/blog/', depth))}">Blog</a>
+        <a href="{e(href('/store/', path))}">GitHub Store</a>
+        <a href="{e(href('/blog/', path))}">Blog</a>
       </div>
     </div>
     <div class="container footer-bottom">
@@ -222,6 +229,7 @@ def layout(
     </div>
   </footer>
   <script defer src="{depth}assets/js/site.js"></script>
+  {extra_scripts}
 </body>
 </html>
 """
@@ -291,39 +299,55 @@ def build_home():
             + "</div></div>"
         )
     body = f"""
-    <section class="hero">
-      <div class="container hero-grid">
+    <section class="hero" aria-label="Introduction">
+      <div class="hero-grid">
         <div>
-          <div class="hero-brand">Ekbotix · Personal portfolio</div>
-          <h1>{e(SITE['person'])}</h1>
-          <p class="hero-roles">{' · '.join(e(r) for r in SITE['roles'])}</p>
-          <p class="hero-lead">{e(SITE['tagline'])}</p>
+          <div class="hero-brand">Ekbotix · {e(SITE['person'])}</div>
+          <h1>Building intelligent systems. Automating what matters.</h1>
+          <p class="hero-roles">Marketing Automation · MarTech · CRM Architecture · AI Agents · MCP · Developer Tools</p>
+          <p class="hero-lead">I'm Neelkant — a technology and marketing automation specialist building intelligent workflows, AI-powered tools, CRM integrations and developer systems.</p>
           <p class="hero-support">{e(SITE['description'])}</p>
           <div class="btn-row">
             <a class="btn btn-primary" href="{e(href('/work/', ''))}">Explore My Work</a>
             <a class="btn btn-accent" href="{e(href('/store/', ''))}">Explore GitHub Store</a>
-            <a class="btn btn-secondary" href="{e(href('/contact/', ''))}">Let's Connect</a>
+            <button class="btn btn-secondary" type="button" data-avatar-talk-proxy>Talk to My Avatar</button>
           </div>
+          <div class="scroll-hint" aria-hidden="true"><span></span> Scroll</div>
         </div>
-        <aside class="hero-panel" aria-label="Identity panel">
-          <h2>Systems that connect data, tools, and teams</h2>
-          <div class="identity-grid">
-            <div><strong>Focus</strong><span>Automation · MarTech · Agents</span></div>
-            <div><strong>Build</strong><span>APIs · MCP · Workflows</span></div>
-            <div><strong>Ship</strong><span>Open tools · Portfolio products</span></div>
-            <div><strong>GitHub</strong><span>@{e(SITE['github_user'])}</span></div>
+        <aside class="avatar-panel" data-avatar-panel aria-label="Interactive 3D speaking avatar of Neelkant">
+          <div class="avatar-stage">
+            <div id="avatar-mount" data-asset-base="">
+              <img data-avatar-poster src="assets/images/profile/neelkant-avatar-poster.webp" width="720" height="720" alt="Portrait of Neelkant E. — cinematic monochrome studio photograph used as the avatar identity reference">
+            </div>
+          </div>
+          <div class="avatar-controls">
+            <div class="avatar-status" data-avatar-status>Idle · WebGL avatar</div>
+            <p class="avatar-caption" data-avatar-caption>Hi, I'm Neelkant. Welcome to Ekbotix.</p>
+            <div class="btn-row" style="margin-top:0">
+              <button class="btn btn-primary" type="button" data-avatar-talk>Talk to my AI Avatar</button>
+              <button class="btn btn-secondary" type="button" data-avatar-stop hidden>Stop</button>
+            </div>
+            <div class="avatar-prompts" data-avatar-prompts aria-label="Suggested questions"></div>
           </div>
         </aside>
       </div>
     </section>
     <section class="section">
       <div class="container">
-        <p class="section-kicker">Career evolution</p>
-        <h2>From campaigns to intelligent systems</h2>
+        <p class="section-kicker">Personal introduction</p>
+        <h2>Systems that connect data, tools, and teams</h2>
+        <p>Ekbotix is my personal technology brand — not an agency site. I design and ship automation that stays inspectable: clear ownership, honest uncertainty, and code you can open on GitHub.</p>
         <ul class="evolution">{''.join(evo)}</ul>
       </div>
     </section>
     <section class="section" style="padding-top:0">
+      <div class="container">
+        <p class="section-kicker">What I build</p>
+        <h2>Practical automation for marketing systems</h2>
+        <div class="skill-groups" style="margin-top:1.25rem">{''.join(skill_html)}</div>
+      </div>
+    </section>
+    <section class="section">
       <div class="container">
         <p class="section-kicker">Featured projects</p>
         <h2>Selected repositories</h2>
@@ -332,25 +356,40 @@ def build_home():
         <div class="btn-row"><a class="btn btn-secondary" href="{e(href('/store/', ''))}">Browse the Store</a></div>
       </div>
     </section>
-    <section class="section">
-      <div class="container">
-        <p class="section-kicker">Technical expertise</p>
-        <h2>Capabilities grounded in shipped work</h2>
-        <div class="skill-groups" style="margin-top:1.25rem">{''.join(skill_html)}</div>
-      </div>
-    </section>
     <section class="section" style="padding-top:0">
       <div class="container">
-        <p class="section-kicker">Featured insights</p>
-        <h2>Latest writing</h2>
+        <p class="section-kicker">GitHub Store preview</p>
+        <h2>Developer tools as a catalogue</h2>
+        <p>Search and filter public repositories by category and language — including MCP servers, marketing automation, SEO tooling, and experiments.</p>
+        <div class="btn-row"><a class="btn btn-primary" href="{e(href('/store/', ''))}">Open the Store</a></div>
+      </div>
+    </section>
+    <section class="section">
+      <div class="container">
+        <p class="section-kicker">Latest writing</p>
+        <h2>Insights from the work</h2>
         <div class="card-grid" style="margin-top:1.25rem">{''.join(article_cards)}</div>
         <div class="btn-row"><a class="btn btn-secondary" href="{e(href('/blog/', ''))}">Visit the Blog</a></div>
       </div>
     </section>
+    <section class="section" style="padding-top:0">
+      <div class="container">
+        <p class="section-kicker">Professional timeline</p>
+        <h2>Career evolution</h2>
+        <div class="timeline" style="margin-top:1.25rem">
+          <article><h3>Digital Marketing</h3><p>Campaigns and channel execution as the foundation.</p></article>
+          <article><h3>Marketing Automation</h3><p>Lifecycle programs, scoring, and orchestration.</p></article>
+          <article><h3>CRM &amp; MarTech</h3><p>HubSpot, Salesforce, sync design, and data quality.</p></article>
+          <article><h3>Data &amp; Analytics</h3><p>GA4, GTM, and warehouse-friendly reporting.</p></article>
+          <article><h3>AI Automation</h3><p>n8n/API workflows with production discipline.</p></article>
+          <article><h3>AI Agent Development</h3><p>MCP tools, human review, and open repositories.</p></article>
+        </div>
+      </div>
+    </section>
     <section class="cta-band">
       <div class="container">
-        <h2>Build practical automation — with accountability</h2>
-        <p>Explore the work, the GitHub Store, or start a conversation.</p>
+        <h2>Let's build something accountable</h2>
+        <p>Explore the work, talk to the avatar, or start a conversation.</p>
         <div class="btn-row" style="justify-content:center">
           <a class="btn btn-primary" href="{e(href('/contact/', ''))}">Contact</a>
           <a class="btn btn-secondary" href="{e(SITE['github'])}" target="_blank" rel="noopener noreferrer">GitHub profile</a>
@@ -364,9 +403,43 @@ def build_home():
         "name": SITE["person_full"],
         "jobTitle": SITE["title"],
         "url": abs_url("/"),
+        "image": abs_url("/assets/images/profile/neelkant-portrait.webp"),
         "sameAs": [SITE["github"]],
     }
-    write_page("", layout(f"{SITE['person']} — {SITE['title']}", SITE["description"], "", body, schema=schema))
+    avatar_scripts = """
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://unpkg.com/three@0.170.0/build/three.module.js",
+      "three/addons/": "https://unpkg.com/three@0.170.0/examples/jsm/"
+    }
+  }
+  </script>
+  <script defer src="assets/js/avatar/avatar-scene.js"></script>
+  <script defer src="assets/js/avatar/avatar-controller.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      document.querySelectorAll('[data-avatar-talk-proxy]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var real = document.querySelector('[data-avatar-talk]');
+          if (real) real.click();
+          document.querySelector('[data-avatar-panel]')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        });
+      });
+    });
+  </script>
+"""
+    write_page(
+        "",
+        layout(
+            f"{SITE['person']} — {SITE['title']}",
+            SITE["description"],
+            "",
+            body,
+            schema=schema,
+            extra_scripts=avatar_scripts,
+        ),
+    )
 
 
 def build_about():
@@ -376,24 +449,29 @@ def build_about():
       <h1>Professional story</h1>
       <p class="hero-lead">{e(SITE['tagline'])}</p>
     </div></section>
-    <section class="section" style="padding-top:0"><div class="container prose">
-      <p>{e(SITE['description'])}</p>
-      <h2>Career evolution</h2>
-      <p>The path runs from digital marketing into marketing automation, CRM and MarTech architecture, data and analytics, AI automation, and AI agents. Each stage added a systems layer: not only campaigns, but pipelines, integrations, and decision logic.</p>
-      <h2>Philosophy</h2>
-      <p>Useful automation is constrained: clear ownership, measurable operational improvement, and honest uncertainty. Unknown is better than a false “safe.” Products should be inspectable — which is why Ekbotix ships code, not only slides.</p>
-      <h2>Specialisation</h2>
-      <ul>
-        <li>Marketing automation and lifecycle operations</li>
-        <li>CRM / MarTech architecture and integrations</li>
-        <li>Analytics plumbing (GA4, GTM, warehouse-friendly reporting)</li>
-        <li>AI agents and MCP tooling with human review</li>
-        <li>Developer tools that support marketing systems</li>
-      </ul>
-      <div class="note">Employers, degrees, certifications, awards, and client metrics are only listed when verified. Missing personal details remain omitted rather than invented.</div>
-      <div class="btn-row">
-        <a class="btn btn-primary" href="{e(href('/work/', 'about/'))}">View work</a>
-        <a class="btn btn-secondary" href="{e(href('/contact/', 'about/'))}">Contact</a>
+    <section class="section" style="padding-top:0"><div class="container">
+      <div class="about-split">
+        <img class="portrait-inline" src="{e(href('/assets/images/profile/neelkant-portrait.webp', 'about/'))}" width="440" height="440" alt="Studio portrait of Neelkant E. in monochrome — eyeglasses, moustache, thoughtful pose">
+        <div class="prose">
+          <p>{e(SITE['description'])}</p>
+          <h2>Career evolution</h2>
+          <p>The path runs from digital marketing into marketing automation, CRM and MarTech architecture, data and analytics, AI automation, and AI agents. Each stage added a systems layer: not only campaigns, but pipelines, integrations, and decision logic.</p>
+          <h2>Philosophy</h2>
+          <p>Useful automation is constrained: clear ownership, measurable operational improvement, and honest uncertainty. Unknown is better than a false “safe.” Products should be inspectable — which is why Ekbotix ships code, not only slides.</p>
+          <h2>Specialisation</h2>
+          <ul>
+            <li>Marketing automation and lifecycle operations (HubSpot, Salesforce, Marketo/Pardot where relevant to stack work)</li>
+            <li>CRM / MarTech architecture and integrations</li>
+            <li>Analytics plumbing (GA4, GTM, warehouse-friendly reporting)</li>
+            <li>AI agents and MCP tooling with human review</li>
+            <li>Developer tools, APIs, n8n, and Zapier-style orchestration</li>
+          </ul>
+          <div class="note">Employers, degrees, certifications, awards, and client metrics are only listed when verified. Missing personal details remain omitted rather than invented. The homepage 3D avatar uses this photograph as its identity reference.</div>
+          <div class="btn-row">
+            <a class="btn btn-primary" href="{e(href('/work/', 'about/'))}">View work</a>
+            <a class="btn btn-secondary" href="{e(href('/contact/', 'about/'))}">Contact</a>
+          </div>
+        </div>
       </div>
     </div></section>
     """
